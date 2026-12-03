@@ -195,7 +195,7 @@ Layout only: the Behind the Scenes slideshows are 2.35:1 (16:9 on phones). The F
 
 ## Launch-readiness pass, 2026-12-03
 
-Small fixes made while getting the demo ready to launch. Nothing here changes what a page says.
+Small fixes made while getting the demo ready to launch. Most are spelling and consistency. Four change wording (thank-you, 404, privacy policy, the Commercial card on the homepage), and each is in the table.
 
 | Live | Demo | Why |
 |---|---|---|
@@ -214,17 +214,107 @@ Small fixes made while getting the demo ready to launch. Nothing here changes wh
 
 About's "Our Feature Films" run in release order (Lotus Eyes, I Like Me, Bad Witch, Ape Canyon, Incubation). The live page has Ape Canyon before Bad Witch; both are 2021.
 
+## Copy pass, 2026-12-03
+
+Joshua, 2026-12-03: put the best version of each thing in the demo, and take the filler out of the copy "without hurting keywords". Claude made a pass and Gemini Neon made a second one; each edit below was checked against the page's search phrases, which are all still there at the same count or higher (the table is in SEO-CHANGES.md). The slogan lines are the ones that came back with the long live intros on 2026-10-20. This overrides the "keep titles" and "keep live wording" rules for these lines only, until the SEO consultant has seen them.
+
+### Titles and the footer line
+
+| Live | Demo | Why |
+|---|---|---|
+| Commercial Video Production \| MindInMotion | Commercial Video Production Baltimore \| MindInMotion | The city in the title |
+| Corporate Video Production \| MindInMotion | Corporate Video Production Baltimore \| MindInMotion | The city in the title |
+| Post-Production Services \| MindInMotion | Post-Production Services Baltimore \| MindInMotion | The city in the title |
+| Our Work \| MindInMotion Video Production | Our Work \| Baltimore Video Production \| MindInMotion | The city in the title |
+| Contact Us \| MindInMotion Video Production | Contact Us \| Baltimore Video Production \| MindInMotion | The city in the title |
+| Footer: "Creative Production & Post" | "Baltimore video production and post-production since 2012." | Says what the company does and where, on every page |
+
+### Homepage
+
+| Live | Demo | Why |
+|---|---|---|
+| TV spots, social media ads, and branded content. | TV commercials, PSAs, and social media ads. | "Branded content" is agency talk; "commercials" is the search word |
+| Recruitment videos, training content, testimonials, and internal communications. | Corporate videos for recruitment, training, testimonials, and internal communications. | Names the service |
+| Expert editing, color grading, and VFX… | Video editing, color grading, and VFX… | "Expert" is a brag |
+| …and grown a company that makes film and video for clients. | …and built a video production company that makes film and video for clients. | The homepage text never said "video production" |
+
+### Commercial
+
+| Live | Demo | Why |
+|---|---|---|
+| Our team has spent years crafting spots that grab attention and hold it—for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. | Based in Baltimore, we produce commercials for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. | Filler |
+| We've partnered with ad agencies and brands directly to produce campaigns that actually perform, not just look good in a conference room. | We work directly with brands and alongside ad agencies on single spots and full campaigns, including statewide PSAs and recruitment ads. | Slogan |
+| What sets us apart is our background in narrative filmmaking. Every commercial we produce has intention behind every frame: motivated lighting, purposeful camera movement, performances that feel real. | We come out of narrative filmmaking, and it shapes how we shoot commercials. We light for the story, plan camera movement around the action, and direct performances so they feel real. | Stock opener, abstract phrasing |
+| That's how you make something memorable when you're competing with a skip button. | Cut | Slogan |
+| We work fast when you need it and thorough when you don't. | We handle tight turnarounds as well as larger multi-spot productions. | Slogan |
+| From concept through final delivery, we handle production, editing and color under one roof—which means fewer handoffs, tighter timelines, and creative that stays consistent from first frame to last. | Production, editing and color grading are all done in-house, from planning through final delivery. Keeping it under one roof cuts down on handoffs and keeps the look consistent across every cut. | Agency talk ("creative"), stock phrase |
+
+### Corporate
+
+| Live | Demo | Why |
+|---|---|---|
+| Not every video needs to sell something. Sometimes you need to train a team, share a patient's story, or help donors understand where their money goes. That's corporate video—and it's work we take seriously. | Most of our Baltimore corporate video work is made to inform, recruit, or raise support rather than to run as an ad. We bring the same crew and attention to these projects as we do to commercials and films. | Repeated the line above it; slogan |
+| …for organizations that actually want their employees to watch. | …for organizations that want their employees to watch. | One word |
+| We let real people tell real stories. We set up interviews that feel like conversations, not depositions. | We talk with your staff, patients, or donors on camera in conversational interviews and build the edit around what they say. | Slogan |
+| We capture b-roll that shows your organization as it actually is, not a stock-photo version of it. The result is content people connect with because it feels honest. | Alongside the interviews, we film your team at work on location, so viewers see the real setting and the real people. That gives them a clear picture of how your organization works. | Slogan; says what the footage is |
+| …and dozens of nonprofits and foundations across the Mid-Atlantic and Florida. | …nonprofits, and foundations in Baltimore and across the Mid-Atlantic. | A count; Florida (Orlando) |
+| If you need video that informs, inspires, or moves people to action without feeling like a commercial, we should talk. | If you have a training, recruitment, or donor video coming up, get in touch and tell us what you need it to do. | Slogan |
+
+### Film
+
+| Live | Demo | Why |
+|---|---|---|
+| We have extensive experience with the entire process of producing and finishing shorts and feature films, and our own features have screened at festivals across the globe; most are on major VOD platforms. | We handle production and finishing for shorts and feature films, from early planning through final delivery. Our own features have screened at festivals worldwide, and most are available on major VOD platforms. | Padded |
+| …you don't know where to begin, you're not alone. We've been there. Making a film is rarely a simple, easy, or straightforward process, and although every project is different, our years of experience working on a multitude of film projects in various capacities has helped us learn how to make the process simpler and more manageable. | …you don't know where to begin, we've been there. Making a film is rarely straightforward, and every project brings its own constraints. After years of directing, shooting, producing, and editing independent films, we know how to break a schedule and a budget into manageable steps. | A 48-word sentence |
+| To say we love making films is an understatement. It's a difficult process, but it's always rewarding. | Making a film is demanding work, and we still put our own projects through it. | Slogan |
+| We continuously strive to be one of the best film production companies in Baltimore, as well as up and down the east coast, and actively try to improve with each project. | Among film production companies in Baltimore and up and down the East Coast, we're working filmmakers who produce, shoot, and finish our own features. | Brag. Keeps "film production companies in Baltimore" and "East Coast" |
+| We promise to always be upfront and honest about every step of the process of completing the film, and help you determine what is possible and how the most can be achieved for any budget. | We'll be direct with you at every stage of production and post, laying out what is realistic for your schedule and how to get the most on screen for your budget. | Wordy |
+
+The first sentence, "MindInMotion is a full-service film production company in Maryland based in Baltimore", is left as it is: it reads like a phrase the SEO consultant chose.
+
+### Post-Production
+
+| Live | Demo | Why |
+|---|---|---|
+| Post-production is where everything comes together. Based in Baltimore, we've built our editing and color capabilities over a decade of feature films and commercial work. | Based in Baltimore, we've handled post-production, video editing, and color grading for feature films, commercials, and corporate video since 2012. | Stock opener; "over a decade" goes stale |
+| Whether you need a full post workflow or help with a specific piece—color, VFX—we can take your project across the finish line. | Whether you need a full post-production workflow or help with one part, like color grading or VFX, we can finish the project to spec. | Stock phrase |
+| (closing) Whether you need a full post workflow or just help with one piece of it, we can take it on. | Send us your timeline and what you need finished, whether that's the full edit, color grading, or VFX. | Repeated the line above |
+
+### About
+
+| Live | Demo | Why |
+|---|---|---|
+| Fourteen years later, we're still making movies and videos for clients. | We founded MindInMotion in 2012 and still make our own films and client videos. | Wrong from January on |
+| Joshua Land and Victor Fink met in a 16mm filmmaking class at Johns Hopkins University and have been collaborating ever since. | Joshua Land and Victor Fink started making films together at Johns Hopkins University and have collaborated ever since. | The class was mentioned three times on the page; it stays in the line under the heading |
+| Over the past decade-plus, they've produced… | Since 2012, they've produced… | Goes stale |
+| (Josh) He runs post-production as MindInMotion's lead editor and colorist. | He shoots, edits, and color grades MindInMotion's films and client work. | Who-does-what-internally; both founders shoot |
+| (Victor) …met Josh in that 16mm filmmaking class at Johns Hopkins. He shoots MindInMotion's features with Josh, along with dozens of commercial and corporate projects. | …met Josh at Johns Hopkins. He shoots MindInMotion's features alongside Josh and works as cinematographer and producer on commercial and corporate projects. | Third mention of the class; a count |
+
+### Portfolio, Contact, Thank-you, 404
+
+| Live | Demo | Why |
+|---|---|---|
+| Four long Featured write-ups (cut 2026-11-02) | One or two sentences under each of the six Featured projects: what it is, who it was for, what it was used for | The page had lost half its text. Facts only, from the live write-ups and the credits. |
+| Tell us about your project and we'll get back to you within 24 hours with a custom quote. | Tell us about your video production project and we'll send a custom quote within 24 hours. | The Contact text never said "video production" |
+| …within 24 hours—usually much sooner. | …within 24 hours, usually much sooner. | Em dash |
+| (404) Let's get you back on track. | Cut | Filler; the two buttons are right under it |
+
+### Neon suggestions not taken
+
+| Suggestion | Why not |
+|---|---|
+| "Trusted by industry leaders" becomes "Who We Work With" | It is the live homepage's own label, and Victor asked for it on 2026-10-15 |
+| Rewrite the homepage films paragraph to list every feature | The live sentence is plain and true as it stands |
+| "…film production company based in Baltimore, Maryland" | Would break "film production company in Maryland", which may be a chosen phrase |
+| "Our editors have cut…" becomes "We've cut…" | Changes a fact I can't confirm |
+
 ### Left for Joshua to decide
 
 Each of these is live wording, so it stays until he says otherwise.
 
 | Where | What | Options |
 |---|---|---|
-| Commercial, Corporate, Film, Post intros | The live paragraphs that came back on 2026-10-20 contain lines the no-slogan rule would cut: "not just look good in a conference room", "when you're competing with a skip button", "and it's work we take seriously", "organizations that actually want their employees to watch", "conversations, not depositions", "not a stock-photo version of it", "you're not alone. We've been there.", "To say we love making films is an understatement.", "across the finish line" | Keep word for word (the 2026-10-20 instruction), or cut those clauses and keep the rest |
-| Corporate intro | "across the Mid-Atlantic and Florida" | Keep (Rising Tide in St. Petersburg is real Florida work) or cut with the rest of Orlando |
-| Corporate banner line | "Videos to train a team, tell a patient's story, or show donors where their money goes." repeats the first sentence of the intro under it | Keep, replace with a plain list ("Training, recruitment, testimonial and nonprofit videos."), or drop |
-| Commercial intro | "We work fast when you need it and thorough when you don't." | Keep, or "thoroughly" |
-| About banner | "Fourteen years later" is right only in 2026 | Keep and update each January, or "We met in a 16mm filmmaking class at Johns Hopkins in 2012…" |
-| About, Victor's bio | "met Josh in that 16mm filmmaking class at Johns Hopkins" is the third mention of the class on the page | Keep or trim |
+| Homepage headline | "We are MindInMotion" / "We Create, Produce, Direct, Film, and Edit. Let's Create Something Amazing Together." has no search words and the second half is a slogan | Keep (the rule says the hero stays), or change |
 | Video titles | The same video has different titles on different pages (for example "Good Mom MD Excels TV PSA", "Maryland Excels: Good Mom TV PSA", 'Maryland Excels "Good Mom"'), as on live | Keep the live titles, or pick one per video |
 | Testimonial credited to "Infinite Legacy" | No person's name under it | Add the name if there is one to give |
+| Corporate banner line | "Videos to train a team, tell a patient's story, or show donors where their money goes." | Fine now that the paragraph under it no longer repeats it; change if he wants a plain list |

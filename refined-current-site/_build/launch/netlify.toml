@@ -7,14 +7,15 @@
 
 # Security headers: the live site's own, word for word, except the Content-Security-Policy, which lists only what the
 # new pages load. Scripts: the Google tag (Analytics and Ads) and CallRail. Frames: the Vimeo and YouTube players and
-# Google's ad frames. {{FONT_NOTE}}
+# Google's ad frames. One host is added to the live list, https://www.google.com for scripts, which Google's own
+# guide lists for Ads conversion tags. {{FONT_NOTE}}
 [[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.callrail.com https://*.callrail.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'{{STYLE_SRC}}; img-src 'self' data: https:; font-src 'self'{{FONT_SRC}}; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com https://*.callrail.com; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://td.doubleclick.net https://*.doubleclick.net https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.callrail.com https://*.callrail.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com; style-src 'self' 'unsafe-inline'{{STYLE_SRC}}; img-src 'self' data: https:; font-src 'self'{{FONT_SRC}}; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com https://*.callrail.com; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://td.doubleclick.net https://*.doubleclick.net https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 

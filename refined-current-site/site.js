@@ -101,8 +101,7 @@
             send({ method: 'addEventListener', value: ev });
           });
           if (!wantPlay) send({ method: 'pause' });
-        } else if (m.event === 'playing' || m.event === 'bufferend' ||
-                   ((m.event === 'timeupdate' || m.event === 'playProgress') && m.data && m.data.seconds > 0)) {
+        } else if (m.event === 'playing' || ((m.event === 'timeupdate' || m.event === 'playProgress') && m.data && m.data.seconds > 0)) {
           if (wantPlay) show(500);
         } else if (m.event === 'bufferstart' || m.event === 'pause' || m.event === 'ended' || m.event === 'finish' || m.event === 'error') {
           hide();
@@ -118,6 +117,7 @@
           /* Vimeo answers a "ping" only once its player has started, which is some time after the frame loads,
              so keep asking for a while. If it never answers (blocked, offline, an error page) the still stays. */
           var tries = 0;
+          clearInterval(asking);
           asking = setInterval(function () { if (heard || ++tries > 75) clearInterval(asking); else send({ method: 'ping' }); }, 400);
           send({ method: 'ping' });
         }
@@ -186,6 +186,12 @@
     player.querySelector('.player-close').addEventListener('click', closePlayer);
     player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
   }
+  /* the stills were buttons before they were links, and a button answers to the space bar: keep that */
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== ' ' && e.key !== 'Spacebar') return;
+    var a = e.target.closest && e.target.closest('a[data-vimeo], a[data-youtube]');
+    if (a) { e.preventDefault(); a.click(); }
+  });
   d.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-vimeo], [data-youtube]');
     if (!btn || !player || typeof player.showModal !== 'function') return;
@@ -250,7 +256,8 @@
       slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
       if (n) n.textContent = (i + 1) + ' / ' + slides.length;
       if (cap) cap.textContent = slides[i].querySelector('img').getAttribute('alt') || '';
-      load((i + 1) % slides.length);
+      load((i + 1) % slides.length);                   /* fetch both neighbours, so Next and Previous never show an empty frame */
+      load((i - 1 + slides.length) % slides.length);
     }
     function restartBar() {
       if (!bar) return;
@@ -278,7 +285,11 @@
     });
     show.addEventListener('focusout', function (e) { if (!show.contains(e.relatedTarget)) { focused = false; schedule(); } });
     var x0 = null, y0 = 0;
-    show.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    show.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) { x0 = null; return; }   /* two fingers is a pinch, not a swipe */
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    show.addEventListener('touchcancel', function () { x0 = null; });
     show.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
@@ -294,8 +305,9 @@
     schedule();
   });
 
-  /* ----- quote forms. On mindinmotion.tv they are plain Netlify forms and this block does nothing.
-     On the review copy (<html data-review>) they check the fields and say they didn't send. ----- */
+  /* review-only:start */
+  /* ----- quote forms on the review copy (<html data-review>): check the fields and say they didn't send.
+     The launch build leaves this block out, and the forms there are plain Netlify forms. ----- */
   if (d.documentElement.hasAttribute('data-review')) {
     d.querySelectorAll('form.form').forEach(function (form) {
       form.addEventListener('submit', function (e) {
@@ -308,4 +320,5 @@
       });
     });
   }
+  /* review-only:end */
 })();

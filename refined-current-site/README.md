@@ -6,6 +6,7 @@ The current mindinmotion.tv layout, rebuilt without Tailwind or React, with Conc
 - `COPY-REVIEW.md`: every copy change from the approved Concept D copy, with the old line, the new line and why.
 - `_build/build.py`: writes all eleven pages (the eight, plus thank-you, privacy policy and 404). Run it from the repo root with `python3 refined-current-site/_build/build.py` (needs Pillow). Copy, work list, logos and slideshows all live in that file. With `--launch <folder>` it writes the launch build instead.
 - `_build/launch/`: the launch build's `netlify.toml`, `_redirects`, `robots.txt`, `llms.txt` and `manifest.json`.
+- `_build/checks/`: the checks that compare a launch build with the live site (`LAUNCH.md` says how to run them).
 - `SEO-CHANGES.md`: everything the SEO consultant needs to see. `LAUNCH.md`: how to launch and what was checked.
 - `site.css` and `site.js`: hand-written, no framework.
 - `img/`: images only this folder uses (founder photos, generated monochrome client logos, a few crops). Everything else comes from the shared `../assets/img/`. `img/t/` holds the smaller copies of each still that the script makes (640, 960 and 1280 pixels wide; 960 and 1440 for banners and slideshow photos). They and the logos are made once: delete a file to have it made again.

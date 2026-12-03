@@ -1,6 +1,6 @@
 # Search and tracking changes in the redesign
 
-For Joshua's SEO consultant, to review before anything launches. Nothing here is live. The redesign is compared with the live site as it stands on 2026-12-03 (the live repo's `main` at `184e528`, which is what mindinmotion.tv serves). Anything not listed stays exactly as it is now.
+For Joshua's SEO consultant, to review before anything launches. None of this is live. The redesign is compared with the live site as it stands on 2026-12-03 (the live repo's `main` at `184e528`, which is what mindinmotion.tv serves). Anything not listed stays exactly as it is now.
 
 There are two builds of the same pages:
 
@@ -11,18 +11,21 @@ The wording on the pages is the live site's, with a short list of exceptions. Th
 
 ## Questions for the consultant
 
-These are the three places where the redesign could cost something in search. Each has a one-line fix if he wants it.
+Six things are his to approve or send back. Each can be undone in one line of the build script.
 
-1. **"Video production" in visible text.** The homepage, Film, Post-Production and Contact no longer contain the phrase "video production" in text a visitor sees (it is still in the title, description and structured data). On live, the footers of the inner pages read "Video production for clients who care about quality. Based in Baltimore and Orlando." or "Video production based in Baltimore and Orlando.", and the homepage's hidden first-load copy has the phrase five times. The redesign uses the live homepage's footer line, "Creative Production & Post", on every page. Fix if wanted: the footer line becomes "Video production based in Baltimore." on every page.
-2. **Portfolio has about half the text.** 916 visible words on live, 482 in the redesign. The four Featured write-ups (Maryland Excels Campaign, Organ Donation Testimonials, Cuba Field Course Documentary, Lung Cancer Patient Stories) were replaced by six title-only tiles, so "Johns Hopkins" appears 3 times, down from 10. Post-Production is about 17% shorter (453 to 376 words). Commercial, Corporate and Film have more text than live. Fix if wanted: a one- or two-sentence caption under each of the six Featured tiles, taken from the live write-ups.
+1. **Five page titles gain "Baltimore"** (Joshua, 2026-12-03). On live, Commercial, Corporate, Post-Production, Portfolio and Contact don't name the city in the title. The new ones are in the table under "Titles and descriptions". If he chose the live titles on purpose, they go back.
+2. **Service-page intros were edited** (Joshua, 2026-12-03: remove the filler "without hurting keywords"). Slogan lines came out ("not just look good in a conference room", "work we take seriously", "To say we love making films is an understatement", "across the finish line" and the like) and plain statements went in. Every search phrase in each page's live title, H1 and intro is still there, at the same count or higher. The table under "Body text" has the counts. Old and new wording, line by line, is in COPY-REVIEW.md.
 3. **Three H1s were renamed** (About, Post-Production, Contact; table below). If any of them was his call, it goes back.
+4. **The footer line** on every page is now "Baltimore video production and post-production since 2012." On live it is "Creative Production & Post" on the homepage and two Orlando lines on the inner pages.
+5. **Breadcrumbs and FAQ.** Seven pages carry breadcrumb structured data although no breadcrumb is drawn on the page, and Contact's five questions are FAQ structured data but no longer headings. Google rarely shows FAQ results for sites like this one. His choice: draw a breadcrumb line or drop that data, and make the questions H3s again or leave them.
+6. **Privacy policy and the sitemap.** As on live, the privacy policy is indexable but not in the sitemap. Add it, or mark it noindex?
 
 ## What stays the same
 
 - **Page addresses.** All eight stay: `/`, `/commercial-video-production`, `/corporate-video-production`, `/film-production`, `/post-production`, `/about`, `/portfolio`, `/contact`. So do `/thank-you`, `/privacy-policy` and the 404 page, which now exist in the new design. Canonical tags are unchanged. Internal links use the clean addresses, so none goes through a redirect.
 - **Tracking.** The launch build puts the live site's own snippets on every page, character for character:
   - The Google tag (GA4 `G-QKX4700C3T` and Google Ads `AW-11297450275`), first thing in `<head>`, as now.
-  - The CallRail number swap (`swap.js`, company 848705250), last thing in `<body>`, as now. The phone number appears as `(443) 527-5181` with `tel:+14435275181` links, which is the number CallRail's script looks for. One difference: the privacy policy page now carries CallRail too, because the new header and footer show the phone number there.
+  - The CallRail number swap (`swap.js`, company 848705250), last thing in `<body>`, as now. The phone number is written as on live: `(443) 527-5181` in text and `tel:4435275181` in links. One difference: the privacy policy page now carries CallRail too, because the new header and footer show the phone number there. The swap itself can only be confirmed on the real domain (LAUNCH.md).
   - The Ads conversion `AW-11297450275/LgGdCP63vNwZEKPShYsq` on `/thank-you`, after the Google tag, as now.
   - Search Console: the live site has no verification tag or file in its pages, so verification is through DNS or the Google tag. Both carry over untouched.
 - **Contact form and conversion.** Same Netlify form name (`contact`), the same field names, the same required fields and the same option values. It posts to `/thank-you`, which fires the Ads conversion. Three small differences: "How did you hear about us?" sits before the message box instead of after it; the project-type label "Testimonial / Case Study" reads "Testimonial" (the value sent, `testimonial`, is the same); and the form sits beside the heading, as Squarespace's did, so it is in the first screen.
@@ -31,7 +34,7 @@ These are the three places where the redesign could cost something in search. Ea
 - **robots.txt.** Identical to live, byte for byte.
 - **Page titles.** Six of the eight are word for word the same. The other two only lose "& Orlando" (below).
 - **Picture addresses.** Everything the live site serves under `/images/` is still there at the same address (282 files), so pictures already in Google Images or linked from elsewhere keep working. The new pictures are added beside them.
-- **Security headers.** The live site's own (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and the rest). The Content-Security-Policy is the live one with the hosts only the old pages used taken out. It was tested in a browser against every page with the tracking scripts requested: no violations.
+- **Security headers.** The live site's own (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and the rest). The Content-Security-Policy is the live one with the hosts only the old pages used taken out and one added: `https://www.google.com` as a script source, which Google's own guide lists for Ads conversion tags. It was tested in a browser on every page with the real Google tag loaded and its outgoing calls stopped before they were sent: the tag made its Analytics, conversion and remarketing calls and the policy blocked none. The same test with the live site's script rules also blocked nothing, so nothing is wrong on live today.
 
 ## The one address change: the Orlando page
 
@@ -39,7 +42,7 @@ Joshua dropped Orlando on 2026-10-07, so `/orlando-commercial-video-production` 
 
 - 301 `/orlando-commercial-video-production` (with and without a trailing slash, and its `.html`) to `/commercial-video-production`.
 - The four old Orlando redirects (`/orlando`, `/orlando/`, `/orlando-video-production`, `/orlando-video-production/`) point straight at `/commercial-video-production`, so there are no redirect chains.
-- `sitemap.xml` lists 8 addresses, down from 9, in the live order with the live priorities. Their `lastmod` is the build date.
+- `sitemap.xml` lists 8 addresses, down from 9, in the live order with the live priorities. Their `lastmod` is the date the site's source last changed, so rebuilding unchanged pages doesn't move it.
 - `llms.txt` has no Orlando (the live file mentions it 8 times, plus the Kissimmee address and the 407 number), and "selected work and case studies" reads "selected work".
 - `manifest.json`'s description reads "serving Baltimore and the Mid-Atlantic".
 - The (407) 584-8891 number and the Kissimmee address come off the header, footer, contact page, thank-you page, 404 page and structured data.
@@ -52,23 +55,26 @@ Only Orlando, the film and client counts, and a few slogan endings come out. Eve
 | Page | Title | Meta description | Social (og) title and description |
 |---|---|---|---|
 | Home | "Video Production Baltimore & Orlando \| MindInMotion" becomes "Video Production Baltimore \| MindInMotion" | Drops "& Orlando" | Both drop Orlando |
-| Commercial | Same | Drops "that convert" and "& Orlando" | Description drops Orlando and "Cinematic storytelling that moves audiences." |
-| Corporate | Same | Drops "& Orlando" | Description drops Orlando and "Elevate your brand." |
+| Commercial | "Commercial Video Production \| MindInMotion" becomes "Commercial Video Production Baltimore \| MindInMotion" | Drops "that convert" and "& Orlando" | Title as the page title. Description drops Orlando and "Cinematic storytelling that moves audiences." |
+| Corporate | "Corporate Video Production \| MindInMotion" becomes "Corporate Video Production Baltimore \| MindInMotion" | Drops "& Orlando" | Title as the page title. Description drops Orlando and "Elevate your brand." |
 | Film | "Film Production Baltimore & Orlando \| MindInMotion" becomes "Film Production Baltimore \| MindInMotion" | "6 features screened at festivals worldwide" becomes "Our features have screened at festivals worldwide"; drops "& Orlando" | Title as the page title; description "6 feature films" becomes "Feature films" |
-| Post-Production | Same | Drops "& Orlando" | Description drops "Where the magic actually happens." |
+| Post-Production | "Post-Production Services \| MindInMotion" becomes "Post-Production Services Baltimore \| MindInMotion" | Drops "& Orlando" | Title as the page title. Description drops "Where the magic actually happens." |
 | About | Same | "6 feature films, 100+ clients including Johns Hopkins. Let's create together." becomes "Feature films and clients including Johns Hopkins." | Title drops "& Orlando" |
-| Portfolio | Same | Drops "See what we can create for you." | Same |
-| Contact | Same | Drops "Orlando," | Same |
+| Portfolio | "Our Work \| MindInMotion Video Production" becomes "Our Work \| Baltimore Video Production \| MindInMotion" | Drops "See what we can create for you." | Title as the page title |
+| Contact | "Contact Us \| MindInMotion Video Production" becomes "Contact Us \| Baltimore Video Production \| MindInMotion" | Drops "Orlando," | Same |
 | Thank-you, Privacy, 404 | Same | Same (none) | Same (none) |
+
+All titles are 54 characters or fewer. Meta descriptions are otherwise word for word.
 
 "Award-winning" stays wherever the live site has it.
 
 Other head tags:
 
 - **Keywords and author.** The live homepage and Portfolio have a keywords tag and the homepage an author tag. Both carry over, minus "Orlando video production". (Google ignores keywords.)
-- **Twitter description.** Now the same text as the social (og) description on every page. On live, Home and Film had a slightly different Twitter line.
-- **Added:** `og:site_name` on every page. **Unchanged:** `og:image` (the same `og-share.jpg`), `og:url`, `twitter:card`, the favicon, the icon and manifest links, the `llms.txt` link on the homepage, `theme-color`.
-- **Robots.** `index, follow` on the eight pages and the privacy policy; `noindex, nofollow` on thank-you and 404. As live.
+- **Twitter description.** Now the same text as the social (og) description on every page. On live, Home, Commercial, Corporate and Film had a slightly different Twitter line.
+- **Added:** `og:site_name` on every page; the manifest link and `theme-color` on the pages that lacked them (live has them on the homepage only). **Unchanged:** `og:image` (the same `og-share.jpg`), `og:url`, `twitter:card`, the favicon and icon links, the `llms.txt` link on the homepage.
+- **Loading hints** (no effect on search): the old font preload and the Vimeo and YouTube `dns-prefetch` lines are gone; each page with a banner preloads its banner picture; the font hosts get a `preconnect`. The viewport tag reads `initial-scale=1` for `initial-scale=1.0`.
+- **Robots.** `index, follow` on the eight pages and the privacy policy; `noindex, nofollow` on thank-you and 404. Same effect as live (live's Portfolio and privacy policy have no robots tag, which means the same thing).
 
 ## Headings
 
@@ -102,12 +108,26 @@ Every page has exactly one H1 and no skipped heading levels. (The live Film page
 
 ## Body text
 
-- **Service-page intros.** Back to the live wording (Joshua, 2026-10-20: "Longer wording please"), so the longer intros on Commercial, Corporate, Film and Post-Production read as on the live site, keywords included. The differences: Commercial drops its opening line ("Commercials live or die in the first three seconds. We get that.") and says "production, editing and color under one roof" instead of "production and post under one roof" (the final sound mix is done with partners); Film drops the feature-film count ("six feature films", now "our own features have screened at festivals across the globe; most are on major VOD platforms") and "in locations like Orlando", and reads "full-service" and "East Coast" (spelling only). Commercial, Corporate and Post-Production also gain one short line under the H1 ("TV spots, PSAs, recruitment ads and social cuts." / "Videos to train a team, tell a patient's story, or show donors where their money goes." / "Editing, color grading, VFX and motion graphics for films, commercials and corporate video.").
-- **Every phrase from each live service page's title, H1 and intro is still in that page's text**, at the same count or higher ("commercial video production", "corporate video production", "film production company", "Maryland", "Baltimore", "editing", "color grading", "VFX", "DaVinci Resolve" and so on).
+- **Service-page intros.** The live paragraphs, edited on 2026-12-03 to take out slogan lines (question 2 at the top). Each still says what the live one said, in plainer words, and keeps its search phrases. COPY-REVIEW.md has every old and new sentence. Commercial, Corporate and Post-Production also have one short line under the H1.
+- **Search phrases, counted in the text a visitor sees** (live, then the redesign):
+
+| Page | Words | Phrases |
+|---|---|---|
+| Home | 419, 600 | "video production" 5, 2 (live's five are in its hidden first-load copy); "Baltimore" 6, 5; "commercials" 1, 1; "corporate videos" 1, 1 |
+| Commercial | 292, 332 | "commercial video production" 1, 1; "commercial" 7, 8; "broadcast" 2, 2; "YouTube pre-roll" 1, 1; "ad agencies" 1, 1; "campaign" 3, 3; "Baltimore" 4, 4 |
+| Corporate | 282, 395 | "corporate video production" 1, 1; "corporate video" 2, 2; "training" 2, 3; "recruitment videos" 1, 1; "internal communications" 1, 1; "nonprofits" 2, 2; "Johns Hopkins" 1, 4; "Mid-Atlantic" 2, 2; "Baltimore" 4, 5 |
+| Film | 383, 393 | "film production company" 1, 1; "film production companies in Baltimore" 1, 1; "Maryland" 1, 1; "feature films" 2, 3; "East Coast" 1, 1; "Baltimore" 7, 5 |
+| Post-Production | 455, 375 | "post-production" 7, 8; "editing" 3, 3; "color grading" 1, 5; "VFX" 3, 5; "motion graphics" 2, 3; "DaVinci Resolve" 3, 3; "Baltimore" 6, 5 |
+| About | 652, 650 | "video production company" 1, 1; "Johns Hopkins" 4, 5; "Baltimore" 9, 7 |
+| Portfolio | 917, 635 | "video production" 1, 2; "commercial" 5, 7; "Johns Hopkins" 10, 6; "Maryland" 13, 12; "Baltimore" 4, 4 |
+| Contact | 494, 447 | "video production" 1, 2; "quote" 9, 9; "Mid-Atlantic" 2, 2; "Baltimore" 7, 6 |
+
+  Where "Baltimore" is lower, the missing ones are the "Baltimore and Orlando" footer and header lines.
 - **Homepage Featured Projects.** Six projects with no filter tabs, as on the Squarespace site: Maryland Excels - Moms at the Playground, AACPD Recruitment, Infinite Legacy - Chelsea, I Like Me, the Cuba Field Course and the Packard Center (Joshua, 2026-10-20). The live homepage shows eight plus the reel behind its filters. Every project is still on Portfolio and the service pages.
-- **Five videos removed from the site (Victor, confirmed by Joshua, 2026-11-02).** Johns Hopkins AAP 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships and FIVES Heart & Thunder are off Portfolio and the service pages. None of them was in the structured-data video list, so that list is unchanged. Portfolio's Featured Projects now shows the homepage's six instead of four write-ups (see the question about text volume at the top).
-- **Homepage services intro.** The sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." is cut (Victor, 2026-10-15). The H2 "Full-Service Production" and the four service descriptions stay word for word.
-- **Footer line.** "Creative Production & Post" on every page (the live homepage's line). See the first question at the top.
+- **Portfolio.** The four long Featured write-ups on live were replaced by the same six tiles as the homepage (Victor, 2026-11-02). Each of the six now has one or two sentences under it saying what the project is, who it was for and what it was used for, so the page keeps its client names and project types. It has 635 words to live's 917.
+- **Five videos removed from the site (Victor, confirmed by Joshua, 2026-11-02).** Johns Hopkins AAP 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships and FIVES Heart & Thunder are off Portfolio and the service pages. None of them was in the structured-data video list, so that list is unchanged.
+- **Homepage services.** The sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." is cut (Victor, 2026-10-15). The H2 "Full-Service Production" stays. Three of the four service descriptions change by a few words so they carry the page's phrases ("TV commercials, PSAs, and social media ads", "Corporate videos for recruitment, training, testimonials, and internal communications", "Video editing, color grading, and VFX"). The About paragraph now says "a video production company".
+- **Footer line.** "Baltimore video production and post-production since 2012." on every page (question 4 at the top).
 - **Removed site-wide.** Orlando, the stats row (100+ clients, 1.8M+ video views, 6 feature films) and the feature-film counts.
 - **Added.** The client logo wall, a client testimonial on Commercial, Corporate, Film and About (verbatim from the homepage), and the phone number in every closing section, where CallRail can swap it.
 - **Video links.** Each video still is a normal link to the video on Vimeo or YouTube (`vimeo.com/ID`, `youtu.be/ID`), as on the live service pages, so crawlers can follow them. A click plays the video in the page.
@@ -119,17 +139,24 @@ The live pages are a JavaScript app. Before the script runs, crawlers see a sepa
 
 On the new homepage, "award-winning video production company" appears in the description, social description and structured data rather than in a heading. The client names it listed are now the logo wall.
 
-Speed: the pages no longer load the 195 KB app script or the Tailwind stylesheet. Stills come in three sizes so phones fetch small files (on a phone, Portfolio's pictures drop from about 2.3 MB to 0.7 MB and the homepage's from 2.0 MB to 0.8 MB), the logo wall is a quarter of its earlier weight, pictures below the first screen load only when they are near, and the banner reels pause when they are off screen.
+Speed. The pages no longer load the 195 KB app script or the Tailwind stylesheet. Stills come in three sizes so phones fetch small files (on a phone, Portfolio's pictures drop from about 2.3 MB to 0.7 MB and the homepage's from 2.0 MB to 0.8 MB), the logo wall is a quarter of its earlier weight, pictures below the first screen load only when they are near, and the banner reels pause when they are off screen.
 
 ## Structured data (JSON-LD)
 
-- **Business.** Same name, Baltimore address, phone, email and founding year, and the same ID (`https://mindinmotion.tv/#organization`). The Kissimmee address, the 407 number and the Orlando and Florida service areas are removed. Added: map link, map coordinates, and both founders with their IMDb pages (inside the business entry, on every page). The type is LocalBusiness and ProfessionalService.
-- **Every page.** A WebPage entry. Every page except the homepage also has breadcrumbs. Breadcrumbs exist only in the structured data and are not shown on the page.
-- **Service pages.** A Service entry.
-- **Contact.** FAQPage for the five questions.
+On the eight main pages. Thank-you, privacy policy and 404 have none, as live.
+
+- **Business.** Same name, Baltimore address, phone, email and founding year, and the same ID (`https://mindinmotion.tv/#organization`). The type is LocalBusiness and ProfessionalService. Changes from live:
+  - The Kissimmee address, the 407 number and the Orlando and Florida service areas are removed.
+  - The map link and map coordinates move from the homepage's separate Baltimore location entry (`#baltimore`, now gone) into the business entry.
+  - Both founders are listed with their IMDb pages, so the two IMDb links move from the business's `sameAs` to the founders. The five social profiles stay in `sameAs`.
+  - `image` is the share picture (`og-share.jpg`); on live it is the logo. `logo` is unchanged.
+  - `telephone` is one number, not a list of two.
+  - The business entry is the same on every page. On live, the service pages and Contact each give the business a page-specific description. That text now sits on each page's own entries (next two lines).
+- **Each page.** A WebPage entry carrying the page's title and meta description. Every page except the homepage also has breadcrumbs, which exist only in the structured data and are not drawn on the page (question 5 at the top).
+- **Service pages.** A Service entry with the service name, the page's meta description, the provider and the area served.
+- **Contact.** FAQPage for the five questions. The text matches the page word for word.
 - **Portfolio.** The list of eight videos, as on live, field for field. One addition: each video also gives its player address (`embedUrl`), which is the field Google reads for embedded video. The watch-page address stays as it was.
 - **About.** Business, page and breadcrumb entries. The live About page has no structured data.
-- **Thank-you, Privacy, 404.** None, as live.
 
 All of it parses as valid JSON and every ID reference resolves.
 
@@ -144,8 +171,8 @@ The new design uses Libre Franklin. The review copy and, for now, the launch bui
 | Search engines | `noindex, nofollow, noarchive` | `index, follow` (thank-you and 404: `noindex, nofollow`) |
 | Tracking | None, so test visits stay out of the real data | Google tag, CallRail, Ads conversion |
 | Links | `.html` files (GitHub Pages) | Clean addresses |
-| Forms | Check the fields and say they didn't send | Plain Netlify forms posting to `/thank-you` |
+| Forms | Check the fields and say they didn't send | Plain Netlify forms posting to `/thank-you`. The review-only script block is left out of the shipped `site.js`. |
 | Pictures | `../assets/img/` and `img/` | `/images/` |
 | Extra files | None | `netlify.toml`, `_redirects`, `sitemap.xml`, `robots.txt`, `llms.txt`, `manifest.json`, `favicon.ico` |
 
-The launch build checks itself before it finishes and stops if any page lacks the tracking tags, has a `.html` link, points at a picture that isn't there, or carries the wrong robots setting.
+The launch build is assembled in a temporary folder and checked there. If any page lacks the whole Google tag or the CallRail script, has the conversion where it shouldn't be, has a `.html` link, points at a picture that isn't there, has a form that doesn't post to `/thank-you`, or carries the wrong robots setting, the build stops and writes nothing.
