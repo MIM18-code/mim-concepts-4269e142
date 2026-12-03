@@ -73,7 +73,7 @@ Other head tags:
 - **Keywords and author.** The live homepage and Portfolio have a keywords tag and the homepage an author tag. Both carry over, minus "Orlando video production". (Google ignores keywords.)
 - **Twitter description.** Now the same text as the social (og) description on every page. On live, Home, Commercial, Corporate and Film had a slightly different Twitter line.
 - **Added:** `og:site_name` on every page; the manifest link and `theme-color` on the pages that lacked them (live has them on the homepage only). **Unchanged:** `og:image` (the same `og-share.jpg`), `og:url`, `twitter:card`, the favicon and icon links, the `llms.txt` link on the homepage.
-- **Loading hints** (no effect on search): the old font preload and the Vimeo and YouTube `dns-prefetch` lines are gone; each page with a banner preloads its banner picture; the font hosts get a `preconnect`. The viewport tag reads `initial-scale=1` for `initial-scale=1.0`.
+- **Loading hints** (no effect on search): the old font preload and the Vimeo and YouTube `dns-prefetch` lines are gone; each page with a banner preloads its banner picture; the new font file is preloaded from the site. The viewport tag reads `initial-scale=1` for `initial-scale=1.0`.
 - **Robots.** `index, follow` on the eight pages and the privacy policy; `noindex, nofollow` on thank-you and 404. Same effect as live (live's Portfolio and privacy policy have no robots tag, which means the same thing).
 
 ## Headings
@@ -162,7 +162,7 @@ All of it parses as valid JSON and every ID reference resolves.
 
 ## Fonts
 
-The new design uses Libre Franklin. The review copy and, for now, the launch build load it from Google Fonts, so the launch security policy allows Google's two font hosts and the privacy policy says so. The live site serves its font from mindinmotion.tv. To do the same, put the font file at `refined-current-site/fonts/libre-franklin-latin.woff2` and rebuild: the pages, the security policy and the privacy policy all switch over on their own.
+The new design uses Libre Franklin, served from mindinmotion.tv itself (`/fonts/libre-franklin-latin.woff2`, one 29 KB file for both weights), as the live site serves its own font. The pages make no request to Google Fonts, so the security policy keeps the live rule that fonts come only from the site, and the privacy policy needs no line about it. The font is open source (SIL Open Font License; the licence text is beside the file).
 
 ## What the launch build changes from the review copy
 

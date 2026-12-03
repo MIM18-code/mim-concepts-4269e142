@@ -9,6 +9,7 @@ The current mindinmotion.tv layout, rebuilt without Tailwind or React, with Conc
 - `_build/checks/`: the checks that compare a launch build with the live site (`LAUNCH.md` says how to run them).
 - `SEO-CHANGES.md`: everything the SEO consultant needs to see. `LAUNCH.md`: how to launch and what was checked.
 - `site.css` and `site.js`: hand-written, no framework.
+- `fonts/`: Libre Franklin (Latin, one variable file for weights 400 to 700) from Google Fonts, with its licence (`OFL.txt`). While the file is there the pages use it; without it the build falls back to loading the font from Google Fonts and allows Google's font hosts in the launch security policy.
 - `img/`: images only this folder uses (founder photos, generated monochrome client logos, a few crops). Everything else comes from the shared `../assets/img/`. `img/t/` holds the smaller copies of each still that the script makes (640, 960 and 1280 pixels wide; 960 and 1440 for banners and slideshow photos). They and the logos are made once: delete a file to have it made again.
 
 Client logos are generated from the source files in `../assets/img/` (and `img/logos-src/` for ones added here) into flat bone-colored PNGs in `img/logos/`. A client with no logo file yet shows its name in type.
