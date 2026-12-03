@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-review>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Review copy: hidden from search engines. At launch, drop this line; the live pages use index, follow. -->
+<!-- Review copy: hidden from search engines and without tracking. build.py --launch writes the real pages. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Contact Us | MindInMotion Video Production</title>
 <meta name="description" content="Contact MindInMotion for a free video production quote. We serve Baltimore and the Mid-Atlantic region. Get a response within 24 hours.">
@@ -26,8 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="site.css?v=e7597a52">
+<link rel="stylesheet" href="site.css?v=ebfb4f14">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +36,7 @@
     "LocalBusiness",
     "ProfessionalService"
    ],
-   "@id": "https://mindinmotion.tv/#business",
+   "@id": "https://mindinmotion.tv/#organization",
    "name": "MindInMotion",
    "url": "https://mindinmotion.tv/",
    "logo": "https://mindinmotion.tv/images/mindinmotion-logo.png",
@@ -101,7 +100,7 @@
    "name": "Contact Us | MindInMotion Video Production",
    "description": "Contact MindInMotion for a free video production quote. We serve Baltimore and the Mid-Atlantic region. Get a response within 24 hours.",
    "about": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    }
   },
   {
@@ -217,32 +216,31 @@
       </div>
       <div class="contact-form">
         <h2 id="h-form" class="form-h">Get Your Free Quote</h2>
-        <form class="form" name="contact" method="POST" action="thank-you" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="form" name="contact" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact">
-          <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="field"><label for="f-name">Your Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="f-name">Your Name<span aria-hidden="true"> *</span></label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-org">Company / Organization</label><input id="f-org" name="company" autocomplete="organization"></div>
-          <div class="field"><label for="f-email">Email Address *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-email">Email Address<span aria-hidden="true"> *</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-type">Project Type *</label><select id="f-type" name="project-type" required><option value="" disabled selected>Select a project type</option><option value="commercial">Commercial / Advertising</option><option value="corporate">Corporate Video</option><option value="recruitment">Recruitment / HR Video</option><option value="testimonial">Testimonial</option><option value="documentary">Documentary</option><option value="film">Film / Narrative</option><option value="music-video">Music Video</option><option value="post-production">Post-Production Only</option><option value="other">Other</option></select></div>
-          <div class="field"><label for="f-budget">Budget Range *</label><select id="f-budget" name="budget" required><option value="" disabled selected>Select your budget</option><option value="under-2.5k">Under $2,500</option><option value="2.5-5k">$2,500 - $5,000</option><option value="5-10k">$5,000 - $10,000</option><option value="10-20k">$10,000 - $20,000</option><option value="20k+">$20,000+</option><option value="not-sure">Not sure yet</option></select></div>
-          <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline"><option value="" disabled selected>When do you need this?</option><option value="asap">As soon as possible</option><option value="1-month">Within 1 month</option><option value="1-3-months">1-3 months</option><option value="3-6-months">3-6 months</option><option value="flexible">Flexible / Not urgent</option></select></div>
-          <div class="field"><label for="f-how">How did you hear about us?</label><select id="f-how" name="how-found"><option value="" disabled selected>Select an option</option><option value="google">Google Search</option><option value="referral">Referral</option><option value="social">Social Media</option><option value="vimeo">Vimeo</option><option value="previous-client">Previous Client</option><option value="other">Other</option></select></div>
-          <div class="field full"><label for="f-msg">Tell Us About Your Project *</label><textarea id="f-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-          <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="https://mindinmotion.tv/privacy-policy">Privacy Policy</a>.</p>
+          <div class="field"><label for="f-type">Project Type<span aria-hidden="true"> *</span></label><select id="f-type" name="project-type" required><option value="" disabled selected>Select a project type</option><option value="commercial">Commercial / Advertising</option><option value="corporate">Corporate Video</option><option value="recruitment">Recruitment / HR Video</option><option value="testimonial">Testimonial</option><option value="documentary">Documentary</option><option value="film">Film / Narrative</option><option value="music-video">Music Video</option><option value="post-production">Post-Production Only</option><option value="other">Other</option></select></div>
+          <div class="field"><label for="f-budget">Budget Range<span aria-hidden="true"> *</span></label><select id="f-budget" name="budget" required><option value="" disabled selected>Select your budget</option><option value="under-2.5k">Under $2,500</option><option value="2.5-5k">$2,500 - $5,000</option><option value="5-10k">$5,000 - $10,000</option><option value="10-20k">$10,000 - $20,000</option><option value="20k+">$20,000+</option><option value="not-sure">Not sure yet</option></select></div>
+          <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline"><option value="">When do you need this?</option><option value="asap">As soon as possible</option><option value="1-month">Within 1 month</option><option value="1-3-months">1-3 months</option><option value="3-6-months">3-6 months</option><option value="flexible">Flexible / Not urgent</option></select></div>
+          <div class="field"><label for="f-how">How did you hear about us?</label><select id="f-how" name="how-found"><option value="">Select an option</option><option value="google">Google Search</option><option value="referral">Referral</option><option value="social">Social Media</option><option value="vimeo">Vimeo</option><option value="previous-client">Previous Client</option><option value="other">Other</option></select></div>
+          <div class="field full"><label for="f-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="f-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
+          <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
           <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
           <p class="note full">We respond within 24 hours.</p>
           <p class="form-status full" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
       <aside class="side" aria-labelledby="h-touch">
-        <h2 id="h-touch">Get In Touch</h2>
+        <h2 id="h-touch">Get in Touch</h2>
         <dl class="contact-list">
           <div><dt>Baltimore</dt><dd>3617 Chestnut Ave<br>Baltimore, MD 21211<br><span style="color:var(--bone-3)">Serving Maryland, DC &amp; the <span class="nw">Mid-Atlantic</span></span></dd></div>
           <div><dt>Phone</dt><dd><a href="tel:+14435275181">(443) 527-5181</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></dd></div>
         </dl>
-        <p class="note">We respond within 24 hours</p>
         <h2 style="margin-top:44px">What happens next?</h2>
         <ol class="steps">
           <li>We'll review your project details and set up a call</li>
@@ -292,7 +290,7 @@
     </div>
     <div class="foot-base">
       <p>&copy; 2026 MindInMotion. All rights reserved.</p>
-      <p><a href="https://mindinmotion.tv/privacy-policy">Privacy</a></p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>
@@ -300,6 +298,6 @@
   <div class="player-head"><p class="player-title ui" id="player-title" style="font-size:16px;letter-spacing:0;font-weight:700">Video</p><button class="player-close" type="button">Close</button></div>
   <div class="player-frame"></div>
 </dialog>
-<script src="site.js?v=1e0fd70d"></script>
+<script src="site.js?v=cb74b871"></script>
 </body>
 </html>

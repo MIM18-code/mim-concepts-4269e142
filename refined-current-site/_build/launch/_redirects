@@ -1,0 +1,47 @@
+# mindinmotion.tv redirects. Written by refined-current-site/_build/build.py --launch from _build/launch/_redirects.
+# Every rule ends in "!" so it wins even if a file of that name exists.
+
+# Old Squarespace addresses
+/blog/how-to-start-up-your-own-post-production-companies  /post-production    301!
+/blog                                  /post-production                       301!
+/blog/*                                /post-production                       301!
+
+/our-team                              /about                                 301!
+/our-team/                             /about                                 301!
+
+/commercial                            /commercial-video-production           301!
+/commercial/                           /commercial-video-production           301!
+
+/corporate                             /corporate-video-production            301!
+/corporate/                            /corporate-video-production            301!
+
+/film                                  /film-production                       301!
+/film/                                 /film-production                       301!
+
+/nonprofit                             /portfolio                             301!
+/nonprofit/                            /portfolio                             301!
+
+/post-services                         /post-production                       301!
+/post-services/                        /post-production                       301!
+
+# Orlando was dropped (2026-10-07). The Orlando page and every old Orlando address go straight to the
+# Commercial page, in one hop.
+/orlando-commercial-video-production       /commercial-video-production       301!
+/orlando-commercial-video-production/      /commercial-video-production       301!
+/orlando-commercial-video-production.html  /commercial-video-production       301!
+/orlando-video-production              /commercial-video-production           301!
+/orlando-video-production/             /commercial-video-production           301!
+/orlando                               /commercial-video-production           301!
+/orlando/                              /commercial-video-production           301!
+
+# Repo files that are not site content (only matter if the repo root is the publish folder)
+/README.md          /404.html  404!
+/DEPLOY.md          /404.html  404!
+/LAUNCH.md          /404.html  404!
+/deploy.sh          /404.html  404!
+/package.json       /404.html  404!
+/package-lock.json  /404.html  404!
+/netlify.toml       /404.html  404!
+/_build/*           /404.html  404!
+/src/*              /404.html  404!
+/scripts/*          /404.html  404!

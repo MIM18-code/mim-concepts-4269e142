@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-review>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Review copy: hidden from search engines. At launch, drop this line; the live pages use index, follow. -->
+<!-- Review copy: hidden from search engines and without tracking. build.py --launch writes the real pages. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Commercial Video Production | MindInMotion</title>
 <meta name="description" content="TV commercials, digital ads &amp; brand videos. Award-winning commercial video production in Baltimore. Request a free quote today.">
@@ -26,8 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=e7597a52">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preload" as="image" href="../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp" imagesrcset="img/t/Screenshot-2024-01-18-at-2.56.49-PM-960.webp 960w, img/t/Screenshot-2024-01-18-at-2.56.49-PM-1440.webp 1440w, ../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp 2500w" imagesizes="(max-width: 760px) 100vw, max(100vw, 178vh)" fetchpriority="high">
+<link rel="stylesheet" href="site.css?v=ebfb4f14">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +38,7 @@
     "LocalBusiness",
     "ProfessionalService"
    ],
-   "@id": "https://mindinmotion.tv/#business",
+   "@id": "https://mindinmotion.tv/#organization",
    "name": "MindInMotion",
    "url": "https://mindinmotion.tv/",
    "logo": "https://mindinmotion.tv/images/mindinmotion-logo.png",
@@ -101,7 +102,7 @@
    "name": "Commercial Video Production | MindInMotion",
    "description": "TV commercials, digital ads & brand videos. Award-winning commercial video production in Baltimore. Request a free quote today.",
    "about": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    }
   },
   {
@@ -125,7 +126,7 @@
    "@type": "Service",
    "serviceType": "Commercial video production",
    "provider": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    },
    "areaServed": [
     "Baltimore",
@@ -179,7 +180,7 @@
 <main id="main">
 
   <section class="phero svc">
-    <div class="hero-media" data-bg="youtube:byswLHwqo2M"><img src="../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp" width="2500" height="1406" alt="Two young girls play in a purple and yellow toy car outdoors." style="object-position:50% 18%" fetchpriority="high"></div>
+    <div class="hero-media" data-bg="youtube:byswLHwqo2M"><img src="../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp" width="2500" height="1406" alt="Two young girls play in a purple and yellow toy car outdoors." style="object-position:50% 18%" srcset="img/t/Screenshot-2024-01-18-at-2.56.49-PM-960.webp 960w, img/t/Screenshot-2024-01-18-at-2.56.49-PM-1440.webp 1440w, ../assets/img/Screenshot-2024-01-18-at-2.56.49-PM.webp 2500w" sizes="(max-width: 760px) 100vw, max(100vw, 178vh)" fetchpriority="high"></div>
     <div class="wrap">
       <h1>Commercial Video Production</h1>
       <p class="lede">TV spots, PSAs, recruitment ads and social cuts.</p>
@@ -189,57 +190,57 @@
   <section class="sec">
     <div class="wrap intro-text">
       <div class="prose"><p>Our team has spent years crafting spots that grab attention and hold it—for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. We've partnered with ad agencies and brands directly to produce campaigns that actually perform, not just look good in a conference room.</p><p>What sets us apart is our background in narrative filmmaking. Every commercial we produce has intention behind every frame: motivated lighting, purposeful camera movement, performances that feel real. Whether it's a 15-second social cut or a 60-second broadcast spot, we approach it with the same discipline we bring to feature films. That's how you make something memorable when you're competing with a skip button.</p><p>We work fast when you need it and thorough when you don't. From concept through final delivery, we handle production, editing and color under one roof—which means fewer handoffs, tighter timelines, and creative that stays consistent from first frame to last. If you've got a campaign coming up, <a href="contact.html">let's talk</a>.</p></div>
-      <div class="intro-side"><div class="btns"><button class="btn" type="button" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</button></div></div>
+      <div class="intro-side"><div class="btns"><a class="btn" href="https://vimeo.com/851026180" target="_blank" rel="noopener" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</a></div></div>
     </div>
   </section>
   <section class="sec" aria-labelledby="h-work">
     <div class="wrap">
-      <div class="sec-head"><h2 id="h-work" class="h2">Selected Work</h2><p class="lede">A few of the commercials we’ve produced.</p></div>
+      <div class="sec-head"><h2 id="h-work" class="h2">Selected Work</h2><p class="lede">A few of the commercials we've produced.</p></div>
       <ul class="grid" id="work-grid">
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="794207449" data-title="Maryland Excels: Good Mom TV PSA" aria-label="Play Maryland Excels: Good Mom TV PSA"><img src="../assets/img/Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp" width="2500" height="1406" alt="A woman stands in a dark bathroom at night, lit by cold blue light." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/794207449" target="_blank" rel="noopener" data-vimeo="794207449" data-title="Maryland Excels: Good Mom TV PSA" aria-label="Play Maryland Excels: Good Mom TV PSA"><img src="img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-960.webp 960w, img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A woman stands in a dark bathroom at night, lit by cold blue light." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Maryland Excels: Good Mom TV PSA</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial">
-          <button class="tile-frame" type="button" data-vimeo="723880294" data-title="AACPD Recruitment" aria-label="Play AACPD Recruitment"><img src="../assets/img/Screen-Shot-2022-06-24-at-5.40.56-PM.webp" width="2500" height="1406" alt="A young woman at night, rim-lit, with red and blue police lights blurred behind her." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/723880294" target="_blank" rel="noopener" data-vimeo="723880294" data-title="AACPD Recruitment" aria-label="Play AACPD Recruitment"><img src="img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-960.webp 960w, img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A young woman at night, rim-lit, with red and blue police lights blurred behind her." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">AACPD Recruitment</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="794227360" data-title="Maryland Excels: You Wouldn&#x27;t PSA" aria-label="Play Maryland Excels: You Wouldn&#x27;t PSA"><img src="../assets/img/Screen-Shot-2023-01-30-at-2.23.33-PM.webp" width="2500" height="1406" alt="Seen from inside a patient&#x27;s mouth: a man in a surgical mask and magnifying loupes raises a drill." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/794227360" target="_blank" rel="noopener" data-vimeo="794227360" data-title="Maryland Excels: You Wouldn&#x27;t PSA" aria-label="Play Maryland Excels: You Wouldn&#x27;t PSA"><img src="img/t/Screen-Shot-2023-01-30-at-2.23.33-PM-960.webp" srcset="img/t/Screen-Shot-2023-01-30-at-2.23.33-PM-640.webp 640w, img/t/Screen-Shot-2023-01-30-at-2.23.33-PM-960.webp 960w, img/t/Screen-Shot-2023-01-30-at-2.23.33-PM-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="Seen from inside a patient&#x27;s mouth: a man in a surgical mask and magnifying loupes raises a drill." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Maryland Excels: You Wouldn&#x27;t PSA</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="904194910" data-title="Maryland Excels: Checklist Moments" aria-label="Play Maryland Excels: Checklist Moments"><img src="../assets/img/vimeo-1784674291.webp" width="640" height="360" alt="A small child with curly hair holds a parent&#x27;s hand." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/904194910" target="_blank" rel="noopener" data-vimeo="904194910" data-title="Maryland Excels: Checklist Moments" aria-label="Play Maryland Excels: Checklist Moments"><img src="../assets/img/vimeo-1784674291.webp" width="640" height="360" alt="A small child with curly hair holds a parent&#x27;s hand." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Maryland Excels: Checklist Moments</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial">
-          <button class="tile-frame" type="button" data-vimeo="762000615" data-title="WellPoint commercial" aria-label="Play WellPoint commercial"><img src="../assets/img/Screen-Shot-2022-10-19-at-3.10.25-PM.webp" width="2500" height="1406" alt="A mother and daughter read together on a bedroom floor." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/762000615" target="_blank" rel="noopener" data-vimeo="762000615" data-title="WellPoint commercial" aria-label="Play WellPoint commercial"><img src="img/t/Screen-Shot-2022-10-19-at-3.10.25-PM-960.webp" srcset="img/t/Screen-Shot-2022-10-19-at-3.10.25-PM-640.webp 640w, img/t/Screen-Shot-2022-10-19-at-3.10.25-PM-960.webp 960w, img/t/Screen-Shot-2022-10-19-at-3.10.25-PM-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A mother and daughter read together on a bedroom floor." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">WellPoint commercial</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="723874620" data-title="Maryland Excels: Moms at the Playground" aria-label="Play Maryland Excels: Moms at the Playground"><img src="../assets/img/Screen-Shot-2022-06-24-at-5.18.24-PM.webp" width="1200" height="675" alt="A girl in a yellow dress runs past two mothers sitting on a playground bench." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/723874620" target="_blank" rel="noopener" data-vimeo="723874620" data-title="Maryland Excels: Moms at the Playground" aria-label="Play Maryland Excels: Moms at the Playground"><img src="img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-960.webp 960w, ../assets/img/Screen-Shot-2022-06-24-at-5.18.24-PM.webp 1200w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1200" height="675" alt="A girl in a yellow dress runs past two mothers sitting on a playground bench." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Maryland Excels: Moms at the Playground</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="794249489" data-title="MSDE: Illegal Childcare PSA" aria-label="Play MSDE: Illegal Childcare PSA"><img src="../assets/img/Screenshot-2024-01-18-at-2.33.57-PM.webp" width="2500" height="1406" alt="A couple sits on a living room couch, one of them working on a laptop." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/794249489" target="_blank" rel="noopener" data-vimeo="794249489" data-title="MSDE: Illegal Childcare PSA" aria-label="Play MSDE: Illegal Childcare PSA"><img src="img/t/Screenshot-2024-01-18-at-2.33.57-PM-960.webp" srcset="img/t/Screenshot-2024-01-18-at-2.33.57-PM-640.webp 640w, img/t/Screenshot-2024-01-18-at-2.33.57-PM-960.webp 960w, img/t/Screenshot-2024-01-18-at-2.33.57-PM-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A couple sits on a living room couch, one of them working on a laptop." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">MSDE: Illegal Childcare PSA</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial">
-          <button class="tile-frame" type="button" data-vimeo="1019980973?h=63b47d2669" data-title="Bennett&#x27;s Curse St. Patrick&#x27;s Day" aria-label="Play Bennett&#x27;s Curse St. Patrick&#x27;s Day"><img src="img/bennetts-curse-st-patricks-day.webp" width="2500" height="1406" alt="A rotting, green-lit zombie face in close-up." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/1019980973/63b47d2669" target="_blank" rel="noopener" data-vimeo="1019980973?h=63b47d2669" data-title="Bennett&#x27;s Curse St. Patrick&#x27;s Day" aria-label="Play Bennett&#x27;s Curse St. Patrick&#x27;s Day"><img src="img/t/bennetts-curse-st-patricks-day-960.webp" srcset="img/t/bennetts-curse-st-patricks-day-640.webp 640w, img/t/bennetts-curse-st-patricks-day-960.webp 960w, img/t/bennetts-curse-st-patricks-day-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A rotting, green-lit zombie face in close-up." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Bennett&#x27;s Curse St. Patrick&#x27;s Day</h3>
           </div>
@@ -261,7 +262,7 @@
     </div>
     <div class="show" data-interval="3500" role="region" aria-roledescription="carousel" aria-label="Behind the Scenes photos">
       <div class="show-stage">
-        <figure class="on"><img src="../assets/img/bts/commercial/01-dolly-track.webp" width="2000" height="1500" alt="Camera operator on dolly track filming alongside lighting setup outdoors" decoding="async"></figure><figure><img src="../assets/img/bts/commercial/02-living-room-crew.webp" width="2000" height="1500" alt="Film crew shooting a family scene on a living room set" decoding="async" loading="lazy"></figure><figure><img data-src="../assets/img/bts/commercial/03-living-room-monitor.webp" width="2000" height="1500" alt="Monitor showing the family scene being filmed in a living room" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/04-park-shoot.webp" width="2000" height="1334" alt="Crew filming an actor in a park under tall trees" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/05-park-boom.webp" width="2000" height="1334" alt="Boom operator and camera operator filming an actor in a park" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/06-assistant-director.webp" width="2000" height="1334" alt="Assistant director with radio and clipboard on an outdoor set" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/07-crew-monitor-outdoors.webp" width="2000" height="1334" alt="Crew gathered around a camera monitor during an outdoor shoot" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/08-building-entrance.webp" width="2000" height="1334" alt="Crew filming a scene outside a glass office building" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/09-doctor-scene.webp" width="2000" height="1334" alt="Actor in a white coat on set between takes" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/10-bedroom-monitor.webp" width="2000" height="1334" alt="Two crew members smiling behind a camera monitor in a child&#x27;s bedroom" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/11-couch-scene.webp" width="2000" height="1334" alt="Actors reading papers on a couch during a scene" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/12-laptop-scene.webp" width="2000" height="1334" alt="Camera framing an actor with a laptop on a living room couch" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/13-studio-officers.webp" width="2000" height="1334" alt="Crew filming a uniformed officer on a dark studio set" decoding="async"></figure><figure><img data-src="../assets/img/bts/commercial/14-officer-smiling.webp" width="2000" height="1334" alt="Smiling officer on a black studio set during a recruitment shoot" decoding="async"></figure>
+        <figure class="on"><img src="../assets/img/bts/commercial/01-dolly-track.webp" srcset="img/t/bts/commercial/01-dolly-track-960.webp 960w, img/t/bts/commercial/01-dolly-track-1440.webp 1440w, ../assets/img/bts/commercial/01-dolly-track.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Camera operator on dolly track filming alongside lighting setup outdoors" decoding="async" loading="lazy"></figure><figure><img src="../assets/img/bts/commercial/02-living-room-crew.webp" srcset="img/t/bts/commercial/02-living-room-crew-960.webp 960w, img/t/bts/commercial/02-living-room-crew-1440.webp 1440w, ../assets/img/bts/commercial/02-living-room-crew.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Film crew shooting a family scene on a living room set" decoding="async" loading="lazy"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/03-living-room-monitor.webp" data-srcset="img/t/bts/commercial/03-living-room-monitor-960.webp 960w, img/t/bts/commercial/03-living-room-monitor-1440.webp 1440w, ../assets/img/bts/commercial/03-living-room-monitor.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Monitor showing the family scene being filmed in a living room" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/04-park-shoot.webp" data-srcset="img/t/bts/commercial/04-park-shoot-960.webp 960w, img/t/bts/commercial/04-park-shoot-1440.webp 1440w, ../assets/img/bts/commercial/04-park-shoot.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming an actor in a park under tall trees" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/05-park-boom.webp" data-srcset="img/t/bts/commercial/05-park-boom-960.webp 960w, img/t/bts/commercial/05-park-boom-1440.webp 1440w, ../assets/img/bts/commercial/05-park-boom.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Boom operator and camera operator filming an actor in a park" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/06-assistant-director.webp" data-srcset="img/t/bts/commercial/06-assistant-director-960.webp 960w, img/t/bts/commercial/06-assistant-director-1440.webp 1440w, ../assets/img/bts/commercial/06-assistant-director.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Assistant director with radio and clipboard on an outdoor set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/07-crew-monitor-outdoors.webp" data-srcset="img/t/bts/commercial/07-crew-monitor-outdoors-960.webp 960w, img/t/bts/commercial/07-crew-monitor-outdoors-1440.webp 1440w, ../assets/img/bts/commercial/07-crew-monitor-outdoors.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew gathered around a camera monitor during an outdoor shoot" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/08-building-entrance.webp" data-srcset="img/t/bts/commercial/08-building-entrance-960.webp 960w, img/t/bts/commercial/08-building-entrance-1440.webp 1440w, ../assets/img/bts/commercial/08-building-entrance.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming a scene outside a glass office building" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/09-doctor-scene.webp" data-srcset="img/t/bts/commercial/09-doctor-scene-960.webp 960w, img/t/bts/commercial/09-doctor-scene-1440.webp 1440w, ../assets/img/bts/commercial/09-doctor-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Actor in a white coat on set between takes" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/10-bedroom-monitor.webp" data-srcset="img/t/bts/commercial/10-bedroom-monitor-960.webp 960w, img/t/bts/commercial/10-bedroom-monitor-1440.webp 1440w, ../assets/img/bts/commercial/10-bedroom-monitor.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Two crew members smiling behind a camera monitor in a child&#x27;s bedroom" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/11-couch-scene.webp" data-srcset="img/t/bts/commercial/11-couch-scene-960.webp 960w, img/t/bts/commercial/11-couch-scene-1440.webp 1440w, ../assets/img/bts/commercial/11-couch-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Actors reading papers on a couch during a scene" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/12-laptop-scene.webp" data-srcset="img/t/bts/commercial/12-laptop-scene-960.webp 960w, img/t/bts/commercial/12-laptop-scene-1440.webp 1440w, ../assets/img/bts/commercial/12-laptop-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Camera framing an actor with a laptop on a living room couch" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/13-studio-officers.webp" data-srcset="img/t/bts/commercial/13-studio-officers-960.webp 960w, img/t/bts/commercial/13-studio-officers-1440.webp 1440w, ../assets/img/bts/commercial/13-studio-officers.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming a uniformed officer on a dark studio set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/commercial/14-officer-smiling.webp" data-srcset="img/t/bts/commercial/14-officer-smiling-960.webp 960w, img/t/bts/commercial/14-officer-smiling-1440.webp 1440w, ../assets/img/bts/commercial/14-officer-smiling.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Smiling officer on a black studio set during a recruitment shoot" decoding="async"></figure>
       </div>
       <div class="show-bar">
         <div class="show-ctl">
@@ -312,7 +313,7 @@
     </div>
     <div class="foot-base">
       <p>&copy; 2026 MindInMotion. All rights reserved.</p>
-      <p><a href="https://mindinmotion.tv/privacy-policy">Privacy</a></p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>
@@ -320,6 +321,6 @@
   <div class="player-head"><p class="player-title ui" id="player-title" style="font-size:16px;letter-spacing:0;font-weight:700">Video</p><button class="player-close" type="button">Close</button></div>
   <div class="player-frame"></div>
 </dialog>
-<script src="site.js?v=1e0fd70d"></script>
+<script src="site.js?v=cb74b871"></script>
 </body>
 </html>

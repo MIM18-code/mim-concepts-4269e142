@@ -1,0 +1,114 @@
+# mindinmotion.tv on Netlify. Written by refined-current-site/_build/build.py --launch from _build/launch/netlify.toml.
+# The site is plain files built ahead of time, so Netlify has nothing to build: it publishes this folder as it is.
+
+[build]
+  command = ""
+  publish = "."
+
+# Security headers: the live site's own, word for word, except the Content-Security-Policy, which lists only what the
+# new pages load. Scripts: the Google tag (Analytics and Ads) and CallRail. Frames: the Vimeo and YouTube players and
+# Google's ad frames. {{FONT_NOTE}}
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://cdn.callrail.com https://*.callrail.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'{{STYLE_SRC}}; img-src 'self' data: https:; font-src 'self'{{FONT_SRC}}; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.doubleclick.net https://*.googleadservices.com https://*.googlesyndication.com https://*.callrail.com; frame-src https://player.vimeo.com https://www.youtube-nocookie.com https://td.doubleclick.net https://*.doubleclick.net https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Fonts never change under the same name: cache for a year.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Image filenames change when the picture changes, so cache them for one week.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# The pages link the stylesheet and script with a version taken from their contents (site.css?v=...), so a changed
+# file gets a new address and browsers can keep each version for a year.
+[[headers]]
+  for = "/site.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/site.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Allow AI crawlers to access llms.txt easily
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+    Cache-Control = "public, max-age=86400"
+    X-Robots-Tag = "all"
+
+# .html -> clean-route 301s (Netlify does not support suffix wildcards like /*.html).
+# The old Orlando addresses are in _redirects.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/commercial-video-production.html"
+  to = "/commercial-video-production"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/corporate-video-production.html"
+  to = "/corporate-video-production"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/film-production.html"
+  to = "/film-production"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/portfolio.html"
+  to = "/portfolio"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/post-production.html"
+  to = "/post-production"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you"
+  status = 301
+  force = true

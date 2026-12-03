@@ -11,6 +11,7 @@
    "thumbnailUrl": "https://mindinmotion.tv/images/Screenshot-2024-01-18-at-2.56.49-PM.webp",
    "uploadDate": "2024-01-18",
    "contentUrl": "https://vimeo.com/904194910",
+   "embedUrl": "https://player.vimeo.com/video/904194910",
    "duration": "PT1M56S",
    "productionCompany": {
     "@type": "Organization",
@@ -26,6 +27,7 @@
    "thumbnailUrl": "https://mindinmotion.tv/images/Chelsea-3_01_05_24_13.webp",
    "uploadDate": "2023-06-16",
    "contentUrl": "https://vimeo.com/836990393",
+   "embedUrl": "https://player.vimeo.com/video/836990393",
    "duration": "PT7M33S",
    "productionCompany": {
     "@type": "Organization",
@@ -41,6 +43,7 @@
    "thumbnailUrl": "https://mindinmotion.tv/images/Child-on-Horse-Cuba-1080p.webp",
    "uploadDate": "2019-11-27",
    "contentUrl": "https://vimeo.com/376001457",
+   "embedUrl": "https://player.vimeo.com/video/376001457",
    "duration": "PT6M31S",
    "productionCompany": {
     "@type": "Organization",
@@ -56,6 +59,7 @@
    "thumbnailUrl": "https://mindinmotion.tv/images/Screen-Shot-2022-06-24-at-5.40.56-PM.webp",
    "uploadDate": "2022-06-24",
    "contentUrl": "https://vimeo.com/723880294",
+   "embedUrl": "https://player.vimeo.com/video/723880294",
    "duration": "PT1M37S",
    "productionCompany": {
     "@type": "Organization",
@@ -71,6 +75,7 @@
    "thumbnailUrl": "https://mindinmotion.tv/images/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1.webp",
    "uploadDate": "2019-12-09",
    "contentUrl": "https://vimeo.com/378347545/65f9bfe1c5",
+   "embedUrl": "https://player.vimeo.com/video/378347545?h=65f9bfe1c5",
    "duration": "PT5M32S",
    "productionCompany": {
     "@type": "Organization",
@@ -86,6 +91,7 @@
    "thumbnailUrl": "https://img.youtube.com/vi/MkNrUkNgVfA/maxresdefault.jpg",
    "uploadDate": "2024-06-01",
    "contentUrl": "https://www.youtube.com/watch?v=MkNrUkNgVfA",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/MkNrUkNgVfA",
    "duration": "PT4M00S",
    "productionCompany": {
     "@type": "Organization",
@@ -101,6 +107,7 @@
    "thumbnailUrl": "https://img.youtube.com/vi/dxUx8L3rQos/maxresdefault.jpg",
    "uploadDate": "2024-06-01",
    "contentUrl": "https://www.youtube.com/watch?v=dxUx8L3rQos",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/dxUx8L3rQos",
    "duration": "PT5M00S",
    "productionCompany": {
     "@type": "Organization",
@@ -116,6 +123,7 @@
    "thumbnailUrl": "https://img.youtube.com/vi/kaDZAOgjiR8/maxresdefault.jpg",
    "uploadDate": "2025-01-01",
    "contentUrl": "https://www.youtube.com/watch?v=kaDZAOgjiR8",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/kaDZAOgjiR8",
    "duration": "PT3M31S",
    "productionCompany": {
     "@type": "Organization",

@@ -35,8 +35,8 @@ The list of changes that search engines see, written for the SEO consultant, is 
 | Live | Demo | Why |
 |---|---|---|
 | Stats row: 100+ Clients Served / 2012 Founded / 1.8M+ Video Views / 6 Feature Films | Removed | Brag |
-| Featured grid: the reel plus eight projects, each with a "Case Study" badge, client chip and credit line | The same eight projects in the same order with their live titles; the reel is the hero's "Watch Our Reel" button | Layout. Credit lines stay on Portfolio and Film. |
-| First filter "All" | "Featured" | The grid now holds every project, so "All" would show only eight of them. |
+| Featured grid: the reel plus eight projects, each with a "Case Study" badge, client chip and credit line | The same eight projects in the same order with their live titles; the reel is the hero's "Watch Our Reel" button | Layout. Credit lines stay on Portfolio and Film. *Superseded 2026-10-20: see "Joshua's answers" below.* |
+| First filter "All" | "Featured" | The grid now holds every project, so "All" would show only eight of them. *Superseded 2026-10-20: see "Joshua's answers" below.* |
 | Services: "...with expertise built since 2012 across six feature films." | "...with expertise built since 2012." | Brag |
 | Corporate card: "...and InterPublic for professional corporate storytelling." | "...and InterPublic." | Slogan (agency talk) |
 | "Learn More" under each service | The picture and the service name are the links | Layout |
@@ -53,16 +53,16 @@ The list of changes that search engines see, written for the SEO consultant, is 
 | Live | Demo | Why |
 |---|---|---|
 | Commercials live or die in the first three seconds. We get that. | Line under the H1: "TV spots, PSAs, recruitment ads and social cuts." | Slogan (Oct 14) |
-| The three intro paragraphs ("crafting spots that grab attention", "What sets us apart", "under one roof... let's talk") | The Oct 14 versions: two real examples (WellPoint for InterPublic, the Maryland Excels PSAs), the feature-film background, production and post in-house | Slogan (Oct 14) |
+| The three intro paragraphs ("crafting spots that grab attention", "What sets us apart", "under one roof... let's talk") | The Oct 14 versions: two real examples (WellPoint for InterPublic, the Maryland Excels PSAs), the feature-film background, production and post in-house | Slogan (Oct 14) *Superseded 2026-10-20: see "Joshua's answers" below.* |
 | A few of the commercials we've produced — tap any frame to watch it right here. | A few of the commercials we've produced. | Filler (Oct 14); every tile has a Play cue |
-| (none) | "Watch Our Reel" button beside the intro | The live homepage's reel button |
+| (none) | "Watch Our Reel" button beside the intro | The live homepage's reel button Also on Corporate and Film. |
 
 ## Corporate
 
 | Live | Demo | Why |
 |---|---|---|
 | Not every video needs to sell something. Sometimes you need to... | Line under the H1: "Videos to train a team, tell a patient's story, or show donors where their money goes." | Slogan (Oct 14) |
-| Intro paragraphs ("work we take seriously", "real people tell real stories", "conversations, not depositions", "...and Florida", "we should talk") | The Oct 14 versions | Slogan (Oct 14), Orlando |
+| Intro paragraphs ("work we take seriously", "real people tell real stories", "conversations, not depositions", "...and Florida", "we should talk") | The Oct 14 versions | Slogan (Oct 14), Orlando *Superseded 2026-10-20: see "Joshua's answers" below.* |
 | ...across the Mid-Atlantic — tap any frame to watch. | ...across the Mid-Atlantic. | Filler (Oct 14) |
 | Grid: "Orlando Car Wash commercial" and two untitled tiles | Removed; the two American Lung Association films are added at the end | Orlando; the untitled tiles have no title anywhere on the live site |
 | Need a video your audience will actually watch? | Have a project in mind? | Rhetorical question (Oct 14) |
@@ -71,7 +71,7 @@ The list of changes that search engines see, written for the SEO consultant, is 
 
 | Live | Demo | Why |
 |---|---|---|
-| The three intro paragraphs ("extensive experience", "six feature films", "you're not alone. We've been there.", "one of the best film production companies... in locations like Orlando") | The Oct 14 versions: "full-service film production company in Baltimore, Maryland", produce a whole film or join your crew, upfront about budget. "Most are on major VOD platforms" (Joshua, 2026-10-15). | Slogan (Oct 14), brag, Orlando |
+| The three intro paragraphs ("extensive experience", "six feature films", "you're not alone. We've been there.", "one of the best film production companies... in locations like Orlando") | The Oct 14 versions: "full-service film production company in Baltimore, Maryland", produce a whole film or join your crew, upfront about budget. "Most are on major VOD platforms" (Joshua, 2026-10-15). | Slogan (Oct 14), brag, Orlando *Superseded 2026-10-20: see "Joshua's answers" below.* |
 | One mixed grid of nine films, no heading | Grouped under "Feature films, shorts and music videos" (Feature films / Short films / Music videos), same titles, plus the Incubation teaser and FIVES "Heart & Thunder" from Portfolio. Titles only, as on the live Film page and Squarespace. | Joshua asked on Oct 14 why a "feature films" heading sat over shorts and music videos |
 
 ## Post-Production
@@ -192,3 +192,39 @@ Layout only, 2026-10-20 (Joshua: "full-width banners for the still galleries, li
 | Portfolio, Corporate and Film grids | Included 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships, FIVES Heart & Thunder | Those five removed | Victor's list, confirmed by Joshua |
 
 Layout only: the Behind the Scenes slideshows are 2.35:1 (16:9 on phones). The Film banner's still is now the piano shot instead of a Heart & Thunder frame, and the homepage's Corporate service card uses the Johns Hopkins engineering still instead of the Residency one.
+
+## Launch-readiness pass, 2026-12-03
+
+Small fixes made while getting the demo ready to launch. Nothing here changes what a page says.
+
+| Live | Demo | Why |
+|---|---|---|
+| Credit line "Director: Josh Land & Victor Fink" (nine videos) beside "Directors: Joshua Land & Victor Fink" (three) | "Directors: Joshua Land & Victor Fink" on all twelve | Mistake: one label for two people, and two spellings of the same name |
+| Film page tile "Fives - Lovers in Lullaby" | "FIVES - Lovers in Lullaby" | Mistake: the band is FIVES everywhere else on the site |
+| Contact heading "Get In Touch" | "Get in Touch" | Matches the button wording on About and Post-Production |
+| Contact: "We respond within 24 hours" under the details and again under the form button | Once, under the form button | Said twice on one screen |
+| Homepage Commercial card: "for clients like Maryland State Department of Education" | "for clients like the Maryland State Department of Education" | Missing word |
+| Film intro: "a full service film production company", "up and down the east coast" | "full-service", "East Coast" | Spelling |
+| Three curly apostrophes (we’ve, you’re, they’ve) | Straight, like every other apostrophe on the site | Consistency |
+| Footer "© 2026" typed in | The year of the build | So it doesn't go stale in January |
+| Thank-you page: "Baltimore: (443) 527-5181" and "Orlando: (407) 584-8891" buttons, a clapperboard icon | One "(443) 527-5181" button, no icon | Orlando; no decorative icons. The heading and both sentences are the live page's. |
+| 404 page: "404" as the heading with "Page Not Found" under it | "Page Not Found" as the heading | The number alone says little; the sentence and both buttons are the live page's |
+| Privacy policy: "through our contact form"; "when you play a video"; "← Back to Home" link | "through our contact forms"; says the banner videos load when the page opens; no back link | Two forms now; the old sentence wasn't true of the banner videos; no arrows. Everything else is the live policy word for word. |
+| Sydney B. and LUNG FORCE thumbnails with blurred side bars and a white frame | The same pictures cropped to the picture | They were the only stills with borders |
+
+About's "Our Feature Films" run in release order (Lotus Eyes, I Like Me, Bad Witch, Ape Canyon, Incubation). The live page has Ape Canyon before Bad Witch; both are 2021.
+
+### Left for Joshua to decide
+
+Each of these is live wording, so it stays until he says otherwise.
+
+| Where | What | Options |
+|---|---|---|
+| Commercial, Corporate, Film, Post intros | The live paragraphs that came back on 2026-10-20 contain lines the no-slogan rule would cut: "not just look good in a conference room", "when you're competing with a skip button", "and it's work we take seriously", "organizations that actually want their employees to watch", "conversations, not depositions", "not a stock-photo version of it", "you're not alone. We've been there.", "To say we love making films is an understatement.", "across the finish line" | Keep word for word (the 2026-10-20 instruction), or cut those clauses and keep the rest |
+| Corporate intro | "across the Mid-Atlantic and Florida" | Keep (Rising Tide in St. Petersburg is real Florida work) or cut with the rest of Orlando |
+| Corporate banner line | "Videos to train a team, tell a patient's story, or show donors where their money goes." repeats the first sentence of the intro under it | Keep, replace with a plain list ("Training, recruitment, testimonial and nonprofit videos."), or drop |
+| Commercial intro | "We work fast when you need it and thorough when you don't." | Keep, or "thoroughly" |
+| About banner | "Fourteen years later" is right only in 2026 | Keep and update each January, or "We met in a 16mm filmmaking class at Johns Hopkins in 2012…" |
+| About, Victor's bio | "met Josh in that 16mm filmmaking class at Johns Hopkins" is the third mention of the class on the page | Keep or trim |
+| Video titles | The same video has different titles on different pages (for example "Good Mom MD Excels TV PSA", "Maryland Excels: Good Mom TV PSA", 'Maryland Excels "Good Mom"'), as on live | Keep the live titles, or pick one per video |
+| Testimonial credited to "Infinite Legacy" | No person's name under it | Add the name if there is one to give |

@@ -1,4 +1,4 @@
-/* MindInMotion, refined current site (review copy). Plain JavaScript, no framework. */
+/* MindInMotion, refined current site. Plain JavaScript, no framework. */
 (function () {
   'use strict';
   var d = document;
@@ -40,54 +40,104 @@
       if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    /* a phone turned sideways or a window dragged wider can cross into the desktop layout with the menu open:
+       shut it without moving focus, or the page stays locked under a black sheet */
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 1081px)') : null;
+    var onWide = function () {
+      if (!wide.matches || !mnav.classList.contains('open')) return;
+      mnav.classList.remove('open'); mbtn.setAttribute('aria-expanded', 'false'); d.body.style.overflow = '';
+    };
+    if (wide && wide.addEventListener) wide.addEventListener('change', onWide);
   }
 
-  /* ----- home hero: background reel starts only when motion is fine ----- */
-  /* (the service banners use the same thing once they have a reel) */
+  /* ----- banner reels (home hero and the service banners): muted, looped, behind the heading.
+     They start only when motion is fine and the visitor hasn't asked to save data. The reel is shown only while the
+     player says it is really playing; at every other moment (loading, buffering, paused, an error page, a blocked
+     player) the still stays on top, so no player interface or error screen can show. Off screen or in a hidden tab
+     the reel is paused, so it stops streaming video nobody is watching. ----- */
   d.querySelectorAll('.hero-media[data-bg]').forEach(function (heroMedia) {
-  if (!reduce.matches && !(navigator.connection && navigator.connection.saveData)) {
+    if (reduce.matches || (navigator.connection && navigator.connection.saveData)) return;
     var startBg = function () {
       var f = d.createElement('iframe');
       var bg = heroMedia.getAttribute('data-bg');
       var yt = bg.indexOf('youtube:') === 0;
+      var origin = yt ? 'https://www.youtube-nocookie.com' : 'https://player.vimeo.com';
+      var showing = null, inView = true, wantPlay = true, heard = false, asking = null;
+      function send(msg) { if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify(msg), origin); }
+      function show(delay) {
+        if (showing || f.classList.contains('ready')) return;
+        showing = setTimeout(function () { showing = null; f.classList.add('ready'); }, delay);
+      }
+      function hide() { clearTimeout(showing); showing = null; f.classList.remove('ready'); }
       if (yt) {
         /* YouTube has no background mode: no controls, muted, looped through a one-video playlist, and the player
-           oversized so its title bar and logo sit outside the banner (site.css). The reel shows only while it is
-           playing: when it buffers, pauses or restarts the loop, YouTube puts a spinner or play button over a frozen
-           frame, so the still comes back until it plays again. That also keeps an error screen from ever showing. */
+           oversized so its title bar and logo sit outside the banner (site.css). When playback starts or resumes,
+           YouTube keeps a previous / pause / next cluster in the middle of the picture for about three and a half
+           seconds, so the reel is uncovered only once it has been playing for longer than that. */
         var id = bg.slice(8);
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id +
+        f.src = origin + '/embed/' + id + '?autoplay=1&mute=1&loop=1&playlist=' + id +
           '&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&playsinline=1&rel=0&enablejsapi=1' +
           '&origin=' + encodeURIComponent(location.origin);
         f.className = 'yt';
-        var showing = null;
-        window.addEventListener('message', function (e) {
-          if (e.source !== f.contentWindow) return;
-          var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
-          var state = m && (m.event === 'onStateChange' ? m.info : m.info && m.info.playerState);
-          if (typeof state !== 'number') return;
-          if (state === 1) {
-            if (!showing && !f.classList.contains('ready')) showing = setTimeout(function () { showing = null; f.classList.add('ready'); }, 1500);
-          } else {
-            clearTimeout(showing); showing = null;
-            f.classList.remove('ready');
-          }
-        });
       } else {
-        f.src = 'https://player.vimeo.com/video/' + bg + '?background=1&autoplay=1&loop=1&muted=1&dnt=1';
+        f.src = origin + '/video/' + bg + '?background=1&autoplay=1&loop=1&muted=1&dnt=1';
       }
+      window.addEventListener('message', function (e) {
+        if (e.source !== f.contentWindow || e.origin !== origin) return;
+        var m; try { m = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+        if (!m) return;
+        if (yt) {
+          var state = m.event === 'onStateChange' ? m.info : m.info && m.info.playerState;
+          if (typeof state !== 'number') return;
+          if (state === 1 && !wantPlay) send({ event: 'command', func: 'pauseVideo', args: [] });   /* started while off screen */
+          else if (state === 1) show(4500);
+          else hide();
+        } else if (m.event === 'ready' || m.method === 'ping') {
+          /* Vimeo's player is up: ask it to report playback. The clock ticking ("timeupdate", which this player
+             sends under its older name "playProgress") is the proof that the picture is really moving. */
+          if (heard) return;
+          heard = true; clearInterval(asking);
+          ['playing', 'timeupdate', 'bufferstart', 'bufferend', 'pause', 'ended', 'error'].forEach(function (ev) {
+            send({ method: 'addEventListener', value: ev });
+          });
+          if (!wantPlay) send({ method: 'pause' });
+        } else if (m.event === 'playing' || m.event === 'bufferend' ||
+                   ((m.event === 'timeupdate' || m.event === 'playProgress') && m.data && m.data.seconds > 0)) {
+          if (wantPlay) show(500);
+        } else if (m.event === 'bufferstart' || m.event === 'pause' || m.event === 'ended' || m.event === 'finish' || m.event === 'error') {
+          hide();
+        }
+      });
       f.title = 'Background reel (muted)';
       f.setAttribute('aria-hidden', 'true');
       f.setAttribute('tabindex', '-1');
       f.allow = 'autoplay; fullscreen';
       f.addEventListener('load', function () {
-        if (yt) f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*');
-        else setTimeout(function () { f.classList.add('ready'); }, 900);
+        if (yt) send({ event: 'listening', id: 1, channel: 'widget' });
+        else {
+          /* Vimeo answers a "ping" only once its player has started, which is some time after the frame loads,
+             so keep asking for a while. If it never answers (blocked, offline, an error page) the still stays. */
+          var tries = 0;
+          asking = setInterval(function () { if (heard || ++tries > 75) clearInterval(asking); else send({ method: 'ping' }); }, 400);
+          send({ method: 'ping' });
+        }
+        sync();
       });
+      function sync() {
+        var play = inView && !d.hidden;
+        if (play === wantPlay) return;
+        wantPlay = play;
+        if (!play) hide();
+        if (yt) send({ event: 'command', func: play ? 'playVideo' : 'pauseVideo', args: [] });
+        else send({ method: play ? 'play' : 'pause' });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) { inView = en[en.length - 1].isIntersecting; sync(); }).observe(heroMedia);
+      }
+      d.addEventListener('visibilitychange', sync);
       heroMedia.appendChild(f);
     };
     if (d.readyState === 'complete') setTimeout(startBg, 600); else window.addEventListener('load', function () { setTimeout(startBg, 600); });
-  }
   });
 
   /* ----- thumbnails fade in as they scroll into view, as on the Squarespace site (Joshua, 2026-10-20).
@@ -139,6 +189,7 @@
   d.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-vimeo], [data-youtube]');
     if (!btn || !player || typeof player.showModal !== 'function') return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* new tab, new window: let the link work */
     var url = embedUrl(btn);
     if (!url) return;
     e.preventDefault();
@@ -190,7 +241,10 @@
 
     function load(k) {
       var img = slides[k].querySelector('img[data-src]');
-      if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+      if (!img) return;
+      var set = img.getAttribute('data-srcset');
+      if (set) { img.srcset = set; img.removeAttribute('data-srcset'); }
+      img.src = img.getAttribute('data-src'); img.removeAttribute('data-src');
     }
     function paint() {
       slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
@@ -213,20 +267,22 @@
     }
     show.querySelector('.prev').addEventListener('click', function () { go(-1); });
     show.querySelector('.next').addEventListener('click', function () { go(1); });
-    show.addEventListener('mouseenter', function () { hovering = true; schedule(); });
-    show.addEventListener('mouseleave', function () { hovering = false; schedule(); });
+    /* only a real mouse pauses it: a tap also sends "mouse enter" but never "mouse leave", which used to stop the
+       slideshow for good on phones */
+    show.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+    show.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hovering = false; schedule(); } });
     show.addEventListener('focusin', function (e) {
       var kb = true;
       try { kb = e.target.matches(':focus-visible'); } catch (err) { /* older browsers */ }
       if (kb) { focused = true; schedule(); }
     });
     show.addEventListener('focusout', function (e) { if (!show.contains(e.relatedTarget)) { focused = false; schedule(); } });
-    var x0 = null;
-    show.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    var x0 = null, y0 = 0;
+    show.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     show.addEventListener('touchend', function (e) {
       if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);   /* a sideways swipe, not a scroll */
       x0 = null;
     });
     if ('IntersectionObserver' in window) {
@@ -238,15 +294,18 @@
     schedule();
   });
 
-  /* ----- quote forms: this is the review copy, so they check the fields and say they didn't send ----- */
-  d.querySelectorAll('form.form').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      var st = form.querySelector('.form-status');
-      st.hidden = false;
-      st.textContent = 'This is the review copy of the site, so the form doesn’t send. On mindinmotion.tv it goes to Josh and Victor.';
-      st.focus();
+  /* ----- quote forms. On mindinmotion.tv they are plain Netlify forms and this block does nothing.
+     On the review copy (<html data-review>) they check the fields and say they didn't send. ----- */
+  if (d.documentElement.hasAttribute('data-review')) {
+    d.querySelectorAll('form.form').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        var st = form.querySelector('.form-status');
+        st.hidden = false;
+        st.textContent = 'This is the review copy of the site, so the form doesn’t send. On mindinmotion.tv it goes to Josh and Victor.';
+        st.focus();
+      });
     });
-  });
+  }
 })();
