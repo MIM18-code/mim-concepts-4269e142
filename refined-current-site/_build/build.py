@@ -1704,6 +1704,8 @@ def write_launch(docs):
     if SELF_FONT:
         (stage / 'fonts').mkdir()
         shutil.copyfile(OUT / FONT_FILE, stage / FONT_FILE)
+        if (OUT / 'fonts' / 'OFL.txt').exists():      # the font's licence travels with it
+            shutil.copyfile(OUT / 'fonts' / 'OFL.txt', stage / 'fonts' / 'OFL.txt')
 
     # 3. The files Netlify and crawlers read.
     for f in ('_redirects', 'robots.txt', 'llms.txt', 'manifest.json'):

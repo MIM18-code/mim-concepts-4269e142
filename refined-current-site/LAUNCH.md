@@ -11,7 +11,7 @@ python3 refined-current-site/_build/build.py --launch ../launch-build
 Run from the root of this repo, with the live-site checkout (`mimwebsite`) beside it. Needs Python 3 and Pillow (`pip3 install Pillow`). It writes a complete Netlify site into `../launch-build`, outside this repo:
 
 - the eleven pages (the eight, plus thank-you, privacy policy and 404) with clean addresses, `index, follow`, the Google tag, CallRail and, on thank-you, the Ads conversion;
-- `site.css`, `site.js`;
+- `site.css`, `site.js`, and `fonts/` with the Libre Franklin font file and its licence;
 - `images/`, with every picture mindinmotion.tv serves today plus the new ones;
 - `netlify.toml` (security headers, caching, `.html` redirects), `_redirects` (old Squarespace and Orlando addresses), `sitemap.xml`, `robots.txt`, `llms.txt`, `manifest.json`, `favicon.ico`.
 
@@ -23,8 +23,7 @@ The script refuses to write inside either repo. This repo is public and served b
 
 1. **The SEO consultant reads [SEO-CHANGES.md](SEO-CHANGES.md)**, starting with the six questions at the top.
 2. **Joshua looks at the copy changes** in [COPY-REVIEW.md](COPY-REVIEW.md) ("Copy pass, 2026-12-03") and the short list left for him at the end.
-3. **Font.** Decide whether to serve Libre Franklin from mindinmotion.tv (put `libre-franklin-latin.woff2` in `refined-current-site/fonts/` and rebuild) or keep loading it from Google Fonts (works as built).
-4. **Netlify form notifications.** In Netlify, under Forms, check that email notifications are set for all forms, or add one for `contact-home` (the new homepage form). A notification tied to `contact` alone would miss it.
+3. **Netlify form notifications.** In Netlify, under Forms, check that email notifications are set for all forms, or add one for `contact-home` (the new homepage form). A notification tied to `contact` alone would miss it.
 
 ## Launch steps
 
@@ -62,7 +61,7 @@ git add -A && git status --short | cut -c1-2 | sort | uniq -c
 
 `.launch-build` is the marker that tells the build script a folder is its own and may be replaced. It must not stay in the repo.
 
-The last command counts the changes. Expect about 17 modified (the eleven pages, `site.js`, `netlify.toml`, `_redirects`, `sitemap.xml`, `llms.txt`, `manifest.json`), about 240 added (`site.css` and the new pictures), and 14 deleted: the Orlando page, the old app (`app.js`, `src/`, `dist/`, `scripts/`, the package files, `babel.config.json`, `tailwind.config.js`), the old font, `deploy.sh` and `DEPLOY.md`. Nothing under `images/` should be deleted. Then:
+The last command counts the changes. Expect about 17 modified (the eleven pages, `site.js`, `netlify.toml`, `_redirects`, `sitemap.xml`, `llms.txt`, `manifest.json`), about 240 added (`site.css`, the new font and its licence, and the new pictures), and 14 deleted: the Orlando page, the old app (`app.js`, `src/`, `dist/`, `scripts/`, the package files, `babel.config.json`, `tailwind.config.js`), the old font, `deploy.sh` and `DEPLOY.md`. Nothing under `images/` should be deleted. Then:
 
 ```bash
 git commit -m "Launch the refined site"
@@ -119,7 +118,7 @@ On the launch build, served locally by the stand-in, which applies `netlify.toml
 - Contact form against the live form. Same name, method, action, honeypot, field names, types, required flags and option values. A test post from each form reached `/thank-you` with the right `form-name`.
 - 59 addresses (pages, old Squarespace addresses, Orlando addresses, `.html` and trailing-slash forms, files that must not be served). Each answers as the live site does today, apart from Orlando.
 - All 119 picture addresses the live site's pages reference are still served.
-- Every page in a browser at desktop and phone width with the security headers on. No policy violations, no failed requests, no broken pictures, no sideways scroll, and every internal link answers 200 without a redirect.
+- Every page in a browser at desktop and phone width with the security headers on. No policy violations, no failed requests, no broken pictures, no sideways scroll, and every internal link answers 200 without a redirect. The font loads from the site on every page, and no page asks Google Fonts for anything (the YouTube player on the three banner pages fetches its own font inside its own frame).
 - The real Google tag loaded on the homepage and thank-you page, with its outgoing calls stopped before they were sent. It made its Analytics, conversion and remarketing calls and the security policy blocked none.
 - The launch steps above, run on copies of both repos up to the commit, with no push.
 
