@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-review>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Review copy: hidden from search engines. At launch, drop this line; the live pages use index, follow. -->
+<!-- Review copy: hidden from search engines and without tracking. build.py --launch writes the real pages. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Video Production Baltimore | MindInMotion</title>
 <meta name="description" content="Award-winning video production in Baltimore. Commercials, corporate videos &amp; films since 2012. Get a free quote within 24 hours.">
+<meta name="keywords" content="video production, Baltimore video production, corporate video, commercial production, film production, documentary, marketing video">
+<meta name="author" content="MindInMotion">
 <link rel="canonical" href="https://mindinmotion.tv/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MindInMotion">
@@ -26,8 +28,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-poster-1920.webp" imagesrcset="img/hero-poster-960.webp 960w, img/hero-poster-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=e7597a52">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preload" as="image" href="img/hero-poster-1920.webp" imagesrcset="img/hero-poster-960.webp 960w, img/hero-poster-1920.webp 1920w" imagesizes="max(100vw, 178vh)" fetchpriority="high">
+<link rel="stylesheet" href="site.css?v=547cd0ed">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +40,7 @@
     "LocalBusiness",
     "ProfessionalService"
    ],
-   "@id": "https://mindinmotion.tv/#business",
+   "@id": "https://mindinmotion.tv/#organization",
    "name": "MindInMotion",
    "url": "https://mindinmotion.tv/",
    "logo": "https://mindinmotion.tv/images/mindinmotion-logo.png",
@@ -101,7 +104,7 @@
    "name": "Video Production Baltimore | MindInMotion",
    "description": "Award-winning video production in Baltimore. Commercials, corporate videos & films since 2012. Get a free quote within 24 hours.",
    "about": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    }
   }
  ]
@@ -122,7 +125,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="hdr-tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="hdr-tel" href="tel:4435275181">(443) 527-5181</a>
     <a class="btn" href="contact.html">Get a Quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
@@ -142,19 +145,19 @@
   </ul>
   <div class="mnav-foot">
     <a class="btn btn-solid" href="contact.html">Get a Quote</a>
-    <a class="tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="tel" href="tel:4435275181">(443) 527-5181</a>
   </div>
 </div>
 <main id="main">
 
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-media" data-bg="848454220">
-      <img src="img/hero-poster-1920.webp" srcset="img/hero-poster-960.webp 960w, img/hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+      <img src="img/hero-poster-1920.webp" srcset="img/hero-poster-960.webp 960w, img/hero-poster-1920.webp 1920w" sizes="max(100vw, 178vh)" width="1920" height="1080" alt="" fetchpriority="high">
     </div>
     <div class="wrap hero-body">
       <h1 id="h-hero">We are MindInMotion</h1>
       <p class="lede">We Create, Produce, Direct, Film, and Edit. Let&#39;s Create Something Amazing Together.</p>
-      <div class="btns"><button class="btn btn-solid" type="button" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</button><a class="btn" href="contact.html">Get a Quote in 24 Hours</a></div>
+      <div class="btns"><a class="btn btn-solid" href="https://vimeo.com/851026180" target="_blank" rel="noopener" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</a><a class="btn" href="contact.html">Get a Quote in 24 Hours</a></div>
     </div>
   </section>
 
@@ -162,16 +165,16 @@
     <div class="wrap">
       <h2 id="h-clients" class="clients-h">Trusted by industry leaders</h2>
       <ul class="logo-row">
-        <li style="--lh:32px"><img src="img/logos/johns-hopkins.png" width="2308" height="388" alt="Johns Hopkins University"></li>
-        <li style="--lh:36px"><img src="img/logos/usm.png" width="510" height="104" alt="University System of Maryland"></li>
-        <li style="--lh:36px"><img src="img/logos/msde.png" width="1570" height="400" alt="Maryland State Department of Education"></li>
-        <li style="--lh:40px"><img src="img/logos/american-lung.png" width="1198" height="486" alt="American Lung Association"></li>
-        <li style="--lh:30px"><img src="img/logos/interpublic.png" width="1561" height="772" alt="Interpublic Group"></li>
-        <li style="--lh:60px"><img src="img/logos/aacpd.png" width="527" height="528" alt="Anne Arundel County Police Department"></li>
-        <li style="--lh:44px"><img src="img/logos/infinite-legacy.png" width="1838" height="1104" alt="Infinite Legacy"></li>
-        <li style="--lh:44px"><img src="img/logos/packard.png" width="331" height="132" alt="The Packard Center for ALS Research"></li>
-        <li style="--lh:40px"><img src="img/logos/pearlstone.png" width="525" height="165" alt="Pearlstone"></li>
-        <li style="--lh:36px"><img src="img/logos/rising-tide.png" width="330" height="90" alt="Rising Tide Innovation Center"></li>
+        <li style="--lh:32px"><img src="img/logos/johns-hopkins.png" width="381" height="64" alt="Johns Hopkins University" loading="lazy" decoding="async"></li>
+        <li style="--lh:36px"><img src="img/logos/usm.png" width="353" height="72" alt="University System of Maryland" loading="lazy" decoding="async"></li>
+        <li style="--lh:36px"><img src="img/logos/msde.png" width="283" height="72" alt="Maryland State Department of Education" loading="lazy" decoding="async"></li>
+        <li style="--lh:40px"><img src="img/logos/american-lung.png" width="197" height="80" alt="American Lung Association" loading="lazy" decoding="async"></li>
+        <li style="--lh:30px"><img src="img/logos/interpublic.png" width="121" height="60" alt="Interpublic Group" loading="lazy" decoding="async"></li>
+        <li style="--lh:60px"><img src="img/logos/aacpd.png" width="120" height="120" alt="Anne Arundel County Police Department" loading="lazy" decoding="async"></li>
+        <li style="--lh:44px"><img src="img/logos/infinite-legacy.png" width="147" height="88" alt="Infinite Legacy" loading="lazy" decoding="async"></li>
+        <li style="--lh:44px"><img src="img/logos/packard.png" width="221" height="88" alt="The Packard Center for ALS Research" loading="lazy" decoding="async"></li>
+        <li style="--lh:40px"><img src="img/logos/pearlstone.png" width="255" height="80" alt="Pearlstone" loading="lazy" decoding="async"></li>
+        <li style="--lh:36px"><img src="img/logos/rising-tide.png" width="264" height="72" alt="Rising Tide Innovation Center" loading="lazy" decoding="async"></li>
       </ul>
     </div>
   </section>
@@ -181,37 +184,37 @@
       <div class="sec-head solo"><h2 id="h-work" class="h2">Featured Projects</h2></div>
       <ul class="grid" id="home-grid">
         <li class="tile" data-cats="commercial nonprofit">
-          <button class="tile-frame" type="button" data-vimeo="723874620" data-title="Maryland Excels - Moms at the Playground" aria-label="Play Maryland Excels - Moms at the Playground"><img src="../assets/img/Screen-Shot-2022-06-24-at-5.18.24-PM.webp" width="1200" height="675" alt="A girl in a yellow dress runs past two mothers sitting on a playground bench." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/723874620" target="_blank" rel="noopener" data-vimeo="723874620" data-title="Maryland Excels - Moms at the Playground" aria-label="Play Maryland Excels - Moms at the Playground"><img src="img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-5.18.24-PM-960.webp 960w, ../assets/img/Screen-Shot-2022-06-24-at-5.18.24-PM.webp 1200w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1200" height="675" alt="A girl in a yellow dress runs past two mothers sitting on a playground bench." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Maryland Excels - Moms at the Playground</h3>
           </div>
         </li>
         <li class="tile" data-cats="commercial">
-          <button class="tile-frame" type="button" data-vimeo="723880294" data-title="AACPD Recruitment" aria-label="Play AACPD Recruitment"><img src="../assets/img/Screen-Shot-2022-06-24-at-5.40.56-PM.webp" width="2500" height="1406" alt="A young woman at night, rim-lit, with red and blue police lights blurred behind her." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/723880294" target="_blank" rel="noopener" data-vimeo="723880294" data-title="AACPD Recruitment" aria-label="Play AACPD Recruitment"><img src="img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-960.webp 960w, img/t/Screen-Shot-2022-06-24-at-5.40.56-PM-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="A young woman at night, rim-lit, with red and blue police lights blurred behind her." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">AACPD Recruitment</h3>
           </div>
         </li>
         <li class="tile" data-cats="nonprofit corporate">
-          <button class="tile-frame" type="button" data-vimeo="836990393" data-title="Infinite Legacy - Chelsea" aria-label="Play Infinite Legacy - Chelsea"><img src="../assets/img/chelsea-ilf.webp" width="1920" height="1080" alt="A mother holds her baby close, cheek to cheek, in warm light." loading="lazy" decoding="async" style="object-position:50% 24%"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/836990393" target="_blank" rel="noopener" data-vimeo="836990393" data-title="Infinite Legacy - Chelsea" aria-label="Play Infinite Legacy - Chelsea"><img src="img/t/chelsea-ilf-960.webp" srcset="img/t/chelsea-ilf-640.webp 640w, img/t/chelsea-ilf-960.webp 960w, img/t/chelsea-ilf-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1920" height="1080" alt="A mother holds her baby close, cheek to cheek, in warm light." loading="lazy" decoding="async" style="object-position:50% 24%"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Infinite Legacy - Chelsea</h3>
           </div>
         </li>
         <li class="tile" data-cats="film">
-          <button class="tile-frame" type="button" data-youtube="RB5mmpYvsdo" data-title="I Like Me (feature film, 2018)" aria-label="Play I Like Me (feature film, 2018)"><img src="../assets/img/i-like-me.webp" width="1200" height="675" alt="Two women laugh on the grass on a summer day." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://youtu.be/RB5mmpYvsdo" target="_blank" rel="noopener" data-youtube="RB5mmpYvsdo" data-title="I Like Me (feature film, 2018)" aria-label="Play I Like Me (feature film, 2018)"><img src="img/t/i-like-me-960.webp" srcset="img/t/i-like-me-640.webp 640w, img/t/i-like-me-960.webp 960w, ../assets/img/i-like-me.webp 1200w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1200" height="675" alt="Two women laugh on the grass on a summer day." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">I Like Me (feature film, 2018)</h3>
           </div>
         </li>
         <li class="tile" data-cats="corporate">
-          <button class="tile-frame" type="button" data-vimeo="376001457" data-title="Cuba Field Course Experience" aria-label="Play Cuba Field Course Experience"><img src="../assets/img/child-horse-cuba.webp" width="1200" height="675" alt="A boy in a yellow shirt sits on a horse beside a thatched hut under a storm sky." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/376001457" target="_blank" rel="noopener" data-vimeo="376001457" data-title="Cuba Field Course Experience" aria-label="Play Cuba Field Course Experience"><img src="img/t/child-horse-cuba-960.webp" srcset="img/t/child-horse-cuba-640.webp 640w, img/t/child-horse-cuba-960.webp 960w, ../assets/img/child-horse-cuba.webp 1200w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1200" height="675" alt="A boy in a yellow shirt sits on a horse beside a thatched hut under a storm sky." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">Cuba Field Course Experience</h3>
           </div>
         </li>
         <li class="tile" data-cats="nonprofit corporate">
-          <button class="tile-frame" type="button" data-vimeo="378347545?h=65f9bfe1c5" data-title="The Packard Center for ALS Research" aria-label="Play The Packard Center for ALS Research"><img src="../assets/img/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1.webp" width="1920" height="1080" alt="Researchers at laptops in a meeting room, shot with shallow focus." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+          <a class="tile-frame" href="https://vimeo.com/378347545/65f9bfe1c5" target="_blank" rel="noopener" data-vimeo="378347545?h=65f9bfe1c5" data-title="The Packard Center for ALS Research" aria-label="Play The Packard Center for ALS Research"><img src="img/t/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1-960.webp" srcset="img/t/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1-640.webp 640w, img/t/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1-960.webp 960w, img/t/Screen-Shot-2019-12-09-at-2.15.52-PM-2-1-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1920" height="1080" alt="Researchers at laptops in a meeting room, shot with shallow focus." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
           <div class="tile-cap">
             <h3 class="tile-t">The Packard Center for ALS Research</h3>
           </div>
@@ -225,24 +228,24 @@
       <div class="sec-head solo"><h2 id="h-svc" class="h2">Full-Service Production</h2></div>
       <ul class="svcs">
         <li class="svc">
-          <a class="svc-img" href="commercial-video-production.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp" width="2500" height="1406" alt="" loading="lazy" decoding="async"></a>
+          <a class="svc-img" href="commercial-video-production.html" tabindex="-1" aria-hidden="true"><img src="img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-960.webp 960w, img/t/Screen-Shot-2022-06-24-at-6.14.31-PM-2-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="" loading="lazy" decoding="async"></a>
           <h3><a href="commercial-video-production.html">Commercial</a></h3>
-          <p>TV spots, social media ads, and branded content. We&#39;ve created campaigns for clients like Maryland State Department of Education that reach millions of viewers across broadcast and digital.</p>
+          <p>TV commercials, PSAs, and social media ads. We&#39;ve created campaigns for clients like the Maryland State Department of Education that reach millions of viewers across broadcast and digital.</p>
         </li>
         <li class="svc">
-          <a class="svc-img" href="corporate-video-production.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/eng-lab.webp" width="2500" height="1406" alt="" loading="lazy" decoding="async"></a>
+          <a class="svc-img" href="corporate-video-production.html" tabindex="-1" aria-hidden="true"><img src="img/t/eng-lab-960.webp" srcset="img/t/eng-lab-640.webp 640w, img/t/eng-lab-960.webp 960w, img/t/eng-lab-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1406" alt="" loading="lazy" decoding="async"></a>
           <h3><a href="corporate-video-production.html">Corporate</a></h3>
-          <p>Recruitment videos, training content, testimonials, and internal communications. Trusted by Johns Hopkins, Anne Arundel County Police, and InterPublic.</p>
+          <p>Corporate videos for recruitment, training, testimonials, and internal communications. Trusted by Johns Hopkins, Anne Arundel County Police, and InterPublic.</p>
         </li>
         <li class="svc">
-          <a class="svc-img" href="film-production.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/bad-witch.webp" width="1920" height="1081" alt="" loading="lazy" decoding="async"></a>
+          <a class="svc-img" href="film-production.html" tabindex="-1" aria-hidden="true"><img src="img/t/bad-witch-960.webp" srcset="img/t/bad-witch-640.webp 640w, img/t/bad-witch-960.webp 960w, img/t/bad-witch-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="1920" height="1081" alt="" loading="lazy" decoding="async"></a>
           <h3><a href="film-production.html">Film</a></h3>
-          <p>Feature films, documentaries, music videos, and narrative projects. Our films "I Like Me" and "Bad Witch" have screened at festivals worldwide and stream on major VOD platforms.</p>
+          <p>Feature films, documentaries, music videos, and narrative projects. Our films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals worldwide and stream on major VOD platforms.</p>
         </li>
         <li class="svc">
-          <a class="svc-img" href="post-production.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/011A1257-2.webp" width="2500" height="1401" alt="" loading="lazy" decoding="async"></a>
+          <a class="svc-img" href="post-production.html" tabindex="-1" aria-hidden="true"><img src="img/t/011A1257-2-960.webp" srcset="img/t/011A1257-2-640.webp 640w, img/t/011A1257-2-960.webp 960w, img/t/011A1257-2-1280.webp 1280w" sizes="(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)" width="2500" height="1401" alt="" loading="lazy" decoding="async"></a>
           <h3><a href="post-production.html">Post-Production</a></h3>
-          <p>Expert editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.</p>
+          <p>Video editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.</p>
         </li>
       </ul>
     </div>
@@ -254,7 +257,7 @@
     </div>
     <div class="show" data-interval="3500" role="region" aria-roledescription="carousel" aria-label="Behind the Scenes photos">
       <div class="show-stage">
-        <figure class="on"><img src="../assets/img/bts/home/01-crew-monitor-outdoors.webp" width="2000" height="1334" alt="Crew gathered around a camera monitor during an outdoor shoot" decoding="async"></figure><figure><img src="../assets/img/bts/home/02-dolly-track.webp" width="2000" height="1500" alt="Camera operator on dolly track filming alongside lighting setup outdoors" decoding="async" loading="lazy"></figure><figure><img data-src="../assets/img/bts/home/03-hillside-boom.webp" width="2000" height="1125" alt="Film crew hiking foggy hillside with boom mic in black-and-white" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/04-living-room-monitor.webp" width="2000" height="1500" alt="Video monitor showing family scene being filmed in a living room" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/05-living-room-crew.webp" width="2000" height="1500" alt="Film crew shooting family scene on couch in living room set" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/06-teal-set.webp" width="2000" height="1500" alt="Crew filming with camera rig in a teal-lit bathroom set" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/07-bedroom-monitor.webp" width="2000" height="1334" alt="Two crew members smiling behind camera monitor in a child&#x27;s bedroom" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/08-house-porch.webp" width="2000" height="1500" alt="Film crew with boom mic capturing scene on a house porch" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/09-studio-teleprompter.webp" width="2000" height="1500" alt="Woman filmed in studio with lighting rig, teleprompter and monitors" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/10-studio-interview.webp" width="2000" height="1500" alt="Woman standing for interview shoot in front of green screen" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/11-forest-camera.webp" width="2000" height="1334" alt="Two crew members checking a camera rig at the edge of a forest" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/12-color-suite.webp" width="2000" height="1011" alt="Close-up of color grading control panel and monitors in edit suite" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/13-hotel-interview.webp" width="2000" height="1500" alt="Woman seated for on-camera interview in a conference room setup" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/14-field-interview.webp" width="2000" height="1500" alt="Interview set up with lights and camera in an open field" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/15-palmetto-forest.webp" width="2000" height="1500" alt="Crew holding reflector and camera rig in palmetto forest location" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/16-wooded-set-boom.webp" width="2000" height="1334" alt="Boom operator and crew filming an actor outdoors on a wooded set" decoding="async"></figure><figure><img data-src="../assets/img/bts/home/17-gravel-road-scene.webp" width="2000" height="1334" alt="Crew filming an actor with stage blood on a gravel road" decoding="async"></figure>
+        <figure class="on"><img src="../assets/img/bts/home/01-crew-monitor-outdoors.webp" srcset="img/t/bts/home/01-crew-monitor-outdoors-960.webp 960w, img/t/bts/home/01-crew-monitor-outdoors-1440.webp 1440w, ../assets/img/bts/home/01-crew-monitor-outdoors.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew gathered around a camera monitor during an outdoor shoot" decoding="async" loading="lazy"></figure><figure><img src="../assets/img/bts/home/02-dolly-track.webp" srcset="img/t/bts/home/02-dolly-track-960.webp 960w, img/t/bts/home/02-dolly-track-1440.webp 1440w, ../assets/img/bts/home/02-dolly-track.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Camera operator on dolly track filming alongside lighting setup outdoors" decoding="async" loading="lazy"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/03-hillside-boom.webp" data-srcset="img/t/bts/home/03-hillside-boom-960.webp 960w, img/t/bts/home/03-hillside-boom-1440.webp 1440w, ../assets/img/bts/home/03-hillside-boom.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Film crew hiking foggy hillside with boom mic in black-and-white" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/04-living-room-monitor.webp" data-srcset="img/t/bts/home/04-living-room-monitor-960.webp 960w, img/t/bts/home/04-living-room-monitor-1440.webp 1440w, ../assets/img/bts/home/04-living-room-monitor.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Video monitor showing family scene being filmed in a living room" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/05-living-room-crew.webp" data-srcset="img/t/bts/home/05-living-room-crew-960.webp 960w, img/t/bts/home/05-living-room-crew-1440.webp 1440w, ../assets/img/bts/home/05-living-room-crew.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Film crew shooting family scene on couch in living room set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/06-teal-set.webp" data-srcset="img/t/bts/home/06-teal-set-960.webp 960w, img/t/bts/home/06-teal-set-1440.webp 1440w, ../assets/img/bts/home/06-teal-set.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Crew filming with camera rig in a teal-lit bathroom set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/07-bedroom-monitor.webp" data-srcset="img/t/bts/home/07-bedroom-monitor-960.webp 960w, img/t/bts/home/07-bedroom-monitor-1440.webp 1440w, ../assets/img/bts/home/07-bedroom-monitor.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Two crew members smiling behind camera monitor in a child&#x27;s bedroom" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/08-house-porch.webp" data-srcset="img/t/bts/home/08-house-porch-960.webp 960w, img/t/bts/home/08-house-porch-1440.webp 1440w, ../assets/img/bts/home/08-house-porch.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Film crew with boom mic capturing scene on a house porch" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/09-studio-teleprompter.webp" data-srcset="img/t/bts/home/09-studio-teleprompter-960.webp 960w, img/t/bts/home/09-studio-teleprompter-1440.webp 1440w, ../assets/img/bts/home/09-studio-teleprompter.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Woman filmed in studio with lighting rig, teleprompter and monitors" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/10-studio-interview.webp" data-srcset="img/t/bts/home/10-studio-interview-960.webp 960w, img/t/bts/home/10-studio-interview-1440.webp 1440w, ../assets/img/bts/home/10-studio-interview.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Woman standing for interview shoot in front of green screen" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/11-forest-camera.webp" data-srcset="img/t/bts/home/11-forest-camera-960.webp 960w, img/t/bts/home/11-forest-camera-1440.webp 1440w, ../assets/img/bts/home/11-forest-camera.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Two crew members checking a camera rig at the edge of a forest" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/12-color-suite.webp" data-srcset="img/t/bts/home/12-color-suite-960.webp 960w, img/t/bts/home/12-color-suite-1440.webp 1440w, ../assets/img/bts/home/12-color-suite.webp 2000w" sizes="100vw" width="2000" height="1011" alt="Close-up of color grading control panel and monitors in edit suite" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/13-hotel-interview.webp" data-srcset="img/t/bts/home/13-hotel-interview-960.webp 960w, img/t/bts/home/13-hotel-interview-1440.webp 1440w, ../assets/img/bts/home/13-hotel-interview.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Woman seated for on-camera interview in a conference room setup" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/14-field-interview.webp" data-srcset="img/t/bts/home/14-field-interview-960.webp 960w, img/t/bts/home/14-field-interview-1440.webp 1440w, ../assets/img/bts/home/14-field-interview.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Interview set up with lights and camera in an open field" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/15-palmetto-forest.webp" data-srcset="img/t/bts/home/15-palmetto-forest-960.webp 960w, img/t/bts/home/15-palmetto-forest-1440.webp 1440w, ../assets/img/bts/home/15-palmetto-forest.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Crew holding reflector and camera rig in palmetto forest location" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/16-wooded-set-boom.webp" data-srcset="img/t/bts/home/16-wooded-set-boom-960.webp 960w, img/t/bts/home/16-wooded-set-boom-1440.webp 1440w, ../assets/img/bts/home/16-wooded-set-boom.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Boom operator and crew filming an actor outdoors on a wooded set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/home/17-gravel-road-scene.webp" data-srcset="img/t/bts/home/17-gravel-road-scene-960.webp 960w, img/t/bts/home/17-gravel-road-scene-1440.webp 1440w, ../assets/img/bts/home/17-gravel-road-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming an actor with stage blood on a gravel road" decoding="async"></figure>
       </div>
       <div class="show-bar">
         <div class="show-ctl">
@@ -271,13 +274,13 @@
       <div>
         <div class="prose">
           <p>We're Joshua Land, a Baltimore native, and Victor Fink, a Boston transplant. We met in a 16mm filmmaking class in college and founded MindInMotion in 2012.</p>
-          <p>Since then we've made our own feature films together and grown a company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
-          <p>Our feature films "I Like Me" and "Bad Witch" have screened at festivals across the world and are available to view on all major VOD platforms. Our new feature film, "Incubation", is now screening at festivals.</p>
+          <p>Since then we've made our own feature films together and built a video production company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
+          <p>Our feature films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals across the world and are available to view on all major VOD platforms. Our new feature film, "Incubation", is now screening at festivals.</p>
         </div>
         <p style="margin-top:24px"><a class="text-link" href="about.html">Read Our Full Story</a></p>
       </div>
       <figure>
-        <img src="../assets/img/DSCF2928.webp" width="1200" height="800" alt="Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top." loading="lazy" decoding="async">
+        <img src="img/t/DSCF2928-960.webp" srcset="img/t/DSCF2928-640.webp 640w, img/t/DSCF2928-960.webp 960w, ../assets/img/DSCF2928.webp 1200w" sizes="(min-width: 1440px) 940px, (min-width: 901px) 92vw, calc(100vw - 40px)" width="1200" height="800" alt="Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top." loading="lazy" decoding="async">
         <figcaption class="meta cap">Josh (left) and Victor on set</figcaption>
       </figure>
       </div>
@@ -325,16 +328,16 @@
       <div class="close-sec">
         <h2 id="h-close">Tell us about your project</h2>
         <p class="lede">Get a custom quote within 24 hours.</p>
-        <div class="btns"><a class="btn" href="tel:+14435275181">(443) 527-5181</a></div>
+        <div class="btns"><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
       </div>
-      <form class="form form-short" name="contact-home" method="POST" action="thank-you" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="form form-short" name="contact-home" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact-home">
-        <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="field full"><label for="q-name">Your Name *</label><input id="q-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="q-email">Email Address *</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+        <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field full"><label for="q-name">Your Name<span aria-hidden="true"> *</span></label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="q-email">Email Address<span aria-hidden="true"> *</span></label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="q-phone">Phone Number</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field full"><label for="q-msg">Tell Us About Your Project *</label><textarea id="q-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-        <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="https://mindinmotion.tv/privacy-policy">Privacy Policy</a>.</p>
+        <div class="field full"><label for="q-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="q-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
+        <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
         <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
         <p class="form-status full" role="status" tabindex="-1" hidden></p>
       </form>
@@ -346,7 +349,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html"><img src="../assets/img/mindinmotion-logo.png" width="30" height="30" alt="">MindInMotion</a>
-        <p class="foot-tag">Creative Production &amp; Post</p>
+        <p class="foot-tag">Baltimore video production and post-production since 2012.</p>
       </div>
       <div>
         <p class="foot-h">Services</p>
@@ -355,7 +358,7 @@
       <div>
         <p class="foot-h">Baltimore</p>
         <address><a href="https://g.page/r/Cebm122V_KOAEAE" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a><br>
-        <a href="tel:+14435275181">(443) 527-5181</a><br>
+        <a href="tel:4435275181">(443) 527-5181</a><br>
         <a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></address>
       </div>
       <div>
@@ -372,7 +375,7 @@
     </div>
     <div class="foot-base">
       <p>&copy; 2026 MindInMotion. All rights reserved.</p>
-      <p><a href="https://mindinmotion.tv/privacy-policy">Privacy</a></p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>
@@ -380,6 +383,6 @@
   <div class="player-head"><p class="player-title ui" id="player-title" style="font-size:16px;letter-spacing:0;font-weight:700">Video</p><button class="player-close" type="button">Close</button></div>
   <div class="player-frame"></div>
 </dialog>
-<script src="site.js?v=1e0fd70d"></script>
+<script src="site.js?v=38d8136a"></script>
 </body>
 </html>

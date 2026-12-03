@@ -9,22 +9,51 @@ change on top of that is logged in COPY-REVIEW.md.
 
 No framework: this script writes plain HTML that uses site.css and site.js.
 
-    python3 refined-current-site/_build/build.py       (from the repo root)
+    python3 refined-current-site/_build/build.py                      the review copy, into refined-current-site/
+    python3 refined-current-site/_build/build.py --launch DIR         the real site, into DIR (see LAUNCH.md)
+
+The review copy is hidden from search engines, has no tracking, links to .html files and its forms don't send.
+The launch build is the same pages with the live site's settings: index/follow, the Google tag and CallRail,
+clean addresses, /images/ paths, working Netlify forms, plus netlify.toml, _redirects, sitemap.xml, robots.txt,
+llms.txt, manifest.json and favicon.ico. It must never be written inside this repo: the repo is public and is
+served by GitHub Pages, and tracking tags there would put review visits into the real Analytics data.
 """
+import argparse
+import datetime
 import html
 import json
 import os
 import re
+import shutil
+import sys
 from pathlib import Path
 
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent
+OUT = HERE.parent           # refined-current-site/: site.css, site.js, img/ and, for the review copy, the pages
+
+_ap = argparse.ArgumentParser(description='Build the refined MindInMotion site.')
+_ap.add_argument('--launch', metavar='DIR', help='write the launch build (tracking on, clean addresses) into DIR')
+_ap.add_argument('--live-repo', metavar='DIR', help='the mimwebsite checkout to take favicon.ico and the existing '
+                 '/images/ files from (default: ../mimwebsite beside this repo)')
+ARGS = _ap.parse_args()
+LAUNCH = bool(ARGS.launch)
+DEST = Path(ARGS.launch).resolve() if LAUNCH else OUT      # where the pages go
+TODAY = datetime.date.today()
 # Cache-busting: GitHub Pages lets browsers keep site.css and site.js for ten minutes, so a fresh page could run
 # with the old stylesheet or script. The version is a hash of the file, so it only changes when the file does.
 ASSET_V = {f: __import__('hashlib').md5((OUT / f).read_bytes()).hexdigest()[:8] for f in ('site.css', 'site.js')}
 REPO = OUT.parent
+LIVE_REPO = Path(ARGS.live_repo).resolve() if ARGS.live_repo else REPO.parent / 'mimwebsite'
+if LAUNCH:
+    if DEST == REPO or REPO in DEST.parents:
+        sys.exit('The launch build carries the tracking tags and must not be written inside the public mim-concepts repo.')
+    for _r in (REPO, LIVE_REPO):
+        if DEST == _r or _r in DEST.parents or DEST in _r.parents:
+            sys.exit('Choose a folder of its own for the launch build, not %s or a folder around or inside a repo.' % DEST)
+    if DEST.exists() and not DEST.is_dir():
+        sys.exit('%s is a file. Give --launch a folder.' % DEST)
 ASSETS = REPO / 'assets' / 'img'
 A = '../assets/img/'          # shared images, relative to the built pages
 L = 'img/'                    # images that only this site uses
@@ -59,9 +88,60 @@ def dims(src):
     return _dims[src]
 
 
+# Stills are stored 1200 to 2500 pixels wide and shown 170 to 640 wide, so each one also gets smaller copies in
+# img/t/ and the browser picks the one that fits. "sizes" says how wide the picture is drawn at each window width.
+SIZES = {
+    'tile': '(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)',    # work grids: two a row, one on phones
+    'pair': '(min-width: 1440px) 636px, 46vw',                                           # Film page: two a row at every width
+    'third': '(min-width: 1440px) 405px, (min-width: 901px) 30vw, 46vw',                 # About's films: three a row, two on phones
+    'half': '(min-width: 1440px) 636px, (min-width: 901px) 46vw, calc(100vw - 40px)',    # a picture beside text
+    # a picture beside text that is stretched to the text's height and cropped, so it is drawn wider than its column
+    'tall': '(min-width: 1440px) 940px, (min-width: 901px) 92vw, calc(100vw - 40px)',
+}
+
+
+_variant_of = {}
+
+
+def variants(src, widths=(640, 960, 1280), keep=False):
+    """Smaller WebP copies of a local image, made once in img/t/. Returns [(path, width), ...], smallest first.
+    The original is added at the end when it is no wider than the largest copy asked for, or when keep is set."""
+    if not (src.startswith(A) or src.startswith(L)):
+        return []
+    if re.search(r'\s', src):
+        sys.exit('Picture names must not contain spaces: %r' % src)
+    w0, h0 = dims(src)
+    path = ASSETS / src[len(A):] if src.startswith(A) else OUT / src
+    rel = (src[len(A):] if src.startswith(A) else src[len(L):]).rsplit('.', 1)[0]
+    if _variant_of.setdefault(rel, src) != src:
+        sys.exit('%s and %s would share the same smaller copies in img/t/. Rename one.' % (_variant_of[rel], src))
+    out = []
+    for w in widths:
+        if w >= w0:
+            continue
+        dest = OUT / 'img' / 't' / ('%s-%d.webp' % (rel, w))
+        if not dest.exists():        # delete a copy to have it made again
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(path) as im:
+                im.convert('RGB').resize((w, round(h0 * w / w0)), Image.LANCZOS).save(dest, 'WEBP', quality=78, method=6)
+        out.append(('%st/%s-%d.webp' % (L, rel, w), w))
+    if out and (keep or w0 <= widths[-1]):
+        out.append((src, w0))
+    return out
+
+
+def srcset(vs):
+    return ', '.join('%s %dw' % (e(u), w) for u, w in vs)
+
+
 def img(src, alt, cls='', lazy=True, pos=None, sizes=None, extra=''):
     w, h = dims(src)
     a = ['src="%s"' % e(src), 'width="%d"' % w, 'height="%d"' % h, 'alt="%s"' % e(alt)]
+    vs = variants(src) if sizes else []
+    if vs:
+        # the plain src is the 960 copy (or the largest there is), for anything that doesn't read srcset
+        a[0] = 'src="%s"' % e(([u for u, vw in vs if vw == 960] or [vs[-1][0]])[0])
+        a.insert(1, 'srcset="%s" sizes="%s"' % (srcset(vs), SIZES[sizes]))
     if lazy:
         a.append('loading="lazy" decoding="async"')
     if cls:
@@ -101,14 +181,15 @@ CLIENTS = [
 ]
 
 
-def make_logo(key, src, mode):
-    """Write img/logos/<key>.png in bone, trimmed. Returns the path or None if the source is missing."""
+def make_logo(key, src, mode, height):
+    """Write img/logos/<key>.png in bone, trimmed and scaled to twice the height it is shown at.
+    Returns the path or None if the source is missing. Made once: delete the file to have it made again."""
     p = ASSETS / src[len(A):] if src.startswith(A) else OUT / src
     if not p.exists():
         return None
     out = OUT / 'img' / 'logos' / ('%s.png' % key)
     out.parent.mkdir(parents=True, exist_ok=True)
-    if out.exists() and out.stat().st_mtime >= p.stat().st_mtime and out.stat().st_mtime >= Path(__file__).stat().st_mtime:
+    if out.exists():
         return L + 'logos/%s.png' % key
     im = Image.open(p).convert('RGBA')
     px = im.load()
@@ -142,6 +223,8 @@ def make_logo(key, src, mode):
     bbox = res.getbbox()
     if bbox:
         res = res.crop(bbox)
+    if res.height > height * 2:      # the sources run to 2300 pixels wide; the wall shows them 30 to 60 pixels high
+        res = res.resize((round(res.width * height * 2 / res.height), height * 2), Image.LANCZOS)
     res.save(out, optimize=True)
     return L + 'logos/%s.png' % key
 
@@ -149,9 +232,9 @@ def make_logo(key, src, mode):
 def logo_row():
     items = []
     for key, name, src, mode, h in CLIENTS:
-        path = make_logo(key, src, mode)
+        path = make_logo(key, src, mode, h)
         if path:
-            items.append('<li style="--lh:%dpx">%s</li>' % (h, img(path, name, lazy=False)))
+            items.append('<li style="--lh:%dpx">%s</li>' % (h, img(path, name)))
         else:
             items.append('<li><span class="word">%s</span></li>' % e(name))
     return '''
@@ -167,7 +250,7 @@ def logo_row():
 
 # ---------------------------------------------------------------- the work
 # Titles, credit lines, stills and video IDs as on the live portfolio (via concept D's build).
-DIR = 'Director: Josh Land & Victor Fink'
+DIR = 'Directors: Joshua Land & Victor Fink'
 MSDE = 'Client: Maryland State Department of Education'
 JHAAP = 'Client: Johns Hopkins Advanced Academic Programs'
 ALA = 'Client: American Lung Association'
@@ -221,6 +304,15 @@ def play_attrs(w):
     return 'data-%s="%s" data-title="%s"' % (kind, e(ref), e(w['title']))
 
 
+def video_url(play):
+    """The video's own page, as the live site links it: vimeo.com/ID (ID/HASH when unlisted) or youtu.be/ID."""
+    kind, ref = play.split(':', 1)
+    if kind == 'vimeo':
+        vid, _, h = ref.partition('?h=')
+        return 'https://vimeo.com/%s%s' % (vid, '/' + h if h else '')
+    return 'https://youtu.be/%s' % ref
+
+
 def still(w):
     if w.get('img'):
         return w['img']
@@ -229,17 +321,27 @@ def still(w):
     return None
 
 
-def frame(w, cls='tile-frame', eager=False):
-    """The clickable picture: opens the player, or the film's page on Prime Video."""
-    pic = img(still(w), w['alt'], lazy=not eager, pos=w.get('pos'))
+def frame(w, cls='tile-frame', eager=False, sizes='tile'):
+    """The clickable picture: opens the player, or the film's page on Prime Video.
+    It is a real link to the video on Vimeo or YouTube, as on the live site, so search engines can follow it and it
+    still works without JavaScript; site.js catches a plain click and plays the video in the page instead."""
+    pic = img(still(w), w['alt'], lazy=not eager, pos=w.get('pos'), sizes=sizes)
     if w.get('link'):
-        return '<a class="%s" href="%s" target="_blank" rel="noopener">%s<span class="cue cue-txt">Prime Video</span><span class="vh"> (opens in a new tab)</span></a>' % (
-            cls, e(w['link']), pic)
-    return '<button class="%s" type="button" %s aria-label="Play %s">%s<span class="cue" aria-hidden="true">%s</span></button>' % (
-        cls, play_attrs(w), e(w['title']), pic, TRI)
+        return '<a class="%s" href="%s" target="_blank" rel="noopener" aria-label="%s on Prime Video (opens in a new tab)">%s<span class="cue cue-txt">Prime Video</span></a>' % (
+            cls, e(w['link']), e(w['title']), pic)
+    return '<a class="%s" href="%s" target="_blank" rel="noopener" %s aria-label="Play %s">%s<span class="cue" aria-hidden="true">%s</span></a>' % (
+        cls, video_url(w['play']), play_attrs(w), e(w['title']), pic, TRI)
 
 
-def tile(key, all_set=None, meta=True, title=None, cr=None):
+def credit(cr):
+    """A credit line. Its parts ("Directors: ..., DP: ...") each stay on one line, so "DP:" never ends a line alone."""
+    parts = cr.split(', ')
+    if len(parts) < 2:
+        return e(cr)
+    return ', '.join('<span class="nw">%s</span>' % e(x) for x in parts)
+
+
+def tile(key, all_set=None, meta=True, title=None, cr=None, sizes='tile', desc=None):
     w = dict(W[key], title=title) if title else W[key]
     if cr:
         w = dict(w, cr=cr)
@@ -250,24 +352,26 @@ def tile(key, all_set=None, meta=True, title=None, cr=None):
             attrs += ' data-all'
         else:
             attrs += ' hidden'
-    m = '\n            <p class="meta">%s</p>' % e(w['cr']) if meta else ''
+    m = '\n            <p class="meta">%s</p>' % credit(w['cr']) if meta else ''
+    if desc:
+        m += '\n            <p class="tile-d">%s</p>' % desc
     return '''
         <li class="tile"%s>
           %s
           <div class="tile-cap">
             <h3 class="tile-t">%s</h3>%s
           </div>
-        </li>''' % (attrs, frame(w), e(w['title']), m)
+        </li>''' % (attrs, frame(w, sizes=sizes), e(w['title']), m)
 
 
-def work_grid(keys, gid, all_keys=None, filters=None, cols='', foot=None, meta=True, titles=None):
+def work_grid(keys, gid, all_keys=None, filters=None, cols='', foot=None, meta=True, titles=None, descs=None):
     """A grid of work. With filters, every tile is in the page and the buttons show and hide them."""
     bar = ''
     if filters:
         btns = ''.join('<button type="button" data-cat="%s" aria-pressed="%s">%s</button>' % (c, 'true' if c == 'all' else 'false', t)
                        for c, t in filters)
         bar = '<div class="filters ui" data-filters="%s" role="group" aria-label="Filter the work">%s</div><p class="vh filter-status" role="status"></p>' % (gid, btns)
-    tiles = ''.join(tile(k, all_set=set(all_keys) if all_keys else None, meta=meta, title=(titles or {}).get(k)) for k in keys)
+    tiles = ''.join(tile(k, all_set=set(all_keys) if all_keys else None, meta=meta, title=(titles or {}).get(k), desc=(descs or {}).get(k)) for k in keys)
     f = '<div class="grid-foot">%s</div>' % foot if foot else ''
     return '%s<ul class="grid%s" id="%s">%s\n      </ul>%s' % (bar, ' ' + cols if cols else '', gid, tiles, f)
 
@@ -290,7 +394,7 @@ FILTERS = [('all', 'All'), ('commercial', 'Commercial'), ('corporate', 'Corporat
 # ---------------------------------------------------------------- shared pieces
 BUSINESS = {
     '@type': ['LocalBusiness', 'ProfessionalService'],
-    '@id': LIVE + '/#business',
+    '@id': LIVE + '/#organization',
     'name': 'MindInMotion',
     'url': LIVE + '/',
     'logo': LIVE + '/images/mindinmotion-logo.png',
@@ -321,15 +425,15 @@ def ld(page):
     url = LIVE + ('/' + slug if slug != 'index' else '/')
     graph = [BUSINESS,
              {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': page['title'],
-              'description': page['desc'], 'about': {'@id': LIVE + '/#business'}}]
+              'description': page['desc'], 'about': {'@id': LIVE + '/#organization'}}]
     if page.get('crumbs'):
         linked = [(n, s) for n, s in page['crumbs'] if s is not None]
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': LIVE + ('/' + s if s else '/')}
             for i, (n, s) in enumerate(linked)]})
     if page.get('service'):
-        graph.append({'@type': 'Service', 'serviceType': page['service'], 'provider': {'@id': LIVE + '/#business'},
-                      'areaServed': BUSINESS['areaServed'], 'url': url})
+        graph.append({'@type': 'Service', 'name': page['service'], 'serviceType': page['service'], 'description': page['desc'],
+                      'provider': {'@id': LIVE + '/#organization'}, 'areaServed': BUSINESS['areaServed'], 'url': url})
     if page.get('videos'):
         graph.append(page['videos'])
     if page.get('faq'):
@@ -360,7 +464,7 @@ def header(slug, over=False):
         <li><a href="contact.html"{cur('contact')}>Contact</a></li>
       </ul>
     </nav>
-    <a class="hdr-tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="hdr-tel" href="tel:4435275181">(443) 527-5181</a>
     <a class="btn" href="contact.html">Get a Quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
@@ -380,7 +484,7 @@ def header(slug, over=False):
   </ul>
   <div class="mnav-foot">
     <a class="btn btn-solid" href="contact.html">Get a Quote</a>
-    <a class="tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="tel" href="tel:4435275181">(443) 527-5181</a>
   </div>
 </div>'''
 
@@ -390,7 +494,7 @@ FOOTER = f'''<footer class="foot">
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html"><img src="{A}mindinmotion-logo.png" width="30" height="30" alt="">MindInMotion</a>
-        <p class="foot-tag">Creative Production &amp; Post</p>
+        <p class="foot-tag">Baltimore video production and post-production since 2012.</p>
       </div>
       <div>
         <p class="foot-h">Services</p>
@@ -399,7 +503,7 @@ FOOTER = f'''<footer class="foot">
       <div>
         <p class="foot-h">Baltimore</p>
         <address><a href="https://g.page/r/Cebm122V_KOAEAE" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a><br>
-        <a href="tel:+14435275181">(443) 527-5181</a><br>
+        <a href="tel:4435275181">(443) 527-5181</a><br>
         <a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></address>
       </div>
       <div>
@@ -415,8 +519,8 @@ FOOTER = f'''<footer class="foot">
       </div>
     </div>
     <div class="foot-base">
-      <p>&copy; 2026 MindInMotion. All rights reserved.</p>
-      <p><a href="{LIVE}/privacy-policy">Privacy</a></p>
+      <p>&copy; {TODAY.year} MindInMotion. All rights reserved.</p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>'''
@@ -426,29 +530,72 @@ PLAYER = '''<dialog class="player" id="player" aria-labelledby="player-title">
   <div class="player-frame"></div>
 </dialog>'''
 
-FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
+# Libre Franklin. If fonts/libre-franklin-latin.woff2 is in this folder the pages use that copy (one file holds
+# both weights), which is what the live site's security policy expects: it only allows fonts from mindinmotion.tv.
+# Without the file the pages load the font from Google Fonts and the launch netlify.toml allows Google's two hosts.
+FONT_FILE = 'fonts/libre-franklin-latin.woff2'
+SELF_FONT = (OUT / FONT_FILE).exists()
+if SELF_FONT:
+    FONTS = ("<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n"
+             "<style>@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400 700;font-display:swap;"
+             "src:url(%s) format('woff2')}</style>") % (FONT_FILE, FONT_FILE)
+else:
+    FONTS = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">'''
+
+# ---- tracking, launch build only. These are the live site's own snippets, character for character
+# (mimwebsite/index.html and thank-you.html at 184e528). The review copy never carries them.
+GTAG = '''  <!-- Google tag (GA4 and Google Ads) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QKX4700C3T"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QKX4700C3T');
+    gtag('config', 'AW-11297450275');
+  </script>'''
+CONVERSION = '''  <!-- Event snippet for Thank You Page Load conversion -->
+  <script>
+    gtag('event', 'conversion', {'send_to': 'AW-11297450275/LgGdCP63vNwZEKPShYsq'});
+  </script>'''
+CALLRAIL = '''  <!-- CallRail Dynamic Number Insertion -->
+  <script type="text/javascript" src="//cdn.callrail.com/companies/848705250/9fd1563eca623df3db7d/12/swap.js"></script>'''
+# The live site's icon, manifest and llms.txt links.
+ICONS = '''<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/mindinmotion-logo.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/mindinmotion-logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/mindinmotion-logo.png">
+<link rel="manifest" href="/manifest.json">'''
 
 
 def page_html(page, body):
     slug = page['slug']
     canon = LIVE + ('/' if slug == 'index' else '/' + slug)
     preload = ''
+    if page.get('preload') and not page.get('preload_srcset'):
+        vs = variants(page['preload'], widths=(960, 1440), keep=True)      # the same copies the banner <img> lists
+        if vs:
+            page = dict(page, preload_srcset=srcset(vs), preload_sizes=BANNER_SIZES[bool(page.get('service'))])
     if page.get('preload'):
-        preload = '<link rel="preload" as="image" href="%s"%s fetchpriority="high">' % (
-            page['preload'], ' imagesrcset="%s" imagesizes="100vw"' % page['preload_srcset'] if page.get('preload_srcset') else '')
-    return f'''<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Review copy: hidden from search engines. At launch, drop this line; the live pages use index, follow. -->
-<meta name="robots" content="noindex, nofollow, noarchive">
-<title>{e(page['title'])}</title>
-<meta name="description" content="{e(page['desc'])}">
-<link rel="canonical" href="{canon}">
-<meta property="og:type" content="website">
+        preload = '<link rel="preload" as="image" href="%s"%s fetchpriority="high">\n' % (
+            e(page['preload']), ' imagesrcset="%s" imagesizes="%s"' % (page['preload_srcset'], page.get('preload_sizes', '100vw')) if page.get('preload_srcset') else '')
+    if LAUNCH:
+        top = GTAG + '\n' + (CONVERSION + '\n' if page.get('conversion') else '')
+        robots = '<meta name="robots" content="%s">' % page.get('robots', 'index, follow')
+        icons = ICONS + ('\n<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable info">' if slug == 'index' else '')
+        tail = '\n' + CALLRAIL
+    else:
+        top = ''
+        robots = ('<!-- Review copy: hidden from search engines and without tracking. build.py --launch writes the real pages. -->\n'
+                  '<meta name="robots" content="noindex, nofollow, noarchive">')
+        icons = '<link rel="icon" type="image/png" href="%smindinmotion-logo.png">' % A
+        tail = ''
+    extra = ''.join('<meta name="%s" content="%s">\n' % (k, e(page[k])) for k in ('keywords', 'author') if page.get(k))
+    canon_tag = '<link rel="canonical" href="%s">\n' % canon if page.get('canonical', True) else ''
+    social = ''
+    if page.get('social', True):
+        social = f'''<meta property="og:type" content="website">
 <meta property="og:site_name" content="MindInMotion">
 <meta property="og:title" content="{e(page.get('og_title', page['title']))}">
 <meta property="og:description" content="{e(page.get('og_desc', page['desc']))}">
@@ -461,15 +608,22 @@ def page_html(page, body):
 <meta name="twitter:title" content="{e(page.get('og_title', page['title']))}">
 <meta name="twitter:description" content="{e(page.get('og_desc', page['desc']))}">
 <meta name="twitter:image" content="{LIVE}/images/og-share.jpg">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/png" href="{A}mindinmotion-logo.png">
+'''
+    desc = '<meta name="description" content="%s">\n' % e(page['desc']) if page.get('desc') else ''
+    hints = ''.join('<link rel="preconnect" href="%s">\n' % h for h in page.get('preconnect', []))
+    ldjson = '<script type="application/ld+json">\n%s\n</script>\n' % ld(page) if page.get('ld', True) else ''
+    return f'''<!doctype html>
+<html lang="en"{'' if LAUNCH else ' data-review'}>
+<head>
+{top}<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{robots}
+<title>{e(page['title'])}</title>
+{desc}{extra}{canon_tag}{social}<meta name="theme-color" content="#000000">
+{icons}
 {FONTS}
-{preload}
-<link rel="stylesheet" href="site.css?v={ASSET_V['site.css']}">
-<script type="application/ld+json">
-{ld(page)}
-</script>
-</head>
+{hints}{preload}<link rel="stylesheet" href="site.css?v={ASSET_V['site.css']}">
+{ldjson}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 {header(slug, over=(slug == 'index'))}
@@ -478,7 +632,7 @@ def page_html(page, body):
 </main>
 {FOOTER}
 {PLAYER}
-<script src="site.js?v={ASSET_V['site.js']}"></script>
+<script src="site.js?v={ASSET_V['site.js']}"></script>{tail}
 </body>
 </html>
 '''
@@ -496,6 +650,11 @@ SVC_REELS = {
 # 2026-10-20: "for now, that's just killing the timecode. Everywhere we put it looks stupid.")
 
 
+# How wide a banner picture is drawn: it covers a box as wide as the window and up to a screen high, so at 16:9 it
+# can be wider than the window. On phones the service banners are the plain frame, exactly as wide as the screen.
+BANNER_SIZES = {True: '(max-width: 760px) 100vw, max(100vw, 178vh)', False: 'max(100vw, 178vh)'}
+
+
 def phero(img_src, alt, h1, sub, ctas, crumbs=None, short=False, pos=None, bare=False):
     """Inner-page hero. Breadcrumbs are not drawn; the page's crumbs still go out as BreadcrumbList JSON-LD.
     bare=True opens straight on the heading with no picture or buttons, as Squarespace's Portfolio and Contact did."""
@@ -510,7 +669,11 @@ def phero(img_src, alt, h1, sub, ctas, crumbs=None, short=False, pos=None, bare=
     b = ''.join('<a class="btn%s" href="%s"%s>%s</a>' % (' btn-solid' if solid else '', href, extra, t) for href, t, solid, extra in [
         (c[0], c[1], c[2], c[3] if len(c) > 3 else '') for c in ctas])
     svc = bool(crumbs) and len(crumbs) > 2 and crumbs[1][0] == 'Services'
-    pic = img(img_src, alt, lazy=False, pos=pos, extra='fetchpriority="high"')
+    # Banner stills are 1920 to 2500 pixels wide; a phone, where the service banner is the plain 16:9 frame across
+    # the screen, gets a 960 copy. The page's preload (page_html) names the same files so nothing is fetched twice.
+    vs = variants(img_src, widths=(960, 1440), keep=True)
+    pic = img(img_src, alt, lazy=False, pos=pos, extra='%sfetchpriority="high"' % (
+        'srcset="%s" sizes="%s" ' % (srcset(vs), BANNER_SIZES[svc]) if vs else ''))
     reel = SVC_REELS.get(crumbs[-1][1]) if svc else None
     media = '<div class="hero-media" data-bg="%s">%s</div>' % (reel, pic) if reel else pic
     return f'''
@@ -525,7 +688,7 @@ def phero(img_src, alt, h1, sub, ctas, crumbs=None, short=False, pos=None, bare=
 
 
 def reel_btn(text='Watch Our Reel', solid=False):
-    return '<button class="btn%s" type="button" data-vimeo="851026180" data-title="MindInMotion demo reel">%s</button>' % (' btn-solid' if solid else '', text)
+    return '<a class="btn%s" href="https://vimeo.com/851026180" target="_blank" rel="noopener" data-vimeo="851026180" data-title="MindInMotion demo reel">%s</a>' % (' btn-solid' if solid else '', text)
 
 
 def copy_split(h2, lede, paras, side, hid, alt=False, rev=False):
@@ -639,16 +802,25 @@ def quotes_sec(alt=False, hid='h-words'):
   </section>'''
 
 
+PX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+
 def slideshow(hid, title, folder_or_list, intro=None, interval=3500):
     """Behind-the-scenes photos that advance on their own, edge to edge like the banners (Joshua, 2026-10-20). Pauses on hover, keyboard focus, when off screen,
-    and for visitors who ask for reduced motion. The first two load straight away, the rest one step ahead."""
+    and for visitors who ask for reduced motion. The first two load when the slideshow is near, the rest one step ahead."""
     figs = []
     for k, (src, alt) in enumerate(folder_or_list):
         w, h = dims(src)
+        # The photos are 2000 pixels wide and run edge to edge, so phones and small windows get a 960 or 1440 copy.
+        vs = variants(src, widths=(960, 1440), keep=True)
         if k < 2:
-            im = '<img src="%s" width="%d" height="%d" alt="%s" decoding="async"%s>' % (src, w, h, e(alt), '' if k == 0 else ' loading="lazy"')
+            # in the page from the start, but fetched only when the slideshow is near (it sits far down every page)
+            im = '<img src="%s"%s width="%d" height="%d" alt="%s" decoding="async" loading="lazy">' % (
+                e(src), ' srcset="%s" sizes="100vw"' % srcset(vs) if vs else '', w, h, e(alt))
         else:
-            im = '<img data-src="%s" width="%d" height="%d" alt="%s" decoding="async">' % (src, w, h, e(alt))
+            # the rest are fetched one step ahead by site.js; the 1-pixel placeholder keeps the markup valid
+            im = '<img src="%s" data-src="%s"%s width="%d" height="%d" alt="%s" decoding="async">' % (
+                PX, e(src), ' data-srcset="%s" sizes="100vw"' % srcset(vs) if vs else '', w, h, e(alt))
         cls = ' '.join(c for c in ('on' if k == 0 else '', 'tall' if h > w else '') if c)
         figs.append('<figure%s>%s</figure>' % (' class="%s"' % cls if cls else '', im))
     head = ''
@@ -743,10 +915,10 @@ BTS_HOME = bts('home', [
 ])
 
 SVC_COPY = {
-    'commercial-video-production': ('Commercial', 'TV spots, social media ads, and branded content. We&#39;ve created campaigns for clients like Maryland State Department of Education that reach millions of viewers across broadcast and digital.', A + 'Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp', 'A woman in a dark bathroom at night, from the Maryland Excels "Good Mom" spot.'),
-    'corporate-video-production': ('Corporate', 'Recruitment videos, training content, testimonials, and internal communications. Trusted by Johns Hopkins, Anne Arundel County Police, and InterPublic.', A + 'eng-lab.webp', 'A man in blue gloves shows a 3D-printed part to a student beside an orange 3D-printer cover.'),
-    'film-production': ('Film', 'Feature films, documentaries, music videos, and narrative projects. Our films "I Like Me" and "Bad Witch" have screened at festivals worldwide and stream on major VOD platforms.', A + 'bad-witch.webp', 'A young man at dusk in hard orange light, from Bad Witch.'),
-    'post-production': ('Post-Production', 'Expert editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.', A + '011A1257-2.webp', 'A color grading panel and keyboard on a wooden desk, seen from above.'),
+    'commercial-video-production': ('Commercial', 'TV commercials, PSAs, and social media ads. We&#39;ve created campaigns for clients like the Maryland State Department of Education that reach millions of viewers across broadcast and digital.', A + 'Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp', 'A woman in a dark bathroom at night, from the Maryland Excels "Good Mom" spot.'),
+    'corporate-video-production': ('Corporate', 'Corporate videos for recruitment, training, testimonials, and internal communications. Trusted by Johns Hopkins, Anne Arundel County Police, and InterPublic.', A + 'eng-lab.webp', 'A man in blue gloves shows a 3D-printed part to a student beside an orange 3D-printer cover.'),
+    'film-production': ('Film', 'Feature films, documentaries, music videos, and narrative projects. Our films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals worldwide and stream on major VOD platforms.', A + 'bad-witch.webp', 'A young man at dusk in hard orange light, from Bad Witch.'),
+    'post-production': ('Post-Production', 'Video editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.', A + '011A1257-2.webp', 'A color grading panel and keyboard on a wooden desk, seen from above.'),
 }
 
 
@@ -758,7 +930,7 @@ def services_sec(alt=False, exclude=None, h2='Full-Service Production', lede=Non
         t, d, im, alt_ = SVC_COPY[s]
         cards.append(f'''
         <li class="svc">
-          <a class="svc-img" href="{s}.html" tabindex="-1" aria-hidden="true">{img(im, '')}</a>
+          <a class="svc-img" href="{s}.html" tabindex="-1" aria-hidden="true">{img(im, '', sizes='tile')}</a>
           <h3><a href="{s}.html">{t}</a></h3>
           <p>{d}</p>
         </li>''')
@@ -789,7 +961,7 @@ def related(this):
 
 
 def closing(h2='Tell us about your project', lede='Get a custom quote within 24 hours.', btn='Get Your Free Quote', alt=True, second=None):
-    two = second or '<a class="btn" href="tel:+14435275181">(443) 527-5181</a>'
+    two = second or '<a class="btn" href="tel:4435275181">(443) 527-5181</a>'
     return f'''
   <section class="sec" aria-labelledby="h-close">
     <div class="wrap">
@@ -811,16 +983,16 @@ def closing_form():
       <div class="close-sec">
         <h2 id="h-close">Tell us about your project</h2>
         <p class="lede">Get a custom quote within 24 hours.</p>
-        <div class="btns"><a class="btn" href="tel:+14435275181">(443) 527-5181</a></div>
+        <div class="btns"><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
       </div>
-      <form class="form form-short" name="contact-home" method="POST" action="thank-you" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="form form-short" name="contact-home" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact-home">
-        <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="field full"><label for="q-name">Your Name *</label><input id="q-name" name="name" autocomplete="name" required></div>
-        <div class="field"><label for="q-email">Email Address *</label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
+        <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field full"><label for="q-name">Your Name<span aria-hidden="true"> *</span></label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="q-email">Email Address<span aria-hidden="true"> *</span></label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="q-phone">Phone Number</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="field full"><label for="q-msg">Tell Us About Your Project *</label><textarea id="q-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-        <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="{LIVE}/privacy-policy">Privacy Policy</a>.</p>
+        <div class="field full"><label for="q-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="q-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
+        <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
         <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
         <p class="form-status full" role="status" tabindex="-1" hidden></p>
       </form>
@@ -857,12 +1029,27 @@ PORTFOLIO_ORDER = PORTFOLIO_OPEN + _rest[:_rest.index('lotus')] + PORTFOLIO_FEAT
 # Maryland Excels - Finding Childcare and Bennett's Curse (Victor's notes) no longer show on the homepage.
 HOME_ALL = ['playground', 'aacpd', 'chelsea', 'ilikeme', 'cuba', 'packard']
 HOME_TITLES = {'cuba': 'Cuba Field Course Experience'}
+# Portfolio only: what each Featured project is, in a sentence or two. The live Portfolio had four long write-ups
+# here; the six tiles replaced them (Victor, 2026-11-02) and took about half the page's text with them, so these
+# put the plain facts back for visitors and for search (Joshua, 2026-12-03). Facts only, from the live write-ups
+# and the credits.
+FEATURED_NOTES = {
+    'playground': "We produced this TV commercial for the Maryland State Department of Education's Maryland Excels campaign, which aired statewide to encourage parents to choose licensed, quality childcare.",
+    'aacpd': 'We directed and produced this recruitment commercial for the Anne Arundel County Police Department, and edited and colored it in-house.',
+    'chelsea': "We produced this testimonial film for Infinite Legacy, the organ donation nonprofit. It's part of a series of donor-family and recipient stories used at fundraising galas, with hospital partners, and in awareness campaigns.",
+    'ilikeme': '"I&nbsp;Like&nbsp;Me" is our 2018 feature film, directed by Joshua Land. It screened at festivals and is available on VOD platforms.',
+    'cuba': 'We shot this documentary for Johns Hopkins Advanced Academic Programs, traveling with the students for the full course in Cuba. Johns Hopkins has used it to recruit students into its international programs.',
+    'packard': 'We produced this corporate video for the Packard Center for ALS Research at Johns Hopkins.',
+}
 
 # ---------------------------------------------------------------- home
+# The hero picture covers a box as tall as the screen, so on a phone it is drawn far wider than the screen
+# (16:9 at full height). Saying so lets the phone pick the 1920 poster instead of a soft 960 one.
+HERO_SIZES = 'max(100vw, 178vh)'
 HOME_BODY = f'''
   <section class="hero" aria-labelledby="h-hero">
     <div class="hero-media" data-bg="848454220">
-      <img src="{L}hero-poster-1920.webp" srcset="{L}hero-poster-960.webp 960w, {L}hero-poster-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" fetchpriority="high">
+      <img src="{L}hero-poster-1920.webp" srcset="{L}hero-poster-960.webp 960w, {L}hero-poster-1920.webp 1920w" sizes="{HERO_SIZES}" width="1920" height="1080" alt="" fetchpriority="high">
     </div>
     <div class="wrap hero-body">
       <h1 id="h-hero">We are MindInMotion</h1>
@@ -883,13 +1070,13 @@ HOME_BODY = f'''
       <div>
         <div class="prose">
           <p>We're Joshua Land, a Baltimore native, and Victor Fink, a Boston transplant. We met in a 16mm filmmaking class in college and founded MindInMotion in 2012.</p>
-          <p>Since then we've made our own feature films together and grown a company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
-          <p>Our feature films "I Like Me" and "Bad Witch" have screened at festivals across the world and are available to view on all major VOD platforms. Our new feature film, "Incubation", is now screening at festivals.</p>
+          <p>Since then we've made our own feature films together and built a video production company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
+          <p>Our feature films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals across the world and are available to view on all major VOD platforms. Our new feature film, "Incubation", is now screening at festivals.</p>
         </div>
         <p style="margin-top:24px"><a class="text-link" href="about.html">Read Our Full Story</a></p>
       </div>
       <figure>
-        {img(A + 'DSCF2928.webp', 'Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top.')}
+        {img(A + 'DSCF2928.webp', 'Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top.', sizes='tall')}
         <figcaption class="meta cap">Josh (left) and Victor on set</figcaption>
       </figure>
       </div>
@@ -906,12 +1093,18 @@ PAGES.append(dict(
     og_desc='Award-winning video production company creating commercials, corporate videos, and films. Serving Baltimore and the Mid-Atlantic since 2012.',
     preload=L + 'hero-poster-1920.webp',
     preload_srcset=L + 'hero-poster-960.webp 960w, ' + L + 'hero-poster-1920.webp 1920w',
+    preload_sizes=HERO_SIZES,
+    preconnect=['https://player.vimeo.com'],
+    # the live homepage's keywords and author tags, minus "Orlando video production"
+    keywords='video production, Baltimore video production, corporate video, commercial production, film production, documentary, marketing video',
+    author='MindInMotion',
     body=HOME_BODY))
 
 # ---------------------------------------------------------------- commercial
 PAGES.append(dict(
     slug='commercial-video-production',
-    title='Commercial Video Production | MindInMotion',
+    preconnect=['https://www.youtube-nocookie.com'],
+    title='Commercial Video Production Baltimore | MindInMotion',
     desc='TV commercials, digital ads & brand videos. Award-winning commercial video production in Baltimore. Request a free quote today.',
     og_desc='TV commercials, digital ads, and brand videos in Baltimore.',
     crumbs=[('Home', ''), ('Services', None), ('Commercial', 'commercial-video-production')],
@@ -926,11 +1119,11 @@ PAGES.append(dict(
         copy_split(None,
                    # The live intro, word for word (Joshua, 2026-10-20: "Longer wording please"), except the opening
                    # slogan and "production and post under one roof" (the final mix is done with partners).
-                   "Our team has spent years crafting spots that grab attention and hold it—for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. We've partnered with ad agencies and brands directly to produce campaigns that actually perform, not just look good in a conference room.",
-                   ["What sets us apart is our background in narrative filmmaking. Every commercial we produce has intention behind every frame: motivated lighting, purposeful camera movement, performances that feel real. Whether it's a 15-second social cut or a 60-second broadcast spot, we approach it with the same discipline we bring to feature films. That's how you make something memorable when you're competing with a skip button.",
-                    "We work fast when you need it and thorough when you don't. From concept through final delivery, we handle production, editing and color under one roof—which means fewer handoffs, tighter timelines, and creative that stays consistent from first frame to last. If you've got a campaign coming up, <a href=\"contact.html\">let's talk</a>."],
+                   "Based in Baltimore, we produce commercials for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. We work directly with brands and alongside ad agencies on single spots and full campaigns, including statewide PSAs and recruitment ads.",
+                   ["We come out of narrative filmmaking, and it shapes how we shoot commercials. We light for the story, plan camera movement around the action, and direct performances so they feel real. Whether it's a 15-second social cut or a 60-second broadcast spot, we approach it with the same discipline we bring to feature films.",
+                    "We handle tight turnarounds as well as larger multi-spot productions. Production, editing and color grading are all done in-house, from planning through final delivery. Keeping it under one roof cuts down on handoffs and keeps the look consistent across every cut. If you've got a campaign coming up, <a href=\"contact.html\">let's talk</a>."],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
-        grid_sec('Selected Work', 'h-work', 'A few of the commercials we’ve produced.',
+        grid_sec('Selected Work', 'h-work', 'A few of the commercials we\'ve produced.',
                  work_grid(['goodmom', 'aacpd', 'wouldnt', 'checklist', 'wellpoint', 'playground', 'illegal', 'bennetts'], 'work-grid', meta=False,
                            titles=SVC_TITLES, foot=GRIDFOOT % 'Have a campaign in mind?')),
         quote_block('Super professional, a lot of fun to work with and always on schedule. Would recommend them for virtually any project!', 'Nate Lanzino', 'Entrepreneur'),
@@ -941,7 +1134,8 @@ PAGES.append(dict(
 # ---------------------------------------------------------------- corporate
 PAGES.append(dict(
     slug='corporate-video-production',
-    title='Corporate Video Production | MindInMotion',
+    preconnect=['https://www.youtube-nocookie.com'],
+    title='Corporate Video Production Baltimore | MindInMotion',
     desc='Training videos, testimonials & internal communications. Corporate video production in Baltimore trusted by Johns Hopkins. Get a free quote.',
     og_desc='Training videos, testimonials, and corporate communications in Baltimore.',
     crumbs=[('Home', ''), ('Services', None), ('Corporate', 'corporate-video-production')],
@@ -954,9 +1148,9 @@ PAGES.append(dict(
               crumbs=[('Home', ''), ('Services', None), ('Corporate', 'corporate-video-production')], pos='62% 30%'),
         copy_split(None,
                    # The live intro, word for word (Joshua, 2026-10-20: "Longer wording please").
-                   "Not every video needs to sell something. Sometimes you need to train a team, share a patient's story, or help donors understand where their money goes. That's corporate video—and it's work we take seriously. We've produced training modules for hospital systems, testimonial campaigns for nonprofits, recruitment videos for universities, and internal communications for organizations that actually want their employees to watch.",
-                   ["Our approach comes from documentary filmmaking. We let real people tell real stories. We set up interviews that feel like conversations, not depositions. We capture b-roll that shows your organization as it actually is, not a stock-photo version of it. The result is content people connect with because it feels honest.",
-                    "We've worked with Johns Hopkins, the Maryland State Department of Education, healthcare systems, and dozens of nonprofits and foundations across the Mid-Atlantic and Florida. If you need video that informs, inspires, or moves people to action without feeling like a commercial, <a href=\"contact.html\">we should talk</a>."],
+                   "Most of our Baltimore corporate video work is made to inform, recruit, or raise support rather than to run as an ad. We bring the same crew and attention to these projects as we do to commercials and films. We've produced training modules for hospital systems, testimonial campaigns for nonprofits, recruitment videos for universities, and internal communications for organizations that want their employees to watch.",
+                   ["Our approach comes from documentary filmmaking. We talk with your staff, patients, or donors on camera in conversational interviews and build the edit around what they say. Alongside the interviews, we film your team at work on location, so viewers see the real setting and the real people. That gives them a clear picture of how your organization works.",
+                    "We've worked with Johns Hopkins, the Maryland State Department of Education, healthcare systems, nonprofits, and foundations in Baltimore and across the Mid-Atlantic. If you have a training, recruitment, or donor video coming up, <a href=\"contact.html\">get in touch</a> and tell us what you need it to do."],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
         grid_sec('Selected Work', 'h-work', 'Recruitment, training, and brand films for organizations across the Mid-Atlantic.',
                  work_grid(['eng', 'chelsea', 'quality', 'finding', 'tidewater', 'cuba', 'joe', 'pearlstone', 'risingtide', 'packard', 'ashley', 'sydney'], 'work-grid', meta=False,
@@ -972,7 +1166,7 @@ FILM_GROUPS = [
                        ('ape', 'Ape Canyon'), ('incubation', 'Incubation (teaser)')]),
     ('Short films', [('farmhouse', 'The Farmhouse'), ('hiking', "Don't Go Hiking")]),
     ('Music videos', [('ghost', 'Juliet Lloyd - Ghost Light'), ('cyw', 'Juliet Lloyd - Call Your Wife'),
-                      ('lovers', 'Fives - Lovers in Lullaby')]),
+                      ('lovers', 'FIVES - Lovers in Lullaby')]),
 ]
 
 
@@ -988,7 +1182,7 @@ def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=Fa
             <div class="tile-cap">
               <h4 class="tile-t">%s</h4>
             </div>
-          </li>''' % (frame(w), t))
+          </li>''' % (frame(w, sizes='pair'), t))
         groups.append('''
       <div class="film-group">
         <h3>%s</h3>
@@ -1006,6 +1200,7 @@ def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=Fa
 
 PAGES.append(dict(
     slug='film-production',
+    preconnect=['https://www.youtube-nocookie.com'],
     title='Film Production Baltimore | MindInMotion',
     desc='Feature films, documentaries & narrative projects from award-winning filmmakers. Our features have screened at festivals worldwide. Baltimore production.',
     og_desc='Full service film production. Feature films, shorts, and documentaries screened at festivals worldwide.',
@@ -1020,9 +1215,9 @@ PAGES.append(dict(
         copy_split(None,
                    # The live intro, word for word (Joshua, 2026-10-20: "Longer wording please"), except the
                    # feature-film count and Orlando, both cut by Joshua on 2026-10-15.
-                   'MindInMotion is a full service film production company in Maryland based in Baltimore. We have extensive experience with the entire process of producing and finishing shorts and feature films, and our own features have screened at festivals across the globe; most are on major VOD platforms.',
-                   ["If you're looking to get your next film project started and you don't know where to begin, you're not alone. We've been there. Making a film is rarely a simple, easy, or straightforward process, and although every project is different, our years of experience working on a multitude of film projects in various capacities has helped us learn how to make the process simpler and more manageable.",
-                    "To say we love making films is an understatement. It's a difficult process, but it's always rewarding. We continuously strive to be one of the best film production companies in Baltimore, as well as up and down the east coast, and actively try to improve with each project. We promise to always be upfront and honest about every step of the process of completing the film, and help you determine what is possible and how the most can be achieved for any budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the <a href=\"contact.html\">contact form</a> and we'll let you know how we can help."],
+                   'MindInMotion is a full-service film production company in Maryland based in Baltimore. We handle production and finishing for shorts and feature films, from early planning through final delivery. Our own features have screened at festivals worldwide, and most are available on major VOD platforms.',
+                   ["If you're looking to get your next film project started and you don't know where to begin, we've been there. Making a film is rarely straightforward, and every project brings its own constraints. After years of directing, shooting, producing, and editing independent films, we know how to break a schedule and a budget into manageable steps.",
+                    "Making a film is demanding work, and we still put our own projects through it. Among film production companies in Baltimore and up and down the East Coast, we're working filmmakers who produce, shoot, and finish our own features. We'll be direct with you at every stage of production and post, laying out what is realistic for your schedule and how to get the most on screen for your budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the <a href=\"contact.html\">contact form</a> and we'll let you know how we can help."],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
         films_sec(),
         quote_block('Not only are Josh and Victor an amazing creative team with a TON of knowledge on every facet of filmmaking, they&#39;re just great people.', 'Chris Perillo', 'Director'),
@@ -1041,7 +1236,7 @@ POST_ROWS = [
 ]
 PAGES.append(dict(
     slug='post-production',
-    title='Post-Production Services | MindInMotion',
+    title='Post-Production Services Baltimore | MindInMotion',
     desc='Video editing, color grading & VFX in DaVinci Resolve, Premiere & Final Cut Pro. Post-production services in Baltimore. Get a quote.',
     og_desc='Editing, color grading, motion graphics, and VFX in Baltimore.',
     crumbs=[('Home', ''), ('Services', None), ('Post-Production', 'post-production')],
@@ -1057,9 +1252,9 @@ PAGES.append(dict(
     <div class="wrap split">
       <div>
         <h2 id="h-post" class="h2">Our Services</h2>
-        <p class="lede" style="margin-bottom:32px">Post-production is where everything comes together. Based in Baltimore, we've built our editing and color capabilities over a decade of feature films and commercial work. Whether you need a full post workflow or help with a specific piece—color, VFX—we can take your project across the finish line.</p>
+        <p class="lede" style="margin-bottom:32px">Based in Baltimore, we've handled post-production, video editing, and color grading for feature films, commercials, and corporate video since 2012. Whether you need a full post-production workflow or help with one part, like color grading or VFX, we can finish the project to spec.</p>
       </div>
-      <figure>{img(A + '011A1266.webp', 'A color grading panel and monitors in a dark edit suite.')}</figure>
+      <figure>{img(A + '011A1266.webp', 'A color grading panel and monitors in a dark edit suite.', sizes='half')}</figure>
     </div>
     <div class="wrap" style="margin-top:clamp(32px,4vw,56px)">
       <ul class="rows">{''.join('<li><h3>%s</h3><p>%s</p></li>' % r for r in POST_ROWS)}</ul>
@@ -1073,18 +1268,16 @@ PAGES.append(dict(
                      tile('checklist', title='Maryland Excels PSA', cr='PSA campaign')])),
         f'''
   <section class="sec" aria-labelledby="h-editor">
-    <div class="wrap split">
-      <div>
-        <h2 id="h-editor" class="h2">Working With Your Editor</h2>
-        <p class="lede" style="margin-bottom:1em">You'll talk to your editor directly, and we share rough cuts early in the edit.</p>
-        <div class="prose"><p>Whether you’re in Baltimore or across the country, you can watch cuts, leave timestamped notes, and approve versions through secure remote review.</p></div>
-      </div>
-      <dl class="contact-list" style="align-self:end">
+    <div class="wrap">
+      <h2 id="h-editor" class="h2" style="margin-bottom:24px">Working With Your Editor</h2>
+      <p class="lede" style="margin-bottom:1em">You'll talk to your editor directly, and we share rough cuts early in the edit.</p>
+      <div class="prose"><p>Whether you're in Baltimore or across the country, you can watch cuts, leave timestamped notes, and approve versions through secure remote review.</p></div>
+      <dl class="contact-list" style="margin-top:32px">
         <div><dt>Tools We Work With</dt><dd>DaVinci Resolve, Final Cut Pro, Premiere Pro, Avid Media Composer, After Effects, Fusion, Frame.io</dd></div>
       </dl>
     </div>
   </section>''',
-        closing(h2='Need Post‑Production Help?', lede='Tell us about your project. Whether you need a full post workflow or just help with one piece of it, we can take it on.', btn='Get in Touch', second=''),
+        closing(h2='Need <span class="nw">Post-Production</span> Help?', lede="Tell us about your project. Send us your timeline and what you need finished, whether that's the full edit, color grading, or VFX.", btn='Get in Touch', second=''),
     ])))
 
 # ---------------------------------------------------------------- about
@@ -1099,7 +1292,7 @@ POSTERS = [('still-lotus-eyes.webp', 'Lotus Eyes feature film — two leads agai
 
 ABOUT_BODY = ''.join([
     phero(A + '11698893_10205059638871667_6520616449341988197_o-1.webp', 'A small crew films two actors in a graffiti-covered tunnel, a boom pole overhead.',
-          'About MindInMotion', "We met in a 16mm filmmaking class at Johns Hopkins. Fourteen years later, we're still making movies and videos for clients.",
+          'About MindInMotion', "We met in a 16mm filmmaking class at Johns Hopkins. We founded MindInMotion in 2012 and still make our own films and client videos.",
           [],
           crumbs=[('Home', ''), ('About', 'about')], pos='50% 18%'),
     f'''
@@ -1109,14 +1302,14 @@ ABOUT_BODY = ''.join([
       <div class="split pair">
       <div>
         <div class="prose">
-          <p>Joshua Land and Victor Fink met in a 16mm filmmaking class at Johns Hopkins University and have been collaborating ever since. Josh grew up in Baltimore; Victor in Boston. Together they co-founded MindInMotion, a video production company based in Baltimore.</p>
-          <p>Over the past decade-plus, they’ve produced features, shorts, music videos, and commercials together. Their features include "Lotus Eyes," "I Like Me," "Bad Witch," "Ape Canyon" and their latest, "Incubation."</p>
+          <p>Joshua Land and Victor Fink started making films together at Johns Hopkins University and have collaborated ever since. Josh grew up in Baltimore; Victor in Boston. Together they co-founded MindInMotion, a video production company based in Baltimore.</p>
+          <p>Since 2012, they've produced features, shorts, music videos, and commercials together. Their features include "Lotus&nbsp;Eyes," "I&nbsp;Like&nbsp;Me," "Bad&nbsp;Witch," "Ape&nbsp;Canyon" and their latest, "Incubation."</p>
           <p>Alongside their own films, they make video for nonprofits, universities, public agencies and brands. They've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
           <p>Their feature films have screened at festivals across the world, and most are available on all major VOD platforms. "Incubation" is currently screening at festivals.</p>
         </div>
       </div>
       <figure>
-        {img(A + 'Joshua-and-Victor-on-stage-1.webp', 'Josh, holding a microphone, and Victor on stage at a screening Q&A, both wearing festival lanyards.')}
+        {img(A + 'Joshua-and-Victor-on-stage-1.webp', 'Josh, holding a microphone, and Victor on stage at a screening Q&A, both wearing festival lanyards.', sizes='tall')}
         <figcaption class="meta cap">Josh (with the microphone) and Victor at a screening Q&amp;A</figcaption>
       </figure>
       </div>
@@ -1133,7 +1326,7 @@ ABOUT_BODY = ''.join([
           <li style="grid-template-columns:minmax(0,1fr)"><h3>Post-Production</h3><p>We edit and color grade what we shoot, and work with sound-mixing partners for the final mix.</p></li>
         </ul>
       </div>
-      <figure>{img(A + 'crew-hike-bw.webp', 'Black-and-white photo of a small crew hiking up a foggy hillside with a camera and a boom pole.')}</figure>
+      <figure>{img(A + 'crew-hike-bw.webp', 'Black-and-white photo of a small crew hiking up a foggy hillside with a camera and a boom pole.', sizes='tall')}</figure>
       </div>
     </div>
   </section>
@@ -1146,14 +1339,14 @@ ABOUT_BODY = ''.join([
           <h3>Joshua Land</h3>
           <p class="label">Co-Founder / Director / Cinematographer / Editor</p>
           <p>Josh grew up in Baltimore and studied Film &amp; Media Studies at Johns Hopkins. He's directed features that have screened at festivals worldwide and stream on major VOD platforms.</p>
-          <p>He runs post-production as MindInMotion's lead editor and colorist.</p>
+          <p>He shoots, edits, and color grades MindInMotion's films and client work.</p>
           <a class="text-link" href="https://www.imdb.com/name/nm4644677/" target="_blank" rel="noopener">IMDb<span class="vh"> (Joshua Land)</span></a>
         </article>
         <article class="bio">
           <div class="bio-photo">{img(L + 'team-victor-fink.webp', 'Victor Fink on set, looking down at a camera monitor.')}</div>
           <h3>Victor Fink</h3>
           <p class="label">Co-Founder / Cinematographer / Producer</p>
-          <p>Victor grew up in Boston and met Josh in that 16mm filmmaking class at Johns Hopkins. He shoots MindInMotion's features with Josh, along with dozens of commercial and corporate projects.</p>
+          <p>Victor grew up in Boston and met Josh at Johns Hopkins. He shoots MindInMotion's features alongside Josh and works as cinematographer and producer on commercial and corporate projects.</p>
           <a class="text-link" href="https://www.imdb.com/name/nm5227903/" target="_blank" rel="noopener">IMDb<span class="vh"> (Victor Fink)</span></a>
         </article>
       </div>
@@ -1162,7 +1355,7 @@ ABOUT_BODY = ''.join([
   <section class="sec" aria-labelledby="h-features">
     <div class="wrap">
       <div class="sec-head"><h2 id="h-features" class="h2">Our Feature Films</h2><p class="lede">Most are available on all major VOD platforms.</p></div>
-      <ul class="grid g3">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k]), t, y) for k, t, y in ABOUT_FILMS)}
+      <ul class="grid g3">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k], sizes='third'), t, y) for k, t, y in ABOUT_FILMS)}
       </ul>
       <p style="margin-top:32px"><a class="text-link" href="film-production.html#films">Plus shorts, music videos, and commercials</a></p>
     </div>
@@ -1206,7 +1399,9 @@ CASES = [
 ]
 PAGES.append(dict(
     slug='portfolio',
-    title='Our Work | MindInMotion Video Production',
+    # the live Portfolio's keywords tag, minus "Orlando video production"
+    keywords='video portfolio, video production samples, commercial reel, corporate video examples, Baltimore video production',
+    title='Our Work | Baltimore Video Production | MindInMotion',
     desc='Watch our award-winning commercials, corporate videos & films. Work for Johns Hopkins, MSDE & more.',
     og_desc='Watch our portfolio of commercials, corporate videos, films, and documentaries.',
     crumbs=[('Home', ''), ('Portfolio', 'portfolio')],
@@ -1217,7 +1412,7 @@ PAGES.append(dict(
               [], bare=True),
         # Same six as the homepage (Victor, 2026-11-02: different featured projects on the two pages was a problem).
         grid_sec('Featured Projects', 'h-cases', None,
-                 work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES)),
+                 work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES)),
         grid_sec('All Work', 'h-all', None,
                  work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS)),
         closing(btn='Start Your Project'),
@@ -1233,8 +1428,11 @@ FAQ = [
 ]
 
 
-def opt(pairs, placeholder):
-    return '<option value="" disabled selected>%s</option>' % placeholder + ''.join('<option value="%s">%s</option>' % (v, e(l)) for v, l in pairs)
+def opt(pairs, placeholder, required=True):
+    """Options for a select. An optional one keeps a plain empty first choice, as on the live form, so a visitor
+    who skips it still sends the field (empty) and can go back to "no answer"."""
+    first = '<option value="" disabled selected>%s</option>' if required else '<option value="">%s</option>'
+    return first % placeholder + ''.join('<option value="%s">%s</option>' % (e(v), e(l)) for v, l in pairs)
 
 
 # Laid out like Squarespace's Contact page: heading and details on the left, the form on the right,
@@ -1245,36 +1443,35 @@ CONTACT_BODY = ''.join([
     <div class="wrap contact-grid">
       <div class="contact-intro">
         <h1 id="h-page">Contact Us</h1>
-        <p class="lede">Tell us about your project and we&#39;ll get back to you within 24 hours with a custom quote.</p>
+        <p class="lede">Tell us about your video production project and we&#39;ll send a custom quote within 24 hours.</p>
       </div>
       <div class="contact-form">
         <h2 id="h-form" class="form-h">Get Your Free Quote</h2>
-        <form class="form" name="contact" method="POST" action="thank-you" data-netlify="true" netlify-honeypot="bot-field">
+        <form class="form" name="contact" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact">
-          <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="field"><label for="f-name">Your Name *</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label for="f-name">Your Name<span aria-hidden="true"> *</span></label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-org">Company / Organization</label><input id="f-org" name="company" autocomplete="organization"></div>
-          <div class="field"><label for="f-email">Email Address *</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-email">Email Address<span aria-hidden="true"> *</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="f-type">Project Type *</label><select id="f-type" name="project-type" required>{opt([('commercial', 'Commercial / Advertising'), ('corporate', 'Corporate Video'), ('recruitment', 'Recruitment / HR Video'), ('testimonial', 'Testimonial'), ('documentary', 'Documentary'), ('film', 'Film / Narrative'), ('music-video', 'Music Video'), ('post-production', 'Post-Production Only'), ('other', 'Other')], 'Select a project type')}</select></div>
-          <div class="field"><label for="f-budget">Budget Range *</label><select id="f-budget" name="budget" required>{opt([('under-2.5k', 'Under $2,500'), ('2.5-5k', '$2,500 - $5,000'), ('5-10k', '$5,000 - $10,000'), ('10-20k', '$10,000 - $20,000'), ('20k+', '$20,000+'), ('not-sure', 'Not sure yet')], 'Select your budget')}</select></div>
-          <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opt([('asap', 'As soon as possible'), ('1-month', 'Within 1 month'), ('1-3-months', '1-3 months'), ('3-6-months', '3-6 months'), ('flexible', 'Flexible / Not urgent')], 'When do you need this?')}</select></div>
-          <div class="field"><label for="f-how">How did you hear about us?</label><select id="f-how" name="how-found">{opt([('google', 'Google Search'), ('referral', 'Referral'), ('social', 'Social Media'), ('vimeo', 'Vimeo'), ('previous-client', 'Previous Client'), ('other', 'Other')], 'Select an option')}</select></div>
-          <div class="field full"><label for="f-msg">Tell Us About Your Project *</label><textarea id="f-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-          <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="{LIVE}/privacy-policy">Privacy Policy</a>.</p>
+          <div class="field"><label for="f-type">Project Type<span aria-hidden="true"> *</span></label><select id="f-type" name="project-type" required>{opt([('commercial', 'Commercial / Advertising'), ('corporate', 'Corporate Video'), ('recruitment', 'Recruitment / HR Video'), ('testimonial', 'Testimonial'), ('documentary', 'Documentary'), ('film', 'Film / Narrative'), ('music-video', 'Music Video'), ('post-production', 'Post-Production Only'), ('other', 'Other')], 'Select a project type')}</select></div>
+          <div class="field"><label for="f-budget">Budget Range<span aria-hidden="true"> *</span></label><select id="f-budget" name="budget" required>{opt([('under-2.5k', 'Under $2,500'), ('2.5-5k', '$2,500 - $5,000'), ('5-10k', '$5,000 - $10,000'), ('10-20k', '$10,000 - $20,000'), ('20k+', '$20,000+'), ('not-sure', 'Not sure yet')], 'Select your budget')}</select></div>
+          <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opt([('asap', 'As soon as possible'), ('1-month', 'Within 1 month'), ('1-3-months', '1-3 months'), ('3-6-months', '3-6 months'), ('flexible', 'Flexible / Not urgent')], 'When do you need this?', required=False)}</select></div>
+          <div class="field"><label for="f-how">How did you hear about us?</label><select id="f-how" name="how-found">{opt([('google', 'Google Search'), ('referral', 'Referral'), ('social', 'Social Media'), ('vimeo', 'Vimeo'), ('previous-client', 'Previous Client'), ('other', 'Other')], 'Select an option', required=False)}</select></div>
+          <div class="field full"><label for="f-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="f-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
+          <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
           <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
           <p class="note full">We respond within 24 hours.</p>
           <p class="form-status full" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
       <aside class="side" aria-labelledby="h-touch">
-        <h2 id="h-touch">Get In Touch</h2>
+        <h2 id="h-touch">Get in Touch</h2>
         <dl class="contact-list">
           <div><dt>Baltimore</dt><dd>3617 Chestnut Ave<br>Baltimore, MD 21211<br><span style="color:var(--bone-3)">Serving Maryland, DC &amp; the <span class="nw">Mid-Atlantic</span></span></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:+14435275181">(443) 527-5181</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:4435275181">(443) 527-5181</a></dd></div>
           <div><dt>Email</dt><dd><a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></dd></div>
         </dl>
-        <p class="note">We respond within 24 hours</p>
         <h2 style="margin-top:44px">What happens next?</h2>
         <ol class="steps">
           <li>We'll review your project details and set up a call</li>
@@ -1295,7 +1492,7 @@ CONTACT_BODY = ''.join([
 ])
 PAGES.append(dict(
     slug='contact',
-    title='Contact Us | MindInMotion Video Production',
+    title='Contact Us | Baltimore Video Production | MindInMotion',
     desc='Contact MindInMotion for a free video production quote. We serve Baltimore and the Mid-Atlantic region. Get a response within 24 hours.',
     og_title='Contact MindInMotion | Get a Free Quote',
     og_desc='Get a free video production quote. We respond within 24 hours.',
@@ -1304,12 +1501,271 @@ PAGES.append(dict(
     body=CONTACT_BODY))
 
 
+# ---------------------------------------------------------------- thank-you, privacy policy, 404
+# The three pages the live site has besides the eight. The wording is the live pages' own, without Orlando.
+PAGES.append(dict(
+    slug='thank-you',
+    title='Thanks! | MindInMotion',
+    robots='noindex, nofollow', social=False, ld=False, sitemap=False,
+    conversion=True,        # the Google Ads "Thank You Page Load" conversion, launch build only
+    body=f'''
+  <section class="phero bare">
+    <div class="wrap">
+      <h1>Thanks for Reaching Out!</h1>
+      <p class="lede">We've received your message and will get back to you within 24 hours, usually much sooner. Keep an eye on your inbox.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prose"><p>In the meantime, feel free to check out more of our work or give us a call if your project is urgent.</p></div>
+      <div class="btns" style="margin-top:28px"><a class="btn btn-solid" href="portfolio.html">View Our Portfolio</a><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
+    </div>
+  </section>'''))
+
+PRIVACY_UPDATED = 'December 3, 2026'      # change this when the policy text changes
+PAGES.append(dict(
+    slug='privacy-policy',
+    title='Privacy Policy | MindInMotion',
+    social=False, ld=False, sitemap=False,      # as live: no description, social tags or structured data, not in the sitemap
+    body=f'''
+  <section class="phero bare">
+    <div class="wrap">
+      <h1>Privacy Policy</h1>
+      <p class="lede">Last updated: {PRIVACY_UPDATED}</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="prose legal">
+        <h2>About this policy</h2>
+        <p>This policy explains what information MindInMotion collects through mindinmotion.tv, why we use it, and which companies help us operate the site.</p>
+        <h2>Information we collect</h2>
+        <p>The site collects:</p>
+        <ul>
+          <li>The name, company, email address, phone number, project type, budget range, timeline, and message you choose to submit through our contact forms.</li>
+          <li>Technical and usage information such as your IP address, browser, device, referring page, pages viewed, and interactions with the site.</li>
+          <li>Call details such as the number dialed, caller number, call time, duration, and the marketing source connected to the call.</li>
+        </ul>
+        <h2>How we use information</h2>
+        <p>We use this information to:</p>
+        <ul>
+          <li>Respond to inquiries and prepare project estimates.</li>
+          <li>Measure site traffic and advertising results.</li>
+          <li>Maintain, secure, and improve the website.</li>
+          <li>Meet legal and accounting requirements.</li>
+        </ul>
+        <h2>Companies that process information for us</h2>
+        <ul>
+          <li><a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Netlify</a> hosts the website and processes contact-form submissions.</li>
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> provides Google Analytics and Google Ads measurement. These services use cookies and similar identifiers to measure visits, site activity, and advertising results. The <a href="https://support.google.com/analytics/answer/181881" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a> can prevent Analytics measurement.{'' if SELF_FONT else " The site's typeface is loaded from Google Fonts, which receives your IP address when a page loads."}</li>
+          <li><a href="https://www.callrail.com/privacy" target="_blank" rel="noopener">CallRail</a> provides call tracking and may process call details when you call a tracked phone number on the site.</li>
+          <li><a href="https://vimeo.com/privacy" target="_blank" rel="noopener">Vimeo</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">YouTube</a> provide embedded video players. The homepage and the Commercial, Corporate and Film pages load a muted background video from one of them when the page opens, and every other video loads when you play it. Those companies may receive technical and usage information when a player loads. YouTube videos use its privacy-enhanced player.</li>
+        </ul>
+        <h2>Security</h2>
+        <p>We take reasonable steps to protect the information submitted through this site. No internet transmission or storage system can guarantee complete security.</p>
+        <h2>Your choices and requests</h2>
+        <p>You can block or delete cookies through your browser settings. To ask what contact information we have about you, or to request a correction or deletion, email us at the address below. We will respond as required by applicable law.</p>
+        <h2>Changes to this policy</h2>
+        <p>If we change this policy, we will post the revised version here and update the date at the top of the page.</p>
+        <h2>Contact us</h2>
+        <p>If you have questions about this Privacy Policy, please contact us at:</p>
+        <p>MindInMotion<br>3617 Chestnut Ave<br>Baltimore, MD 21211<br><a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></p>
+      </div>
+    </div>
+  </section>'''))
+
+PAGES.append(dict(
+    slug='404',
+    title='Page Not Found | MindInMotion',
+    robots='noindex, nofollow', social=False, ld=False, sitemap=False, canonical=False,
+    body=f'''
+  <section class="phero bare">
+    <div class="wrap">
+      <h1>Page Not Found</h1>
+      <p class="lede">The page you're looking for doesn't exist or has been moved.</p>
+      <div class="btns" style="margin-top:28px"><a class="btn btn-solid" href="index.html">Go Home</a><a class="btn" href="portfolio.html">View Our Work</a></div>
+    </div>
+  </section>'''))
+
+
 # ---------------------------------------------------------------- write everything
-def main():
+def build_docs():
+    docs = {}
     for p in PAGES:
         name = 'index.html' if p['slug'] == 'index' else p['slug'] + '.html'
-        doc = page_html(p, p['body'])
-        doc = re.sub(r'\n{3,}', '\n\n', doc)
+        docs[name] = re.sub(r'\n{3,}', '\n\n', page_html(p, p['body']))
+    return docs
+
+
+# ---- launch build: the same pages at the live site's addresses, plus the files Netlify and search engines read
+IMG_REF = r'[^"\'\s,)<>]+\.(?:webp|png|jpe?g|gif|svg|ico)'
+MARK = '.launch-build'       # dropped in the output folder so a later run knows it may replace it
+MARK_TEXT = 'Made by refined-current-site/_build/build.py --launch'
+
+
+def launch_doc(doc):
+    """Review-copy addresses to live ones: /images/ pictures, clean page addresses, root-relative everything
+    (the 404 page is served at any depth, so nothing may be relative)."""
+    doc = doc.replace(A, '/images/')
+    doc = re.sub(r'(?<=["\s,(])' + re.escape(L), '/images/', doc)
+    doc = re.sub(r'(href|action)="index\.html(#[^"]*)?"', lambda m: '%s="/%s"' % (m.group(1), m.group(2) or ''), doc)
+    doc = re.sub(r'(href|action)="([a-z0-9-]+)\.html(#[^"]*)?"', lambda m: '%s="/%s%s"' % (m.group(1), m.group(2), m.group(3) or ''), doc)
+    doc = doc.replace('href="site.css?v=', 'href="/site.css?v=').replace('src="site.js?v=', 'src="/site.js?v=')
+    doc = doc.replace(FONT_FILE, '/' + FONT_FILE)
+    return doc
+
+
+def site_date():
+    """The date the site's source last changed (its last commit), for the sitemap. A rebuild of unchanged pages
+    keeps the same date, so search engines can trust it. Falls back to today outside a git checkout."""
+    try:
+        import subprocess
+        d = subprocess.run(['git', '-C', str(REPO), 'log', '-1', '--format=%cs', '--', 'refined-current-site'],
+                           capture_output=True, text=True, timeout=20).stdout.strip()
+        dirty = subprocess.run(['git', '-C', str(REPO), 'status', '--porcelain', '--', 'refined-current-site'],
+                               capture_output=True, text=True, timeout=20).stdout.strip()
+        if re.fullmatch(r'\d{4}-\d\d-\d\d', d) and not dirty:
+            return d
+    except Exception:
+        pass
+    return TODAY.isoformat()
+
+
+def launch_js():
+    """site.js for the real site: the same file without the block that only the review copy uses."""
+    js = (OUT / 'site.js').read_text()
+    cut = re.sub(r'\n[ \t]*/\* review-only:start \*/.*?/\* review-only:end \*/[ \t]*\n', '\n', js, flags=re.S)
+    if cut == js or 'review copy' in cut:
+        sys.exit('site.js: the review-only block is not marked the way the launch build expects.')
+    return cut
+
+
+def ours(folder):
+    m = folder / MARK
+    return m.is_file() and m.read_text().startswith(MARK_TEXT) and not (folder / '.git').exists()
+
+
+def write_launch(docs):
+    if not (LIVE_REPO / 'favicon.ico').exists() or not (LIVE_REPO / 'images').is_dir():
+        sys.exit('No live-site checkout at %s (needed for favicon.ico and the existing images). Pass --live-repo.' % LIVE_REPO)
+    if (LIVE_REPO / 'site.css').exists():
+        print('WARNING: %s already holds the refined site, so "pictures the site already served" below counts the new ones too.' % LIVE_REPO)
+    if DEST.exists() and any(DEST.iterdir()) and not ours(DEST):
+        sys.exit('%s is not empty and was not made by this script. Choose an empty or new folder.' % DEST)
+    # Everything is written to a folder beside the target and checked there. Only a build that passes replaces the
+    # last one, so a failed run never leaves a half-made or wrong site where the launch steps would pick it up.
+    stage = DEST.parent / ('.%s.building' % DEST.name)
+    if stage.exists():
+        if not ours(stage):
+            sys.exit('%s is in the way and was not made by this script.' % stage)
+        shutil.rmtree(stage)
+    (stage / 'images').mkdir(parents=True)
+    (stage / MARK).write_text(MARK_TEXT + '. Safe to delete; a rebuild replaces this whole folder.\n')
+
+    def fail(msg):
+        shutil.rmtree(stage)
+        sys.exit(msg)
+
+    # 1. Pictures. Start from what mindinmotion.tv already serves under /images/, so every picture address that
+    #    Google or another site already points at keeps working, then add the ones the new pages use.
+    shutil.copytree(LIVE_REPO / 'images', stage / 'images', dirs_exist_ok=True)
+    kept = sum(1 for f in (stage / 'images').rglob('*') if f.is_file())
+    used = {}
+    for doc in docs.values():
+        for sub in re.findall(re.escape(A) + '(' + IMG_REF + ')', doc):
+            used.setdefault(sub, set()).add(ASSETS / sub)
+        for sub in re.findall(r'(?<=["\s,(])' + re.escape(L) + '(' + IMG_REF + ')', doc):
+            used.setdefault(sub, set()).add(OUT / 'img' / sub)
+    added = replaced = 0
+    for sub, srcs in sorted(used.items()):
+        gone = [str(f) for f in srcs if not f.is_file()]
+        if gone:
+            fail('A page points at a picture that is not there: %s' % ', '.join(gone))
+        if len({f.read_bytes() for f in srcs}) > 1:
+            fail('Two different pictures would both become /images/%s: %s' % (sub, ', '.join(map(str, srcs))))
+        src, dst = sorted(srcs)[0], stage / 'images' / sub
+        if dst.exists():
+            if dst.read_bytes() == src.read_bytes():
+                continue
+            replaced += 1
+        else:
+            added += 1
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+
+    # 2. Pages, stylesheet, script, font. The script is the review copy's minus its review-only block, so its
+    #    version stamp is taken from what is actually shipped.
+    js = launch_js()
+    js_v = __import__('hashlib').md5(js.encode()).hexdigest()[:8]
+    (stage / 'site.js').write_text(js)
+    shutil.copyfile(OUT / 'site.css', stage / 'site.css')
+    for name, doc in docs.items():
+        (stage / name).write_text(launch_doc(doc).replace('/site.js?v=' + ASSET_V['site.js'], '/site.js?v=' + js_v))
+    if SELF_FONT:
+        (stage / 'fonts').mkdir()
+        shutil.copyfile(OUT / FONT_FILE, stage / FONT_FILE)
+
+    # 3. The files Netlify and crawlers read.
+    for f in ('_redirects', 'robots.txt', 'llms.txt', 'manifest.json'):
+        shutil.copyfile(HERE / 'launch' / f, stage / f)
+    toml = (HERE / 'launch' / 'netlify.toml').read_text()
+    toml = (toml.replace('{{STYLE_SRC}}', '' if SELF_FONT else ' https://fonts.googleapis.com')
+                .replace('{{FONT_SRC}}', '' if SELF_FONT else ' https://fonts.gstatic.com')
+                .replace('{{FONT_NOTE}}', 'The font is served from this site.' if SELF_FONT else
+                         'The font comes from Google Fonts, so its two hosts are allowed for styles and fonts.'))
+    (stage / 'netlify.toml').write_text(toml)
+    shutil.copyfile(LIVE_REPO / 'favicon.ico', stage / 'favicon.ico')
+    # the live sitemap's order, priorities and change frequencies, without the Orlando page
+    smap = [('index', '1.0', 'monthly'), ('about', '0.8', 'monthly'), ('portfolio', '0.9', 'weekly'),
+            ('commercial-video-production', '0.9', 'monthly'), ('corporate-video-production', '0.9', 'monthly'),
+            ('film-production', '0.9', 'monthly'), ('post-production', '0.8', 'monthly'), ('contact', '0.7', 'monthly')]
+    assert sorted(x[0] for x in smap) == sorted(p['slug'] for p in PAGES if p.get('sitemap', True))
+    lastmod = site_date()
+    urls = ''.join('  <url>\n    <loc>%s/%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>\n'
+                   % (LIVE, '' if slug == 'index' else slug, lastmod, freq, pri) for slug, pri, freq in smap)
+    (stage / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
+
+    # 4. Refuse to finish if anything a visitor, a crawler or the tracking would notice is off.
+    problems = []
+    flat = lambda t: re.sub(r'\s+', ' ', t)
+    for name in docs:
+        doc = (stage / name).read_text()
+        refs = set(re.findall(r'(?<=["\s,(])/images/' + IMG_REF, doc)) | set(re.findall(re.escape(LIVE) + '(/images/' + IMG_REF + ')', doc))
+        for ref in refs:
+            if not (stage / ref.lstrip('/')).is_file():
+                problems.append('%s: missing %s' % (name, ref))
+        if re.search(r'(href|src|action)="(?!https?:|/|#|tel:|mailto:|data:)', doc):
+            problems.append('%s: a relative address is left' % name)
+        if re.search(r'href="[^"#?]*\.html', doc):
+            problems.append('%s: a .html link is left' % name)
+        f = flat(doc)
+        if f.count(flat(GTAG)) != 1 or not doc.split('<meta charset')[0].rstrip().endswith('</script>') or doc.count('googletagmanager.com/gtag/js') != 1:
+            problems.append('%s: the Google tag is not there exactly once, whole, at the top of <head>' % name)
+        if f.count(flat(CALLRAIL)) != 1 or doc.count('cdn.callrail.com') != 1:
+            problems.append('%s: the CallRail script is not there exactly once, as the live site has it' % name)
+        if f.count(flat(CONVERSION)) != (1 if name == 'thank-you.html' else 0) or (doc.count("'conversion'") > 0) != (name == 'thank-you.html'):
+            problems.append('%s: the Ads conversion must be on thank-you.html once and nowhere else' % name)
+        if ('noindex' in doc) != (name in ('thank-you.html', '404.html')) or 'data-review' in doc:
+            problems.append('%s: wrong robots or review setting' % name)
+        if doc.count('<form') != doc.count('action="/thank-you"') or doc.count('<form') != doc.count('data-netlify="true"'):
+            problems.append('%s: a form does not post to /thank-you as a Netlify form' % name)
+        if '/site.js?v=' + js_v not in doc:
+            problems.append('%s: does not link the shipped site.js' % name)
+    if problems:
+        fail('Launch build has problems, nothing was written:\n  ' + '\n  '.join(problems))
+    if DEST.exists():
+        shutil.rmtree(DEST) if any(DEST.iterdir()) else DEST.rmdir()
+    stage.rename(DEST)
+    print('launch build in %s: %d pages, %d pictures the site already served, %d added, %d replaced, font %s, sitemap dated %s'
+          % (DEST, len(docs), kept, added, replaced, 'from this site' if SELF_FONT else 'from Google Fonts', lastmod))
+
+
+def main():
+    docs = build_docs()
+    if LAUNCH:
+        write_launch(docs)
+        return
+    for name, doc in docs.items():
         (OUT / name).write_text(doc)
         print('wrote', name)
 

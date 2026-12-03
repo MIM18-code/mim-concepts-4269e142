@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-review>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Review copy: hidden from search engines. At launch, drop this line; the live pages use index, follow. -->
+<!-- Review copy: hidden from search engines and without tracking. build.py --launch writes the real pages. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Film Production Baltimore | MindInMotion</title>
 <meta name="description" content="Feature films, documentaries &amp; narrative projects from award-winning filmmakers. Our features have screened at festivals worldwide. Baltimore production.">
@@ -26,8 +26,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../assets/img/hero-film.webp" fetchpriority="high">
-<link rel="stylesheet" href="site.css?v=e7597a52">
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preload" as="image" href="../assets/img/hero-film.webp" imagesrcset="img/t/hero-film-960.webp 960w, img/t/hero-film-1440.webp 1440w, ../assets/img/hero-film.webp 1920w" imagesizes="(max-width: 760px) 100vw, max(100vw, 178vh)" fetchpriority="high">
+<link rel="stylesheet" href="site.css?v=547cd0ed">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +38,7 @@
     "LocalBusiness",
     "ProfessionalService"
    ],
-   "@id": "https://mindinmotion.tv/#business",
+   "@id": "https://mindinmotion.tv/#organization",
    "name": "MindInMotion",
    "url": "https://mindinmotion.tv/",
    "logo": "https://mindinmotion.tv/images/mindinmotion-logo.png",
@@ -101,7 +102,7 @@
    "name": "Film Production Baltimore | MindInMotion",
    "description": "Feature films, documentaries & narrative projects from award-winning filmmakers. Our features have screened at festivals worldwide. Baltimore production.",
    "about": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    }
   },
   {
@@ -123,9 +124,11 @@
   },
   {
    "@type": "Service",
+   "name": "Film production",
    "serviceType": "Film production",
+   "description": "Feature films, documentaries & narrative projects from award-winning filmmakers. Our features have screened at festivals worldwide. Baltimore production.",
    "provider": {
-    "@id": "https://mindinmotion.tv/#business"
+    "@id": "https://mindinmotion.tv/#organization"
    },
    "areaServed": [
     "Baltimore",
@@ -153,7 +156,7 @@
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
-    <a class="hdr-tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="hdr-tel" href="tel:4435275181">(443) 527-5181</a>
     <a class="btn" href="contact.html">Get a Quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
@@ -173,13 +176,13 @@
   </ul>
   <div class="mnav-foot">
     <a class="btn btn-solid" href="contact.html">Get a Quote</a>
-    <a class="tel" href="tel:+14435275181">(443) 527-5181</a>
+    <a class="tel" href="tel:4435275181">(443) 527-5181</a>
   </div>
 </div>
 <main id="main">
 
   <section class="phero svc">
-    <div class="hero-media" data-bg="youtube:M0txpVj2JoA"><img src="../assets/img/hero-film.webp" width="1920" height="804" alt="A woman plays a grand piano on a dark stage, lit by beams of light." style="object-position:50% 8%" fetchpriority="high"></div>
+    <div class="hero-media" data-bg="youtube:M0txpVj2JoA"><img src="../assets/img/hero-film.webp" width="1920" height="804" alt="A woman plays a grand piano on a dark stage, lit by beams of light." style="object-position:50% 8%" srcset="img/t/hero-film-960.webp 960w, img/t/hero-film-1440.webp 1440w, ../assets/img/hero-film.webp 1920w" sizes="(max-width: 760px) 100vw, max(100vw, 178vh)" fetchpriority="high"></div>
     <div class="wrap">
       <h1>Film Production</h1>
       <p class="lede">Production and post-production support for features, shorts, documentaries, and music videos.</p>
@@ -188,8 +191,8 @@
   </section>
   <section class="sec">
     <div class="wrap intro-text">
-      <div class="prose"><p>MindInMotion is a full service film production company in Maryland based in Baltimore. We have extensive experience with the entire process of producing and finishing shorts and feature films, and our own features have screened at festivals across the globe; most are on major VOD platforms.</p><p>If you're looking to get your next film project started and you don't know where to begin, you're not alone. We've been there. Making a film is rarely a simple, easy, or straightforward process, and although every project is different, our years of experience working on a multitude of film projects in various capacities has helped us learn how to make the process simpler and more manageable.</p><p>To say we love making films is an understatement. It's a difficult process, but it's always rewarding. We continuously strive to be one of the best film production companies in Baltimore, as well as up and down the east coast, and actively try to improve with each project. We promise to always be upfront and honest about every step of the process of completing the film, and help you determine what is possible and how the most can be achieved for any budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the <a href="contact.html">contact form</a> and we'll let you know how we can help.</p></div>
-      <div class="intro-side"><div class="btns"><button class="btn" type="button" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</button></div></div>
+      <div class="prose"><p>MindInMotion is a full-service film production company in Maryland based in Baltimore. We handle production and finishing for shorts and feature films, from early planning through final delivery. Our own features have screened at festivals worldwide, and most are available on major VOD platforms.</p><p>If you're looking to get your next film project started and you don't know where to begin, we've been there. Making a film is rarely straightforward, and every project brings its own constraints. After years of directing, shooting, producing, and editing independent films, we know how to break a schedule and a budget into manageable steps.</p><p>Making a film is demanding work, and we still put our own projects through it. Among film production companies in Baltimore and up and down the East Coast, we're working filmmakers who produce, shoot, and finish our own features. We'll be direct with you at every stage of production and post, laying out what is realistic for your schedule and how to get the most on screen for your budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the <a href="contact.html">contact form</a> and we'll let you know how we can help.</p></div>
+      <div class="intro-side"><div class="btns"><a class="btn" href="https://vimeo.com/851026180" target="_blank" rel="noopener" data-vimeo="851026180" data-title="MindInMotion demo reel">Watch Our Reel</a></div></div>
     </div>
   </section>
   <section class="sec" id="films" aria-labelledby="h-films">
@@ -200,31 +203,31 @@
         <h3>Feature films</h3>
         <ul class="grid">
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="D4CIiTOL16c" data-title="Lotus Eyes (feature film, 2016)" aria-label="Play Lotus Eyes (feature film, 2016)"><img src="../assets/img/lotus-eyes.webp" width="1920" height="1080" alt="A woman and a boy at a window in soft side light." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/D4CIiTOL16c" target="_blank" rel="noopener" data-youtube="D4CIiTOL16c" data-title="Lotus Eyes (feature film, 2016)" aria-label="Play Lotus Eyes (feature film, 2016)"><img src="img/t/lotus-eyes-960.webp" srcset="img/t/lotus-eyes-640.webp 640w, img/t/lotus-eyes-960.webp 960w, img/t/lotus-eyes-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="1920" height="1080" alt="A woman and a boy at a window in soft side light." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Lotus Eyes</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="RB5mmpYvsdo" data-title="I Like Me (feature film, 2018)" aria-label="Play I Like Me (feature film, 2018)"><img src="../assets/img/i-like-me.webp" width="1200" height="675" alt="Two women laugh on the grass on a summer day." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/RB5mmpYvsdo" target="_blank" rel="noopener" data-youtube="RB5mmpYvsdo" data-title="I Like Me (feature film, 2018)" aria-label="Play I Like Me (feature film, 2018)"><img src="img/t/i-like-me-960.webp" srcset="img/t/i-like-me-640.webp 640w, img/t/i-like-me-960.webp 960w, ../assets/img/i-like-me.webp 1200w" sizes="(min-width: 1440px) 636px, 46vw" width="1200" height="675" alt="Two women laugh on the grass on a summer day." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">I Like Me</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="ecRv4nLSXaE" data-title="Bad Witch (feature film, 2021)" aria-label="Play Bad Witch (feature film, 2021)"><img src="../assets/img/bad-witch.webp" width="1920" height="1081" alt="A young man at dusk, lit by hard orange light against a dark forest." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/ecRv4nLSXaE" target="_blank" rel="noopener" data-youtube="ecRv4nLSXaE" data-title="Bad Witch (feature film, 2021)" aria-label="Play Bad Witch (feature film, 2021)"><img src="img/t/bad-witch-960.webp" srcset="img/t/bad-witch-640.webp 640w, img/t/bad-witch-960.webp 960w, img/t/bad-witch-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="1920" height="1081" alt="A young man at dusk, lit by hard orange light against a dark forest." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Bad Witch</h4>
             </div>
           </li>
           <li class="tile">
-            <a class="tile-frame" href="https://www.amazon.com/gp/video/detail/B091SXZYT8" target="_blank" rel="noopener"><img src="../assets/img/ape-canyon.webp" width="1842" height="1036" alt="Two young people lie in tall grass, alarmed." loading="lazy" decoding="async"><span class="cue cue-txt">Prime Video</span><span class="vh"> (opens in a new tab)</span></a>
+            <a class="tile-frame" href="https://www.amazon.com/gp/video/detail/B091SXZYT8" target="_blank" rel="noopener" aria-label="Ape Canyon (feature film, 2021) on Prime Video (opens in a new tab)"><img src="img/t/ape-canyon-960.webp" srcset="img/t/ape-canyon-640.webp 640w, img/t/ape-canyon-960.webp 960w, img/t/ape-canyon-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="1842" height="1036" alt="Two young people lie in tall grass, alarmed." loading="lazy" decoding="async"><span class="cue cue-txt">Prime Video</span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Ape Canyon</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="nHacNsApMkU" data-title="Incubation (teaser)" aria-label="Play Incubation (teaser)"><img src="../assets/img/incubation-teaser.webp" width="1920" height="1036" alt="A frame from the teaser for Incubation." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/nHacNsApMkU" target="_blank" rel="noopener" data-youtube="nHacNsApMkU" data-title="Incubation (teaser)" aria-label="Play Incubation (teaser)"><img src="img/t/incubation-teaser-960.webp" srcset="img/t/incubation-teaser-640.webp 640w, img/t/incubation-teaser-960.webp 960w, img/t/incubation-teaser-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="1920" height="1036" alt="A frame from the teaser for Incubation." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Incubation (teaser)</h4>
             </div>
@@ -235,13 +238,13 @@
         <h3>Short films</h3>
         <ul class="grid">
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="8oQABz68coc" data-title="The Farmhouse (short film, 2023)" aria-label="Play The Farmhouse (short film, 2023)"><img src="../assets/img/farmhouse-thumbnail.webp" width="1920" height="1080" alt="A young woman with a smear of blood on her cheek looks past an older man in a hat." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/8oQABz68coc" target="_blank" rel="noopener" data-youtube="8oQABz68coc" data-title="The Farmhouse (short film, 2023)" aria-label="Play The Farmhouse (short film, 2023)"><img src="img/t/farmhouse-thumbnail-960.webp" srcset="img/t/farmhouse-thumbnail-640.webp 640w, img/t/farmhouse-thumbnail-960.webp 960w, img/t/farmhouse-thumbnail-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="1920" height="1080" alt="A young woman with a smear of blood on her cheek looks past an older man in a hat." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">The Farmhouse</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-vimeo="567645681" data-title="Don&#x27;t Go Hiking (short film, 2019)" aria-label="Play Don&#x27;t Go Hiking (short film, 2019)"><img src="../assets/img/Screen-Shot-2022-06-24-at-6.17.35-PM-2.webp" width="2500" height="1407" alt="A frightened young man in a backpack peers through autumn brush." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://vimeo.com/567645681" target="_blank" rel="noopener" data-vimeo="567645681" data-title="Don&#x27;t Go Hiking (short film, 2019)" aria-label="Play Don&#x27;t Go Hiking (short film, 2019)"><img src="img/t/Screen-Shot-2022-06-24-at-6.17.35-PM-2-960.webp" srcset="img/t/Screen-Shot-2022-06-24-at-6.17.35-PM-2-640.webp 640w, img/t/Screen-Shot-2022-06-24-at-6.17.35-PM-2-960.webp 960w, img/t/Screen-Shot-2022-06-24-at-6.17.35-PM-2-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="2500" height="1407" alt="A frightened young man in a backpack peers through autumn brush." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Don't Go Hiking</h4>
             </div>
@@ -252,21 +255,21 @@
         <h3>Music videos</h3>
         <ul class="grid">
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="lxHxaH-awBM" data-title="Juliet Lloyd - Ghost Light" aria-label="Play Juliet Lloyd - Ghost Light"><img src="../assets/img/ghost-light-thumbnail.webp" width="2500" height="1250" alt="A singer at a grand piano in gold stage light and haze." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/lxHxaH-awBM" target="_blank" rel="noopener" data-youtube="lxHxaH-awBM" data-title="Juliet Lloyd - Ghost Light" aria-label="Play Juliet Lloyd - Ghost Light"><img src="img/t/ghost-light-thumbnail-960.webp" srcset="img/t/ghost-light-thumbnail-640.webp 640w, img/t/ghost-light-thumbnail-960.webp 960w, img/t/ghost-light-thumbnail-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="2500" height="1250" alt="A singer at a grand piano in gold stage light and haze." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Juliet Lloyd - Ghost Light</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-vimeo="1019535308" data-title="Juliet Lloyd - Call Your Wife" aria-label="Play Juliet Lloyd - Call Your Wife"><img src="../assets/img/call-your-wife-masks.webp" width="2500" height="1406" alt="A singer at a vintage microphone between two men in white masks, red-lit fog behind." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://vimeo.com/1019535308" target="_blank" rel="noopener" data-vimeo="1019535308" data-title="Juliet Lloyd - Call Your Wife" aria-label="Play Juliet Lloyd - Call Your Wife"><img src="img/t/call-your-wife-masks-960.webp" srcset="img/t/call-your-wife-masks-640.webp 640w, img/t/call-your-wife-masks-960.webp 960w, img/t/call-your-wife-masks-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="2500" height="1406" alt="A singer at a vintage microphone between two men in white masks, red-lit fog behind." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
               <h4 class="tile-t">Juliet Lloyd - Call Your Wife</h4>
             </div>
           </li>
           <li class="tile">
-            <button class="tile-frame" type="button" data-youtube="95TjgxYdpVo" data-title="FIVES - Lovers in Lullaby" aria-label="Play FIVES - Lovers in Lullaby"><img src="../assets/img/fives-lovers.webp" width="2179" height="1226" alt="Two women at a lit makeup mirror, one in a red dress." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></button>
+            <a class="tile-frame" href="https://youtu.be/95TjgxYdpVo" target="_blank" rel="noopener" data-youtube="95TjgxYdpVo" data-title="FIVES - Lovers in Lullaby" aria-label="Play FIVES - Lovers in Lullaby"><img src="img/t/fives-lovers-960.webp" srcset="img/t/fives-lovers-640.webp 640w, img/t/fives-lovers-960.webp 960w, img/t/fives-lovers-1280.webp 1280w" sizes="(min-width: 1440px) 636px, 46vw" width="2179" height="1226" alt="Two women at a lit makeup mirror, one in a red dress." loading="lazy" decoding="async"><span class="cue" aria-hidden="true"><svg class="tri" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0v12l10-6z"/></svg></span></a>
             <div class="tile-cap">
-              <h4 class="tile-t">Fives - Lovers in Lullaby</h4>
+              <h4 class="tile-t">FIVES - Lovers in Lullaby</h4>
             </div>
           </li>
         </ul>
@@ -287,7 +290,7 @@
     </div>
     <div class="show" data-interval="3500" role="region" aria-roledescription="carousel" aria-label="Behind the Scenes photos">
       <div class="show-stage">
-        <figure class="on"><img src="../assets/img/bts/film/01-gravel-road-scene.webp" width="2000" height="1334" alt="Crew filming an actor with stage blood on a gravel road" decoding="async"></figure><figure><img src="../assets/img/bts/film/02-forest-scene.webp" width="2000" height="1500" alt="Camera operator filming two actors sitting in a palmetto forest" decoding="async" loading="lazy"></figure><figure><img data-src="../assets/img/bts/film/03-palmetto-forest.webp" width="2000" height="1500" alt="Crew holding reflector and camera rig in palmetto forest location" decoding="async"></figure><figure class="tall"><img data-src="../assets/img/bts/film/04-forest-floor.webp" width="1200" height="1600" alt="Actors in a scene on a forest floor with crew behind them" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/05-monitor-closeup.webp" width="2000" height="1500" alt="On-camera monitor showing an actor on the forest floor" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/06-tunnel-scene.webp" width="2000" height="1672" alt="Crew filming a scene in a graffiti-covered tunnel" decoding="async"></figure><figure class="tall"><img data-src="../assets/img/bts/film/07-guitar-field.webp" width="900" height="1600" alt="Crew filming a woman playing guitar in a grassy field" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/08-car-scene.webp" width="2000" height="1125" alt="Camera monitor framing actors gathered behind an open car hatch" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/09-teal-set.webp" width="2000" height="1500" alt="Crew filming with camera rig in a teal-lit bathroom set" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/10-festival-stage.webp" width="2000" height="1330" alt="Joshua Land and Victor Fink on stage at a festival screening" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/11-hillside-camera.webp" width="2000" height="1334" alt="Camera operator filming from a foggy hillside" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/12-lakeside-camera.webp" width="2000" height="1325" alt="Two filmmakers checking a shot beside a lake" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/13-river-valley.webp" width="1800" height="1350" alt="Camera operator setting up on a riverbank in a pine valley" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/14-cabin-scene.webp" width="2000" height="1334" alt="Crew filming outside a weathered wooden cabin" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/15-forest-camera.webp" width="2000" height="1334" alt="Two crew members checking a camera rig at the edge of a forest" decoding="async"></figure><figure><img data-src="../assets/img/bts/film/16-woods-camera.webp" width="2000" height="1334" alt="Camera operator and crew member in the woods between takes" decoding="async"></figure><figure class="tall"><img data-src="../assets/img/bts/film/17-night-shoot.webp" width="1152" height="1536" alt="Two camera operators on a night shoot under a large light" decoding="async"></figure>
+        <figure class="on"><img src="../assets/img/bts/film/01-gravel-road-scene.webp" srcset="img/t/bts/film/01-gravel-road-scene-960.webp 960w, img/t/bts/film/01-gravel-road-scene-1440.webp 1440w, ../assets/img/bts/film/01-gravel-road-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming an actor with stage blood on a gravel road" decoding="async" loading="lazy"></figure><figure><img src="../assets/img/bts/film/02-forest-scene.webp" srcset="img/t/bts/film/02-forest-scene-960.webp 960w, img/t/bts/film/02-forest-scene-1440.webp 1440w, ../assets/img/bts/film/02-forest-scene.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Camera operator filming two actors sitting in a palmetto forest" decoding="async" loading="lazy"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/03-palmetto-forest.webp" data-srcset="img/t/bts/film/03-palmetto-forest-960.webp 960w, img/t/bts/film/03-palmetto-forest-1440.webp 1440w, ../assets/img/bts/film/03-palmetto-forest.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Crew holding reflector and camera rig in palmetto forest location" decoding="async"></figure><figure class="tall"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/04-forest-floor.webp" data-srcset="img/t/bts/film/04-forest-floor-960.webp 960w, ../assets/img/bts/film/04-forest-floor.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Actors in a scene on a forest floor with crew behind them" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/05-monitor-closeup.webp" data-srcset="img/t/bts/film/05-monitor-closeup-960.webp 960w, img/t/bts/film/05-monitor-closeup-1440.webp 1440w, ../assets/img/bts/film/05-monitor-closeup.webp 2000w" sizes="100vw" width="2000" height="1500" alt="On-camera monitor showing an actor on the forest floor" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/06-tunnel-scene.webp" data-srcset="img/t/bts/film/06-tunnel-scene-960.webp 960w, img/t/bts/film/06-tunnel-scene-1440.webp 1440w, ../assets/img/bts/film/06-tunnel-scene.webp 2000w" sizes="100vw" width="2000" height="1672" alt="Crew filming a scene in a graffiti-covered tunnel" decoding="async"></figure><figure class="tall"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/07-guitar-field.webp" width="900" height="1600" alt="Crew filming a woman playing guitar in a grassy field" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/08-car-scene.webp" data-srcset="img/t/bts/film/08-car-scene-960.webp 960w, img/t/bts/film/08-car-scene-1440.webp 1440w, ../assets/img/bts/film/08-car-scene.webp 2000w" sizes="100vw" width="2000" height="1125" alt="Camera monitor framing actors gathered behind an open car hatch" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/09-teal-set.webp" data-srcset="img/t/bts/film/09-teal-set-960.webp 960w, img/t/bts/film/09-teal-set-1440.webp 1440w, ../assets/img/bts/film/09-teal-set.webp 2000w" sizes="100vw" width="2000" height="1500" alt="Crew filming with camera rig in a teal-lit bathroom set" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/10-festival-stage.webp" data-srcset="img/t/bts/film/10-festival-stage-960.webp 960w, img/t/bts/film/10-festival-stage-1440.webp 1440w, ../assets/img/bts/film/10-festival-stage.webp 2000w" sizes="100vw" width="2000" height="1330" alt="Joshua Land and Victor Fink on stage at a festival screening" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/11-hillside-camera.webp" data-srcset="img/t/bts/film/11-hillside-camera-960.webp 960w, img/t/bts/film/11-hillside-camera-1440.webp 1440w, ../assets/img/bts/film/11-hillside-camera.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Camera operator filming from a foggy hillside" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/12-lakeside-camera.webp" data-srcset="img/t/bts/film/12-lakeside-camera-960.webp 960w, img/t/bts/film/12-lakeside-camera-1440.webp 1440w, ../assets/img/bts/film/12-lakeside-camera.webp 2000w" sizes="100vw" width="2000" height="1325" alt="Two filmmakers checking a shot beside a lake" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/13-river-valley.webp" data-srcset="img/t/bts/film/13-river-valley-960.webp 960w, img/t/bts/film/13-river-valley-1440.webp 1440w, ../assets/img/bts/film/13-river-valley.webp 1800w" sizes="100vw" width="1800" height="1350" alt="Camera operator setting up on a riverbank in a pine valley" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/14-cabin-scene.webp" data-srcset="img/t/bts/film/14-cabin-scene-960.webp 960w, img/t/bts/film/14-cabin-scene-1440.webp 1440w, ../assets/img/bts/film/14-cabin-scene.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Crew filming outside a weathered wooden cabin" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/15-forest-camera.webp" data-srcset="img/t/bts/film/15-forest-camera-960.webp 960w, img/t/bts/film/15-forest-camera-1440.webp 1440w, ../assets/img/bts/film/15-forest-camera.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Two crew members checking a camera rig at the edge of a forest" decoding="async"></figure><figure><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/16-woods-camera.webp" data-srcset="img/t/bts/film/16-woods-camera-960.webp 960w, img/t/bts/film/16-woods-camera-1440.webp 1440w, ../assets/img/bts/film/16-woods-camera.webp 2000w" sizes="100vw" width="2000" height="1334" alt="Camera operator and crew member in the woods between takes" decoding="async"></figure><figure class="tall"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="../assets/img/bts/film/17-night-shoot.webp" data-srcset="img/t/bts/film/17-night-shoot-960.webp 960w, ../assets/img/bts/film/17-night-shoot.webp 1152w" sizes="100vw" width="1152" height="1536" alt="Two camera operators on a night shoot under a large light" decoding="async"></figure>
       </div>
       <div class="show-bar">
         <div class="show-ctl">
@@ -302,7 +305,7 @@
       <div class="close-sec">
         <h2 id="h-close">Tell us about your project</h2>
         <p class="lede">Get a custom quote within 24 hours.</p>
-        <div class="btns"><a class="btn btn-solid" href="contact.html">Get Your Free Quote</a><a class="btn" href="tel:+14435275181">(443) 527-5181</a></div>
+        <div class="btns"><a class="btn btn-solid" href="contact.html">Get Your Free Quote</a><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
       </div>
     </div>
   </section>
@@ -312,7 +315,7 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html"><img src="../assets/img/mindinmotion-logo.png" width="30" height="30" alt="">MindInMotion</a>
-        <p class="foot-tag">Creative Production &amp; Post</p>
+        <p class="foot-tag">Baltimore video production and post-production since 2012.</p>
       </div>
       <div>
         <p class="foot-h">Services</p>
@@ -321,7 +324,7 @@
       <div>
         <p class="foot-h">Baltimore</p>
         <address><a href="https://g.page/r/Cebm122V_KOAEAE" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a><br>
-        <a href="tel:+14435275181">(443) 527-5181</a><br>
+        <a href="tel:4435275181">(443) 527-5181</a><br>
         <a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></address>
       </div>
       <div>
@@ -338,7 +341,7 @@
     </div>
     <div class="foot-base">
       <p>&copy; 2026 MindInMotion. All rights reserved.</p>
-      <p><a href="https://mindinmotion.tv/privacy-policy">Privacy</a></p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>
@@ -346,6 +349,6 @@
   <div class="player-head"><p class="player-title ui" id="player-title" style="font-size:16px;letter-spacing:0;font-weight:700">Video</p><button class="player-close" type="button">Close</button></div>
   <div class="player-frame"></div>
 </dialog>
-<script src="site.js?v=1e0fd70d"></script>
+<script src="site.js?v=38d8136a"></script>
 </body>
 </html>
