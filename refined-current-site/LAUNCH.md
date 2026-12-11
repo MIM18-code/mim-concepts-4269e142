@@ -1,125 +1,130 @@
 # Launching the refined site on mindinmotion.tv
 
-None of this has been done yet. It is the procedure for when Joshua says go. Until then the redesign stays here, and nothing goes to the `mimwebsite` repo.
+**The redesign stays on GitHub Pages until Joshua approves a preview in `MIM18-code/mimwebsite`.** Every push to the live repository can use Netlify credits. Merging into its `main` branch publishes to mindinmotion.tv and needs separate approval.
 
-## What the launch build is
+## Pick the right build
 
-```bash
-python3 refined-current-site/_build/build.py --launch ../launch-build
-```
+- **Design review.** The HTML in `mim-concepts/refined-current-site/` uses demo addresses, excludes tracking and blocks indexing. Its forms display a confirmation that nothing was sent. Keep these files on GitHub Pages.
+- **Release candidate.** The `--launch` command below creates `launch-build/` beside both repositories. It includes clean URLs, the production Google and CallRail snippets, the Ads conversion on the thank-you page, two Netlify forms and the Netlify configuration. Keep this output out of the public demo repo.
 
-Run from the root of this repo, with the live-site checkout (`mimwebsite`) beside it. Needs Python 3 and Pillow (`pip3 install Pillow`). It writes a complete Netlify site into `../launch-build`, outside this repo:
+Before a preview, review [the copy changes](COPY-REVIEW.md) with Joshua, including the 24-hour response and revision terms. Have the SEO consultant review [the search and tracking changes](SEO-CHANGES.md). Check that the live Netlify deploy matches the commit on `mimwebsite/main`. Record its commit and deploy permalink for rollback.
 
-- the eleven pages (the eight, plus thank-you, privacy policy and 404) with clean addresses, `index, follow`, the Google tag, CallRail and, on thank-you, the Ads conversion;
-- `site.css`, `site.js`, and `fonts/` with the Libre Franklin font file and its licence;
-- `images/`, with every picture mindinmotion.tv serves today plus the new ones;
-- `netlify.toml` (security headers, caching, `.html` redirects), `_redirects` (old Squarespace and Orlando addresses), `sitemap.xml`, `robots.txt`, `llms.txt`, `manifest.json`, `favicon.ico`.
+## Build and check locally
 
-The build must end with a line that starts `launch build in`. If it prints `Launch build has problems`, stop: nothing was written, and the message says what is wrong. The script assembles the site in a temporary folder and only replaces `../launch-build` when every page has the whole Google tag and CallRail script, the conversion is on thank-you and nowhere else, both forms post to `/thank-you`, no link ends in `.html`, every picture exists and the robots settings are right.
-
-The script refuses to write inside either repo. This repo is public and served by GitHub Pages, and tracking tags there would count review visits in the real Analytics.
-
-## Before launch
-
-1. **The SEO consultant reads [SEO-CHANGES.md](SEO-CHANGES.md)**, starting with the six questions at the top.
-2. **Joshua looks at the copy changes** in [COPY-REVIEW.md](COPY-REVIEW.md) ("Copy pass, 2026-12-03") and the short list left for him at the end.
-3. **Netlify form notifications.** In Netlify, under Forms, check that email notifications are set for all forms, or add one for `contact-home` (the new homepage form). A notification tied to `contact` alone would miss it.
-
-## Launch steps
-
-Two pushes and two paid Netlify builds: the branch (a preview) and the merge to `main` (live). That is one more than the usual "push once" rule, because forms, redirects and the security headers can only be tested on Netlify itself. Joshua confirms before each push.
-
-First make sure the live checkout is the real live site, then build:
+Start in the folder containing both checkouts. Use Python with Pillow and the standard `tomllib` module, plus `curl`. If either checkout has changes, is on another branch or fails to update, stop and check with Joshua. Leave local work in place.
 
 ```bash
-cd ~/Documents/mindinmotion-website/mimwebsite
-git checkout main && git pull
-git status          # must say "nothing to commit, working tree clean"
-git log -1 --oneline
+(
+  set -e
+  cd ~/Documents/mindinmotion-website
+  for repo in mimwebsite mim-concepts; do
+    git -C "$repo" status --short --branch
+    test "$(git -C "$repo" branch --show-current)" = main
+    test -z "$(git -C "$repo" status --porcelain)"
+    git -C "$repo" pull --ff-only
+    test "$(git -C "$repo" rev-parse HEAD)" = "$(git -C "$repo" rev-parse origin/main)"
+    git -C "$repo" log -1 --oneline
+  done
+  cd mim-concepts
+  python3 -c 'import PIL, tomllib'
+  python3 refined-current-site/_build/checks/check_copy.py
+  python3 refined-current-site/_build/build.py --launch ../launch-build
+  python3 refined-current-site/_build/checks/check_copy.py ../launch-build
+)
 ```
 
-The last line should start with `184e528`. If it shows a newer commit, the live site has changed since the checks below were run. Tell whoever is doing the launch to rerun them (next section) before going on.
+The generator checks a temporary folder before replacing its last output. Look for `launch build in` and verify the local font is present. A failed build can leave an older copy in place. Never ship that copy. Save the two commit IDs with the check results outside the public repository.
+
+Start the simulator in one terminal and leave it running during the checks.
 
 ```bash
 cd ~/Documents/mindinmotion-website/mim-concepts
-git checkout main && git pull
-python3 refined-current-site/_build/build.py --launch ../launch-build
+python3 refined-current-site/_build/checks/netlify_sim.py ../launch-build 8770
 ```
 
-Then, in the live checkout:
-
-```bash
-cd ~/Documents/mindinmotion-website/mimwebsite
-git checkout -b redesign-launch
-# Remove the old site's files. images/ stays: the launch build's images/ holds all of it and more.
-git rm -r -q --ignore-unmatch -- '*.html' app.js site.js dist src scripts fonts package.json package-lock.json \
-  babel.config.json tailwind.config.js deploy.sh DEPLOY.md netlify.toml _redirects robots.txt sitemap.xml llms.txt manifest.json favicon.ico
-cp -R ../launch-build/. .
-rm .launch-build
-git add -A && git status --short | cut -c1-2 | sort | uniq -c
-```
-
-`.launch-build` is the marker that tells the build script a folder is its own and may be replaced. It must not stay in the repo.
-
-The last command counts the changes. Expect about 17 modified (the eleven pages, `site.js`, `netlify.toml`, `_redirects`, `sitemap.xml`, `llms.txt`, `manifest.json`), about 240 added (`site.css`, the new font and its licence, and the new pictures), and 14 deleted: the Orlando page, the old app (`app.js`, `src/`, `dist/`, `scripts/`, the package files, `babel.config.json`, `tailwind.config.js`), the old font, `deploy.sh` and `DEPLOY.md`. Nothing under `images/` should be deleted. Then:
-
-```bash
-git commit -m "Launch the refined site"
-git push -u origin redesign-launch
-```
-
-Netlify builds a preview of the branch. Find its address in Netlify under Deploys (the `redesign-launch` branch deploy). Run the preview checks below. When they pass, merge `redesign-launch` into `main` and push. The site is live a minute later.
-
-## Checks on the preview, before merging
-
-- **Deploy log.** It should show no `npm install` and no build step, and it should list two forms, `contact` and `contact-home`. If it still runs `npm run build`, clear the build command in Netlify under Site configuration, Build and deploy.
-- **Pages.** Open the homepage, each service page, Portfolio, About, Contact, `/thank-you`, `/privacy-policy` and a made-up address (which should show the Page Not Found page).
-- **Console.** With the browser console open on the homepage, a service page and `/thank-you`, there should be no "Content Security Policy" errors.
-- **Redirects.** Replace PREVIEW with the preview address:
-
-```bash
-for p in /orlando /orlando-commercial-video-production /blog /our-team /commercial /about.html /about/ /nope; do echo "$p -> $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://PREVIEW$p)"; done
-```
-
-  Expected: the Orlando addresses 301 to `/commercial-video-production`, `/blog` to `/post-production`, `/our-team`, `/about.html` and `/about/` to `/about`, `/commercial` to `/commercial-video-production`, and `/nope` 404. The `/about/` one depends on Netlify's Pretty URLs setting, which is on for the live site today.
-- **Forms.** Send one test from each form. Each should land on `/thank-you` and show up in Netlify under Forms. The thank-you page fires the Ads conversion even on a preview. Block tracking in your browser for the test, or accept one test conversion. If a test does not show up under Forms on the preview, repeat it right after merging.
-
-## Right after merging
-
-- **CallRail.** Open a page with `?crdbg` on the end and confirm the number swap runs on both the visible number and the phone links. CallRail only swaps on mindinmotion.tv, so this cannot be tested on the preview.
-- **Analytics.** In GA4 Realtime, see your own visit.
-- **Forms.** One real test from each form, and check that the notification email arrives for both.
-- **Domain.** `curl -I http://www.mindinmotion.tv` and `curl -I http://mindinmotion.tv` should both redirect to `https://mindinmotion.tv`. These are Netlify domain settings, not files, so they should be unchanged.
-- **Redirects.** Run the loop above against `mindinmotion.tv`.
-- **Search Console.** Submit `https://mindinmotion.tv/sitemap.xml` again, and inspect `/` and one service page to see the new HTML.
-- **Notes for the next person.** Update `AGENTS.md` (sections 1, 3 and 5) to say the refined site is live, that `mimwebsite` has no build step and is written by this repo's build script, and that Orlando is redirected. `DEPLOY.md` and `deploy.sh` described the old npm build and are deleted by the steps above.
-
-To roll back, open Deploys in Netlify, pick the previous deploy and choose "Publish deploy". That also stops new pushes from going live until you click "Start auto publishing" again.
-
-## Rerunning the checks
-
-The checks that compare the launch build with the live site are in `_build/checks/`. They contact nothing but a local stand-in for Netlify.
+In a second terminal run the comparison. It only accepts a local simulator URL because it includes a test POST.
 
 ```bash
 cd ~/Documents/mindinmotion-website/mim-concepts
-python3 refined-current-site/_build/checks/netlify_sim.py ../launch-build 8770 &
 python3 refined-current-site/_build/checks/check_launch.py ../launch-build ../mimwebsite http://127.0.0.1:8770
-kill %1
 ```
 
-The last line should read `RESULT: all checks passed`.
+Require `RESULT: all checks passed`. Compare the printed title, description and social tag differences with the SEO notes. The script reports those differences for human review. It also checks canonicals, indexing, tracking snippets, form fields, links, old bookmarks, image paths, redirects, the sitemap and supporting files. The simulator approximates trailing slashes and accepts local form posts without delivering them.
 
-## What was checked on 2026-12-03
+Before opening local launch pages or a Deploy Preview in a browser, block outbound Analytics, Ads and CallRail requests in the test browser. Loading `/thank-you` can record a real conversion even without a form submission. Stop the local simulator with Control-C when done.
 
-On the launch build, served locally by the stand-in, which applies `netlify.toml` and `_redirects`:
+## Prepare the live repository after preview approval
 
-- Titles, descriptions, canonicals and social tags against the live pages. The only differences are the ones listed in SEO-CHANGES.md.
-- The Google tag, CallRail and conversion snippets against the live pages. Identical text, same positions, once per page.
-- Contact form against the live form. Same name, method, action, honeypot, field names, types, required flags and option values. A test post from each form reached `/thank-you` with the right `form-name`.
-- 59 addresses (pages, old Squarespace addresses, Orlando addresses, `.html` and trailing-slash forms, files that must not be served). Each answers as the live site does today, apart from Orlando.
-- All 119 picture addresses the live site's pages reference are still served.
-- Every page in a browser at desktop and phone width with the security headers on. No policy violations, no failed requests, no broken pictures, no sideways scroll, and every internal link answers 200 without a redirect. The font loads from the site on every page, and no page asks Google Fonts for anything (the YouTube player on the three banner pages fetches its own font inside its own frame).
-- The real Google tag loaded on the homepage and thank-you page, with its outgoing calls stopped before they were sent. It made its Analytics, conversion and remarketing calls and the security policy blocked none.
-- The launch steps above, run on copies of both repos up to the commit, with no push.
+Verify the two checkouts still match the tested commits. Check the live repository remote with `git remote -v`. It must be `MIM18-code/mimwebsite`. Start from the clean live `main` checkout. The following block creates a new branch, removes only the named files from the old build and copies the generated site. If any command fails, inspect the result before proceeding.
 
-Not checked, because it needs the real services: a real Netlify deploy and its build settings, form detection, delivery and notifications, the trailing-slash redirect (the stand-in imitates it), the conversion reaching Google Ads, the CallRail swap, and GA4 receiving hits.
+```bash
+(
+  set -e
+  cd ~/Documents/mindinmotion-website/mimwebsite
+  test "$(git branch --show-current)" = main
+  test -z "$(git status --porcelain)"
+  test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+  grep -q '^Made by refined-current-site/_build/build.py --launch' ../launch-build/.launch-build
+  git switch -c redesign-launch
+  git rm -- orlando-commercial-video-production.html app.js dist/output.css \
+    src/app.jsx src/input.css scripts/stamp-assets.js fonts/fonts.css fonts/public-sans-latin.woff2 \
+    package.json package-lock.json babel.config.json tailwind.config.js deploy.sh DEPLOY.md
+  rsync -ac --exclude='.*' ../launch-build/ ./
+  git add -- '*.html' images fonts site.css site.js favicon.ico netlify.toml _redirects \
+    sitemap.xml robots.txt llms.txt manifest.json
+  git diff --cached --stat
+  git diff --cached --name-status --diff-filter=D
+  git status --short --branch
+)
+```
+
+Inspect the staged diff. Keep all existing image addresses. Check for unexpected deletions, untracked output and any demo files, local settings or `.launch-build` marker. Only the release files belong in the commit. The marker stays in the local output folder. If the live checkout changed since testing, compare those changes and rerun the build and checks before pushing.
+
+## Open a pull request for the Deploy Preview
+
+Once Joshua has authorized the preview push and pull request, run these from the live checkout on `redesign-launch`.
+
+```bash
+(
+  set -e
+  cd ~/Documents/mindinmotion-website/mimwebsite
+  test "$(git branch --show-current)" = redesign-launch
+  git commit -m "Launch the refined site"
+  git push -u origin redesign-launch
+  gh pr create --repo MIM18-code/mimwebsite --base main --head redesign-launch \
+    --title "Review the refined site for launch" \
+    --body "Review the Netlify Deploy Preview before merging. Merging publishes to mindinmotion.tv."
+)
+```
+
+**Use the Deploy Preview linked to that pull request.** This project's branch settings cover only `main`, so a branch push alone doesn't establish a preview. [Netlify distinguishes branch deploys from pull request previews](https://docs.netlify.com/deploy/deploy-overview/#branch-deploys-versus-deploy-previews). Check the preview's commit against `git rev-parse HEAD`. If the preview is missing, inspect the PR checks and Netlify deploy log before trying another push. Never merge just to get a test URL.
+
+## Check the preview before merging
+
+- **Deploy log.** Expect the static site at the repository root, no npm build, and two detected Netlify forms named `contact` and `contact-home`. Investigate any old build command before changing shared settings.
+- **Pages.** Open the homepage, each service, Portfolio, About, Contact, the privacy policy, the thank-you page and a made-up address. Check that the 404 page works even from a nested path. Verify that the preview response carries `X-Robots-Tag: noindex` and that canonical links use mindinmotion.tv.
+- **Visitor paths.** Test the quote form with a draft on desktop and mobile. Verify that the header's quote link keeps the text. Rotate the reel to landscape and check both the Close button and player controls. Inspect the service banners in tablet portrait, the footer at 912 pixels wide, the homepage shortcut to All Work and the Corporate filter.
+- **Browser console.** Check images, fonts, scripts and embeds. Investigate resource and Content Security Policy errors separately from tracking requests deliberately blocked in the test browser.
+- **Forms.** Check that email notifications cover both form names. The existing notification appeared to cover all forms at review time. Avoid duplicate notifications. With Joshua's permission to send test inquiries, submit one labeled test per form. Check the redirect to `/thank-you`, the matching entry in Netlify Forms and delivery to the intended inbox. Record anything the preview could not verify before requesting launch approval.
+- **Redirects.** Set `BASE` to the actual preview origin including `https://`, without a trailing slash, and run the loop below.
+
+```bash
+for p in /orlando /orlando-commercial-video-production /blog /our-team /commercial /about.html /about/ /nope; do
+  printf '%s -> ' "$p"
+  curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' "${BASE:?Set BASE to the preview origin first}$p"
+done
+```
+
+Expect one 301 from either Orlando URL or `/commercial` to `/commercial-video-production`, from `/blog` to `/post-production` and from `/our-team`, `/about.html` or `/about/` to `/about`. Expect a 404 for `/nope`. Verify the trailing slash on Netlify itself.
+
+## Publish and verify
+
+After Joshua approves the final preview for production, merge that exact pull request into `main`. This triggers the live deployment. Check Netlify's published commit and open mindinmotion.tv before reporting success.
+
+1. Rerun the redirect loop with `BASE=https://mindinmotion.tv`. Check HTTP and www redirects to the HTTPS apex domain. Confirm the main pages are indexable and the thank-you and 404 pages still carry `noindex`.
+2. With normal tracking enabled, check the CallRail swap on the visible phone number and its tap-to-call link using `?crdbg`. Verify a visit in GA4 Realtime. Coordinate any live Ads conversion test so the team can identify and account for it.
+3. With permission to send, check a labeled inquiry from each form on the live domain through to inbox delivery. Keep conversion requests blocked unless measuring a planned conversion test.
+4. Submit the updated sitemap in Search Console and inspect the homepage and a service page. Verify the old Orlando URL redirects and no longer appears in the sitemap.
+5. Update the local workspace instructions to record the live redesign, static build workflow and Orlando redirect. Keep future design edits in the generator and rebuild before transferring approved changes.
+
+If production fails, use the saved previous production deploy in Netlify to roll back. Verify the public site and check the auto-publishing state before another push. Reconcile the production branch with the rollback before re-enabling publication. See [Netlify's deployment controls](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/).

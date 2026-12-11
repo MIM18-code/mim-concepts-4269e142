@@ -12,11 +12,16 @@ and checks the pictures, sitemap, robots.txt, llms.txt and manifest. It contacts
 The stand-in imitates Netlify's trailing-slash redirect and form handling; the real thing still needs checking on
 a Netlify preview (see LAUNCH.md)."""
 import html, json, os, re, subprocess, sys
+from collections import Counter
 from html.parser import HTMLParser
+from urllib.parse import urlsplit
 
 LAUNCH, LIVE, BASE = sys.argv[1], sys.argv[2], sys.argv[3].rstrip('/')
+if not re.fullmatch(r'http://127\.0\.0\.1:[0-9]+', BASE):
+    sys.exit('Use http://127.0.0.1:PORT for the local simulator. This check includes a test POST.')
 PAGES = ['index', 'commercial-video-production', 'corporate-video-production', 'film-production', 'post-production',
          'about', 'portfolio', 'contact', 'thank-you', 'privacy-policy', '404']
+ORIGIN = 'https://mindinmotion.tv'
 bad = []
 
 
@@ -38,17 +43,64 @@ def head(doc):
         og_desc=html.unescape(g(r'<meta property="og:description" content="([^"]*)"') or ''),
         og_url=g(r'<meta property="og:url" content="([^"]*)"'),
         og_image=g(r'<meta property="og:image" content="([^"]*)"'),
+        twitter_image=g(r'<meta name="twitter:image" content="([^"]*)"'),
     )
 
 
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = Counter()
+        self.hrefs = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get('id'):
+            self.ids[a['id']] += 1
+        if tag == 'a' and 'href' in a:
+            self.hrefs.append(a['href'] or '')
+
+
 print('== head tags, launch vs live')
+pages = {}
 for p in PAGES:
-    new = head(open(f'{LAUNCH}/{p}.html').read())
+    doc = open(f'{LAUNCH}/{p}.html').read()
+    new = head(doc)
     old = head(open(f'{LIVE}/{p}.html').read())
     diffs = {k: (old[k], new[k]) for k in new if (old[k] or '') != (new[k] or '')}
     print(' ', p, '-', 'identical' if not diffs else '')
     for k, (o, n) in diffs.items():
         print(f'      {k}:\n         live:   {o}\n         launch: {n}')
+    route = '/' if p == 'index' else '/' + p
+    page = pages[route] = Links()
+    page.feed(doc)
+    note(new['canonical'] == (None if p == '404' else ORIGIN + route), f'{p}: production canonical')
+    robots = 'noindex, nofollow' if p in ('thank-you', '404') else 'index, follow'
+    note(new['robots'] == robots and 'data-review' not in doc, f'{p}: launch indexing and no demo flag')
+    if p not in ('thank-you', 'privacy-policy', '404'):
+        image = new['og_image'] or ''
+        note(new['og_url'] == ORIGIN + route and image == new['twitter_image']
+             and image.startswith(ORIGIN + '/images/') and os.path.isfile(LAUNCH + urlsplit(image).path),
+             f'{p}: production social URL and shared image present')
+
+print('== internal links and existing bookmarks')
+for route, page in pages.items():
+    duplicates = [key for key, count in page.ids.items() if count > 1]
+    note(not duplicates, f'{route}: duplicate IDs {duplicates}')
+    broken = []
+    for href in page.hrefs:
+        url = urlsplit(href)
+        if (url.scheme or url.netloc) and url.netloc != 'mindinmotion.tv':
+            continue
+        target = pages.get(url.path or route)
+        if not href or not target or (url.fragment and url.fragment not in target.ids):
+            broken.append(href)
+    note(not broken, f'{route}: broken internal links {broken}')
+for route, anchors in [('/', ('work', 'about')), ('/portfolio', ('featured-projects', 'portfolio-grid'))]:
+    for anchor in anchors:
+        note(anchor in pages[route].ids, f'old bookmark {route}#{anchor} still resolves')
+for f in ('fonts/libre-franklin-latin.woff2', 'fonts/OFL.txt'):
+    note(os.path.isfile(f'{LAUNCH}/{f}'), f'self-hosted font and license: {f}')
 
 print('== tracking snippets identical to live')
 norm = lambda t: re.sub(r'\s+', ' ', t).strip()
@@ -77,7 +129,7 @@ class Forms(HTMLParser):
         if tag == 'form':
             self.cur = dict(attrs=a, fields=[]); self.forms.append(self.cur)
         elif self.cur is not None and tag in ('input', 'select', 'textarea') and a.get('name'):
-            f = dict(name=a['name'], tag=tag, type=a.get('type', ''), required='required' in a, options=[])
+            f = dict(name=a['name'], tag=tag, type=a.get('type', ''), value=a.get('value'), required='required' in a, options=[])
             self.cur['fields'].append(f)
             if tag == 'select': self.sel = f
         elif tag == 'option' and self.sel is not None:
@@ -91,7 +143,10 @@ def forms(path):
     f = Forms(); f.feed(open(path).read()); return f.forms
 
 lf = forms(f'{LIVE}/contact.html')[0]
-nf = forms(f'{LAUNCH}/contact.html')[0]
+contact_forms = forms(f'{LAUNCH}/contact.html')
+if not contact_forms:
+    sys.exit('FAIL: the contact form is missing from contact.html')
+nf = contact_forms[0]
 for k in ('name', 'method', 'action', 'data-netlify', 'netlify-honeypot'):
     note(lf['attrs'].get(k) == nf['attrs'].get(k), f'contact form {k}: {nf["attrs"].get(k)!r} (live {lf["attrs"].get(k)!r})')
 key = lambda f: (f['name'], f['tag'], f['type'] or ('text' if f['tag'] == 'input' else ''), f['required'], tuple(f['options']))
@@ -105,9 +160,14 @@ if lset != nset:
 print('      field order live  :', [f['name'] for f in lf['fields']])
 print('      field order launch:', [f['name'] for f in nf['fields']])
 hf = forms(f'{LAUNCH}/index.html')
-note(len(hf) == 1 and hf[0]['attrs'].get('name') == 'contact-home' and hf[0]['attrs'].get('action') == '/thank-you'
-     and hf[0]['attrs'].get('data-netlify') == 'true' and any(f['name'] == 'form-name' for f in hf[0]['fields']),
-     'homepage form: Netlify form contact-home posting to /thank-you: fields ' + str([f['name'] for f in hf[0]['fields']]))
+for name, found in [('contact-home', hf), ('contact', contact_forms)]:
+    note(len(found) == 1, f'{name}: exactly one form on the page')
+    for form in found:
+        attrs = form['attrs']
+        hidden = [f['value'] for f in form['fields'] if f['type'] == 'hidden' and f['name'] == 'form-name']
+        note(attrs.get('name') == name and hidden == [name] and attrs.get('action') == '/thank-you'
+             and attrs.get('method', '').upper() == 'POST' and attrs.get('data-netlify') == 'true',
+             f'{name}: Netlify form posts to /thank-you with matching form-name')
 js = open(f'{LAUNCH}/site.js').read()
 note('data-review' not in js and 'review copy' not in js, 'site.js: the review-copy form block is not in the shipped script')
 note(all(f'/site.js?v=' in open(f'{LAUNCH}/{p}.html').read() for p in PAGES), 'every page links the versioned site.js')
@@ -119,7 +179,11 @@ print('== redirects and status codes (local Netlify stand-in), expected from liv
 
 
 def get(path, method='GET'):
-    r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-X', method, '-w', '%{http_code} %{redirect_url}', BASE + path], capture_output=True, text=True)
+    r = subprocess.run(['curl', '-q', '--noproxy', '*', '--max-time', '5', '-sS', '-o', '/dev/null',
+                        '-X', method, '-w', '%{http_code} %{redirect_url}', BASE + path],
+                       capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f'Local simulator request failed for {path}: {r.stderr.strip()}')
     code, _, loc = r.stdout.partition(' ')
     return int(code), loc.replace(BASE, '')
 
@@ -153,9 +217,6 @@ note(get('/thank-you', 'POST')[0] == 200, 'POST /thank-you (what a form submissi
 
 print('== every old live image address still answers')
 live_imgs = set()
-for f in os.listdir(LIVE):
-    if f.endswith(('.html', '.js', '.jsx')) or f == 'src':
-        pass
 for root, _, files in os.walk(LIVE):
     if any(x in root for x in ('node_modules', '.git', '.netlify')): continue
     for f in files:
@@ -186,3 +247,4 @@ for p in PAGES:
 print('\nRESULT:', 'all checks passed' if not bad else f'{len(bad)} FAILED')
 for b in bad:
     print('  -', b)
+sys.exit(1 if bad else 0)

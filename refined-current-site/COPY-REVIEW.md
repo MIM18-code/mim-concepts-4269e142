@@ -1,6 +1,6 @@
 # Copy review: refined current site
 
-**The base is the live site's copy.** Every page uses the wording on mindinmotion.tv today (the live repo's `main` at `184e528`, 2026-10-15), word for word, including its capitalisation and button labels. Joshua, 2026-10-15: "except for mistakes i want the current copy mostly unless it had to change."
+The starting point is mindinmotion.tv at `184e528`. The December 11 changes below supersede earlier entries for the same lines. Joshua, 2026-10-15: "except for mistakes i want the current copy mostly unless it had to change."
 
 A line differs from the live site only for one of these reasons:
 
@@ -15,6 +15,30 @@ A line differs from the live site only for one of these reasons:
 Testimonials, client names, video titles and credit lines are the live site's own. "Award-winning" stays wherever the live site has it (Joshua, 2026-10-15: the films have won many festival awards).
 
 The list of changes that search engines see, written for the SEO consultant, is in [SEO-CHANGES.md](SEO-CHANGES.md).
+
+## December 11, 2026
+
+A client gets a reply within 24 hours. Pricing follows agreement on the scope. The form fields, submit buttons and delivery addresses stay the same. Search changes are in [SEO-CHANGES.md](SEO-CHANGES.md).
+
+| Location | December 3 demo | Updated demo | Reason |
+|---|---|---|---|
+| Home, second hero button | Get a Quote in 24 Hours | Get a Quote | Keep the existing short label and remove the pricing deadline. |
+| Home, search description | Award-winning video production in Baltimore. Commercials, corporate videos & films since 2012. Get a free quote within 24 hours. | Award-winning video production in Baltimore. Commercials, corporate videos & films since 2012. Request a free quote. We reply within 24 hours. | State the response time accurately. The WebPage description matches. |
+| Home, About paragraph | Since then we've made our own feature films together and built a video production company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba. | Since then, we've made our own feature films and built a video production company serving universities, nonprofits and public agencies. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba. | Name the kinds of clients the company works with. |
+| Home, testimonials | Seven quotes, also on About | Infinite Legacy, Cara McCandless, Gabe Medina and Patrick Moody | Bring the inquiry form closer. All seven originals stay on About, with the same sentences and credits. |
+| Home, Commercial, Corporate, Film and Portfolio, closing line | Get a custom quote within 24 hours. | We'll reply within 24 hours to discuss your quote. | Confirm when the client will hear back. |
+| Contact, introduction | Tell us about your video production project and we'll send a custom quote within 24 hours. | Tell us about your video production project. We'll reply within 24 hours to discuss your quote. | Separate the initial reply from the estimate. |
+| Contact, next steps | We'll review your project details and set up a call<br>We'll discuss your goals, timeline, and budget to understand the scope<br>You'll receive a custom quote with clear deliverables and pricing | We'll review your project and set up a call. We'll discuss your goals, schedule and budget to define the scope. We'll send you a quote listing the deliverables and prices. | Discuss scope and budget before sending prices. |
+| Contact, price FAQ | Our quotes include pre-production planning, equipment, crew, production, editing, color grading, motion graphics, and final delivery. We'll clearly outline any additional costs upfront. | Your quote lists the work and deliverables included in the price. For a shoot, that can include planning, crew and equipment. For post-production, we'll spell out which editing, color grading, sound and motion graphics services are included. | Post-only work does not require a shoot. |
+| Contact, revisions FAQ | Each project includes a set number of revision rounds. We present rough cuts for feedback and refine until you're happy with the result. Additional revisions can be added if needed. | Your quote tells you how many rounds of revisions are included. If you need another round, we'll discuss timing and cost before we start. | Explain where to find the number of rounds and what happens if another is needed. |
+| Thank-you | We've received your message and will get back to you within 24 hours, usually much sooner. Keep an eye on your inbox. | We've received your message. We'll reply within 24 hours and send a quote once we've agreed on the scope. | Clarify the order of reply, scope and quote. |
+| Portfolio, AACPD | We directed and produced this recruitment commercial for the Anne Arundel County Police Department, and edited and colored it in-house. | The Anne Arundel County Police Department used this recruitment commercial on its careers page and at recruiting events. | Use the careers page and recruiting events documented on the live site. |
+| Portfolio, Packard | We produced this corporate video for the Packard Center for ALS Research at Johns Hopkins. | We made this corporate video for the Packard Center at Johns Hopkins to raise awareness of ALS research. | Give the purpose of the film. |
+| About, below the features | Plus shorts, music videos, and commercials | Short films and music videos / Commercials | Two links now lead to the relevant work. |
+| Film, second and third paragraphs | If you're looking to get your next film project started and you don't know where to begin, we've been there. Making a film is rarely straightforward, and every project brings its own constraints. After years of directing, shooting, producing, and editing independent films, we know how to break a schedule and a budget into manageable steps. Making a film is demanding work, and we still put our own projects through it. Among film production companies in Baltimore and up and down the East Coast, we're working filmmakers who produce, shoot, and finish our own features. We'll be direct with you at every stage of production and post, laying out what is realistic for your schedule and how to get the most on screen for your budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the contact form and we'll let you know how we can help. | If you're comparing film production companies in Baltimore or elsewhere on the East Coast, tell us what you're making, when you want to shoot and what you have to spend. We'll walk through the script with you and flag the scenes that will take the most time or money. Already have a crew? Tell us which roles you still need to fill. We can also take on the edit and color grade if you've finished shooting. | Show where the team can join a production. Keep the first paragraph and all six tracked phrases. |
+
+
+“View All Projects” now skips to All Work. Portfolio still opens with the same six Featured Projects as the homepage. The Corporate filter includes all 12 samples from the service page. Search phrase checks cover all eight main pages.
 
 ## Every page
 
@@ -308,7 +332,7 @@ The first sentence, "MindInMotion is a full-service film production company in M
 | "…film production company based in Baltimore, Maryland" | Would break "film production company in Maryland", which may be a chosen phrase |
 | "Our editors have cut…" becomes "We've cut…" | Changes a fact I can't confirm |
 
-### Left for Joshua to decide
+### Earlier discussion points from December 3
 
 Each of these is live wording, so it stays until he says otherwise.
 

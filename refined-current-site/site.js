@@ -32,6 +32,11 @@
     var closeMenu = function () { mnav.classList.remove('open'); mbtn.setAttribute('aria-expanded', 'false'); d.body.style.overflow = ''; mbtn.focus(); };
     mbtn.addEventListener('click', openMenu);
     mclose.addEventListener('click', closeMenu);
+    // Unlock the page before the browser follows a same-page link to the quote form.
+    mnav.addEventListener('click', function (e) {
+      if (!e.target.closest('a[href^="#"]') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      closeMenu();
+    });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mnav.classList.contains('open')) closeMenu(); });
     mnav.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;

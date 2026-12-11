@@ -58,6 +58,7 @@ ASSETS = REPO / 'assets' / 'img'
 A = '../assets/img/'          # shared images, relative to the built pages
 L = 'img/'                    # images that only this site uses
 LIVE = 'https://mindinmotion.tv'
+DEMO = 'https://mim18-code.github.io/mim-concepts-4269e142/refined-current-site'
 e = html.escape
 
 SERVICES = [
@@ -265,21 +266,21 @@ W = {
     'eng': dict(cats='corporate', label='Corporate', title='Johns Hopkins Master of Science in Engineering Management', cr='Client: Johns Hopkins', img=A + 'eng-lab.webp', play='vimeo:953655351', alt='A man in blue gloves shows a 3D-printed part to a student beside an orange 3D-printer cover.'),
     'illegal': dict(cats='commercial nonprofit', label='Commercial', title='Maryland State Department of Education - Illegal Childcare', cr=DIR + ', DP: Alex Guckert', img=A + 'Screenshot-2024-01-18-at-2.33.57-PM.webp', play='vimeo:794249489', alt='A couple sits on a living room couch, one of them working on a laptop.'),
     'cuba': dict(cats='corporate', label='Corporate', title='Cuba, The Field Course Experience', cr=JHAAP, img=A + 'child-horse-cuba.webp', play='vimeo:376001457', alt='A boy in a yellow shirt sits on a horse beside a thatched hut under a storm sky.'),
-    'pearlstone': dict(cats='nonprofit', label='Nonprofit', title='Pearlstone', cr='Client: Pearlstone', img=A + 'vimeo-1458914655.webp', play='vimeo:724562331', alt='Kids in life jackets wave from a canoe on a lake.'),
+    'pearlstone': dict(cats='nonprofit corporate', label='Nonprofit', title='Pearlstone', cr='Client: Pearlstone', img=A + 'vimeo-1458914655.webp', play='vimeo:724562331', alt='Kids in life jackets wave from a canoe on a lake.'),
     'cdspg': dict(cats='nonprofit', label='Nonprofit', title='Chesapeake Down Syndrome Parent Group - Building Friendships', cr='Client: Chesapeake Down Syndrome Parent Group', img=A + 'cdspg-building-friendships.webp', play='youtube:G42RJGRNlGY', alt='Two boys hug on a front lawn. One wears glasses and a red sweater.'),
     'residency': dict(cats='corporate', label='Corporate', title='Johns Hopkins AAP Teaching Writing - 2018 Residency', cr=JHAAP, img=A + 'residency.webp', play='youtube:gSCIClcxpMw', alt='A woman looks up in a wood-paneled library.'),
     'layne': dict(cats='corporate', label='Corporate', title='Johns Hopkins AAP Teaching Writing - Precious Layne', cr=JHAAP, img=A + 'precious-layne.webp', play='youtube:juCJhFbIsXs', alt='A young woman with braids smiles during an interview in a classroom.'),
     'packard': dict(cats='nonprofit corporate', label='Nonprofit', title='The Packard Center for ALS Research', cr='Client: The Packard Center', img=A + 'Screen-Shot-2019-12-09-at-2.15.52-PM-2-1.webp', play='vimeo:378347545?h=65f9bfe1c5', alt='Researchers at laptops in a meeting room, shot with shallow focus.'),
-    'sydney': dict(cats='nonprofit', label='Nonprofit', title='Sydney B. - Biomarker Testing Story', cr=ALA, yt='MkNrUkNgVfA', play='youtube:MkNrUkNgVfA', alt='A smiling couple lying on a beach towel, looking up at the camera.'),
-    'ashley': dict(cats='nonprofit', label='Nonprofit', title='Ashley & Dr. Reed - Patient-Provider Story', cr=ALA, img=A + 'ala-ashley-dr-reed.webp', pos='50% 22%', play='youtube:dxUx8L3rQos', alt='Dr. Reed and Ashley talk across a small round table in his office.'),
+    'sydney': dict(cats='nonprofit corporate', label='Nonprofit', title='Sydney B. - Biomarker Testing Story', cr=ALA, yt='MkNrUkNgVfA', play='youtube:MkNrUkNgVfA', alt='A smiling couple lying on a beach towel, looking up at the camera.'),
+    'ashley': dict(cats='nonprofit corporate', label='Nonprofit', title='Ashley & Dr. Reed - Patient-Provider Story', cr=ALA, img=A + 'ala-ashley-dr-reed.webp', pos='50% 22%', play='youtube:dxUx8L3rQos', alt='Dr. Reed and Ashley talk across a small round table in his office.'),
     'lungforce': dict(cats='nonprofit', label='Nonprofit', title='LUNG FORCE Advocacy Day 2025', cr=ALA, yt='kaDZAOgjiR8', play='youtube:kaDZAOgjiR8', alt='The video\'s title card: the American Lung Association line "When you can\'t breathe, nothing else matters" over a hazy view of Washington, DC.'),
     'ape': dict(cats='film', label='Feature film', title='Ape Canyon (feature film, 2021)', cr='Directors: Joshua Land & Victor Fink', img=A + 'ape-canyon.webp', link='https://www.amazon.com/gp/video/detail/B091SXZYT8', alt='Two young people lie in tall grass, alarmed.'),
-    'quality': dict(cats='commercial nonprofit', label='Commercial', title='Because Quality Matters', cr=MSDE, img=A + 'checklist.webp', pos='50% 38%', play='vimeo:1021087594?h=2c0add4aa6', alt='Preschoolers laugh and shape clay at a classroom table.'),
+    'quality': dict(cats='commercial nonprofit corporate', label='Commercial', title='Because Quality Matters', cr=MSDE, img=A + 'checklist.webp', pos='50% 38%', play='vimeo:1021087594?h=2c0add4aa6', alt='Preschoolers laugh and shape clay at a classroom table.'),
     'aacpd': dict(cats='commercial', label='Commercial', title='AACPD Recruitment', cr=DIR + ', DP: Alex Guckert', img=A + 'Screen-Shot-2022-06-24-at-5.40.56-PM.webp', play='vimeo:723880294', alt='A young woman at night, rim-lit, with red and blue police lights blurred behind her.'),
     'farmhouse': dict(cats='film', label='Short film', title='The Farmhouse (short film, 2023)', cr=DIR, img=A + 'farmhouse-thumbnail.webp', play='youtube:8oQABz68coc', alt='A young woman with a smear of blood on her cheek looks past an older man in a hat.'),
     'chelsea': dict(cats='nonprofit corporate', label='Nonprofit', title='Infinite Legacy - Chelsea', cr='Client: Infinite Legacy', img=A + 'chelsea-ilf.webp', pos='50% 24%', play='vimeo:836990393', alt='A mother holds her baby close, cheek to cheek, in warm light.'),
     'wouldnt': dict(cats='commercial nonprofit', label='Commercial', title="Maryland State Department of Education - You Wouldn't", cr=MSDE, img=A + 'Screen-Shot-2023-01-30-at-2.23.33-PM.webp', play='vimeo:794227360', alt="Seen from inside a patient's mouth: a man in a surgical mask and magnifying loupes raises a drill."),
-    'finding': dict(cats='commercial nonprofit', label='Commercial', title='Maryland Excels - Finding Childcare', cr=DIR + ', DP: Alex Guckert', img=A + 'Screenshot-2024-01-18-at-2.36.22-PM.webp', play='vimeo:723892095?h=bef550ce0c', alt='A woman presents an on-screen graphic for the Maryland Excels program directory.'),
+    'finding': dict(cats='commercial nonprofit corporate', label='Commercial', title='Maryland Excels - Finding Childcare', cr=DIR + ', DP: Alex Guckert', img=A + 'Screenshot-2024-01-18-at-2.36.22-PM.webp', play='vimeo:723892095?h=bef550ce0c', alt='A woman presents an on-screen graphic for the Maryland Excels program directory.'),
     'wellpoint': dict(cats='commercial', label='Commercial', title='WellPoint', cr='Client: InterPublic', img=A + 'Screen-Shot-2022-10-19-at-3.10.25-PM.webp', play='vimeo:762000615', alt='A mother and daughter read together on a bedroom floor.'),
     'ilikeme': dict(cats='film', label='Feature film', title='I Like Me (feature film, 2018)', cr='Director: Joshua Land', img=A + 'i-like-me.webp', play='youtube:RB5mmpYvsdo', alt='Two women laugh on the grass on a summer day.'),
     'hiking': dict(cats='film', label='Short film', title="Don't Go Hiking (short film, 2019)", cr=DIR, img=A + 'Screen-Shot-2022-06-24-at-6.17.35-PM-2.webp', play='vimeo:567645681', alt='A frightened young man in a backpack peers through autumn brush.'),
@@ -416,7 +417,7 @@ BUSINESS = {
                'https://www.youtube.com/@mindinmotionpro', 'https://www.facebook.com/mindinmotionpro',
                'https://www.linkedin.com/company/mindinmotion'],
 }
-# The live Portfolio's video list for search (VideoObject), carried over as it is on mindinmotion.tv.
+# Search metadata for the eight selected videos, verified against their providers.
 PORTFOLIO_VIDEOS = json.loads((HERE / 'portfolio-videos.json').read_text())
 
 
@@ -449,6 +450,9 @@ CHEV = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4"/></sv
 def header(slug, over=False):
     def cur(s):
         return ' aria-current="page"' if s == slug else ''
+    # A second click while drafting an inquiry must not reload the form.
+    contact_href = '#h-page' if slug == 'contact' else 'contact.html'
+    quote_href = '#h-form' if slug == 'contact' else 'contact.html'
     svc_cur = ' class="cur"' if slug in SERVICE_SLUGS else ''
     dd = ''.join('<li><a href="%s.html"%s>%s</a></li>' % (s, cur(s), t if t != 'Post-Production' else 'Post-Production') for s, t in SERVICES)
     msub = ''.join('<li class="sub"><a href="%s.html"%s>%s</a></li>' % (s, cur(s), t) for s, t in SERVICES)
@@ -461,11 +465,11 @@ def header(slug, over=False):
         <li{svc_cur}><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-svc">Services {CHEV}</button>
           <ul class="dd-menu" id="dd-svc">{dd}</ul></li>
         <li><a href="about.html"{cur('about')}>About</a></li>
-        <li><a href="contact.html"{cur('contact')}>Contact</a></li>
+        <li><a href="{contact_href}"{cur('contact')}>Contact</a></li>
       </ul>
     </nav>
     <a class="hdr-tel" href="tel:4435275181">(443) 527-5181</a>
-    <a class="btn" href="contact.html">Get a Quote</a>
+    <a class="btn" href="{quote_href}">Get a Quote</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
   </div>
 </header>
@@ -480,10 +484,10 @@ def header(slug, over=False):
     <li class="mnav-label">Services</li>
     {msub}
     <li><a href="about.html"{cur('about')}>About</a></li>
-    <li><a href="contact.html"{cur('contact')}>Contact</a></li>
+    <li><a href="{contact_href}"{cur('contact')}>Contact</a></li>
   </ul>
   <div class="mnav-foot">
-    <a class="btn btn-solid" href="contact.html">Get a Quote</a>
+    <a class="btn btn-solid" href="{quote_href}">Get a Quote</a>
     <a class="tel" href="tel:4435275181">(443) 527-5181</a>
   </div>
 </div>'''
@@ -595,19 +599,24 @@ def page_html(page, body):
     canon_tag = '<link rel="canonical" href="%s">\n' % canon if page.get('canonical', True) else ''
     social = ''
     if page.get('social', True):
+        picture, width, height = LIVE + '/images/og-share.jpg', 1200, 630
+        if slug in SERVICE_SLUGS:
+            share = 'share/' + slug + '.jpg'
+            width, height = dims(L + share)
+            picture = (LIVE + '/images/' if LAUNCH else DEMO + '/img/') + share
         social = f'''<meta property="og:type" content="website">
 <meta property="og:site_name" content="MindInMotion">
 <meta property="og:title" content="{e(page.get('og_title', page['title']))}">
 <meta property="og:description" content="{e(page.get('og_desc', page['desc']))}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{LIVE}/images/og-share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="{picture}">
+<meta property="og:image:width" content="{width}">
+<meta property="og:image:height" content="{height}">
 <meta property="og:image:type" content="image/jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(page.get('og_title', page['title']))}">
 <meta name="twitter:description" content="{e(page.get('og_desc', page['desc']))}">
-<meta name="twitter:image" content="{LIVE}/images/og-share.jpg">
+<meta name="twitter:image" content="{picture}">
 '''
     desc = '<meta name="description" content="%s">\n' % e(page['desc']) if page.get('desc') else ''
     hints = ''.join('<link rel="preconnect" href="%s">\n' % h for h in page.get('preconnect', []))
@@ -651,8 +660,8 @@ SVC_REELS = {
 
 
 # How wide a banner picture is drawn: it covers a box as wide as the window and up to a screen high, so at 16:9 it
-# can be wider than the window. On phones the service banners are the plain frame, exactly as wide as the screen.
-BANNER_SIZES = {True: '(max-width: 760px) 100vw, max(100vw, 178vh)', False: 'max(100vw, 178vh)'}
+# can be wider than the window. Service banners fit the width of the screen.
+BANNER_SIZES = {True: '100vw', False: 'max(100vw, 178vh)'}
 
 
 def phero(img_src, alt, h1, sub, ctas, crumbs=None, short=False, pos=None, bare=False):
@@ -781,17 +790,19 @@ NEW_REVIEWS = [
 ]
 
 
-def quotes_sec(alt=False, hid='h-words'):
+def quotes_sec(alt=False, hid='h-words', home=False):
     qs = ''.join('''
         <figure class="quote">
           <blockquote><p>%s</p></blockquote>
           <figcaption><b>%s</b>%s</figcaption>
         </figure>''' % (e(q), w, '<span>%s</span>' % r if r else '') for q, w, r in NEW_REVIEWS)
+    # Keep the three newest reviews and the Johns Hopkins client on Home.
+    selected = [t for t in TESTIMONIALS if t[1] == 'Patrick Moody'] if home else TESTIMONIALS
     qs += ''.join('''
         <figure class="quote">
           <blockquote><p>%s</p></blockquote>
           <figcaption><b>%s</b><span>%s</span></figcaption>
-        </figure>''' % t for t in TESTIMONIALS)
+        </figure>''' % t for t in selected)
     return f'''
   <section class="sec{' alt' if alt else ''}" aria-labelledby="{hid}">
     <div class="wrap">
@@ -819,7 +830,7 @@ def slideshow(hid, title, folder_or_list, intro=None, interval=3500):
                 e(src), ' srcset="%s" sizes="100vw"' % srcset(vs) if vs else '', w, h, e(alt))
         else:
             # the rest are fetched one step ahead by site.js; the 1-pixel placeholder keeps the markup valid
-            im = '<img src="%s" data-src="%s"%s width="%d" height="%d" alt="%s" decoding="async">' % (
+            im = '<img src="%s" data-src="%s"%s width="%d" height="%d" alt="%s" decoding="async" loading="lazy">' % (
                 PX, e(src), ' data-srcset="%s" sizes="100vw"' % srcset(vs) if vs else '', w, h, e(alt))
         cls = ' '.join(c for c in ('on' if k == 0 else '', 'tall' if h > w else '') if c)
         figs.append('<figure%s>%s</figure>' % (' class="%s"' % cls if cls else '', im))
@@ -960,7 +971,7 @@ def related(this):
   </section>'''
 
 
-def closing(h2='Tell us about your project', lede='Get a custom quote within 24 hours.', btn='Get Your Free Quote', alt=True, second=None):
+def closing(h2='Tell us about your project', lede="We'll reply within 24 hours to discuss your quote.", btn='Get Your Free Quote', alt=True, second=None):
     two = second or '<a class="btn" href="tel:4435275181">(443) 527-5181</a>'
     return f'''
   <section class="sec" aria-labelledby="h-close">
@@ -982,7 +993,7 @@ def closing_form():
     <div class="wrap close-form">
       <div class="close-sec">
         <h2 id="h-close">Tell us about your project</h2>
-        <p class="lede">Get a custom quote within 24 hours.</p>
+        <p class="lede">We'll reply within 24 hours to discuss your quote.</p>
         <div class="btns"><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
       </div>
       <form class="form form-short" name="contact-home" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -1000,11 +1011,12 @@ def closing_form():
   </section>'''
 
 
-def grid_sec(h2, hid, lede, grid_html, alt=False):
+def grid_sec(h2, hid, lede, grid_html, alt=False, legacy_id=None):
+    bookmark = f' id="{legacy_id}"' if legacy_id else ''
     ld_ = '<p class="lede">%s</p>' % lede if lede else ''
     return f'''
   <section class="sec{' alt' if alt else ''}" aria-labelledby="{hid}">
-    <div class="wrap">
+    <div class="wrap"{bookmark}>
       <div class="sec-head{' solo' if not lede else ''}"><h2 id="{hid}" class="h2">{h2}</h2>{ld_}</div>
       {grid_html}
     </div>
@@ -1019,15 +1031,11 @@ ALL_WORK = ['quality', 'joe', 'cuba', 'ashley', 'aacpd', 'wellpoint', 'eng', 'pa
             'sydney', 'lungforce', 'pearlstone', 'finding',
             'lotus', 'ilikeme', 'badwitch', 'ape', 'incubation', 'farmhouse', 'hiking',
             'ghost', 'cyw', 'lovers']
-# Portfolio's All Work opens as Squarespace's did; the four Featured Projects come after the client work.
-PORTFOLIO_OPEN = ['reel', 'goodmom', 'playground', 'aacpd', 'ghost', 'farmhouse']
-PORTFOLIO_FEATURED = ['quality', 'chelsea', 'cuba', 'ashley']
-_rest = [k for k in ALL_WORK if k not in PORTFOLIO_OPEN + PORTFOLIO_FEATURED]
-PORTFOLIO_ORDER = PORTFOLIO_OPEN + _rest[:_rest.index('lotus')] + PORTFOLIO_FEATURED + _rest[_rest.index('lotus'):]
-# The live homepage's featured eight, in its order (its ninth tile, the reel, is the hero button here).
-# Squarespace's six, in its order (Joshua, 2026-10-20: "go back to old set. 6 only"). No filter tabs, so
-# Maryland Excels - Finding Childcare and Bennett's Curse (Victor's notes) no longer show on the homepage.
+# Match the six featured projects on both pages. Open All Work with different samples.
 HOME_ALL = ['playground', 'aacpd', 'chelsea', 'ilikeme', 'cuba', 'packard']
+PORTFOLIO_OPEN = ['reel', 'goodmom', 'ghost', 'farmhouse']
+_rest = [k for k in ALL_WORK if k not in PORTFOLIO_OPEN + HOME_ALL]
+PORTFOLIO_ORDER = PORTFOLIO_OPEN + _rest[:_rest.index('lotus')] + HOME_ALL + _rest[_rest.index('lotus'):]
 HOME_TITLES = {'cuba': 'Cuba Field Course Experience'}
 # Portfolio only: what each Featured project is, in a sentence or two. The live Portfolio had four long write-ups
 # here; the six tiles replaced them (Victor, 2026-11-02) and took about half the page's text with them, so these
@@ -1035,11 +1043,11 @@ HOME_TITLES = {'cuba': 'Cuba Field Course Experience'}
 # and the credits.
 FEATURED_NOTES = {
     'playground': "We produced this TV commercial for the Maryland State Department of Education's Maryland Excels campaign, which aired statewide to encourage parents to choose licensed, quality childcare.",
-    'aacpd': 'We directed and produced this recruitment commercial for the Anne Arundel County Police Department, and edited and colored it in-house.',
+    'aacpd': 'The Anne Arundel County Police Department used this recruitment commercial on its careers page and at recruiting events.',
     'chelsea': "We produced this testimonial film for Infinite Legacy, the organ donation nonprofit. It's part of a series of donor-family and recipient stories used at fundraising galas, with hospital partners, and in awareness campaigns.",
     'ilikeme': '"I&nbsp;Like&nbsp;Me" is our 2018 feature film, directed by Joshua Land. It screened at festivals and is available on VOD platforms.',
     'cuba': 'We shot this documentary for Johns Hopkins Advanced Academic Programs, traveling with the students for the full course in Cuba. Johns Hopkins has used it to recruit students into its international programs.',
-    'packard': 'We produced this corporate video for the Packard Center for ALS Research at Johns Hopkins.',
+    'packard': 'We made this corporate video for the Packard Center at Johns Hopkins to raise awareness of ALS research.',
 }
 
 # ---------------------------------------------------------------- home
@@ -1054,23 +1062,23 @@ HOME_BODY = f'''
     <div class="wrap hero-body">
       <h1 id="h-hero">We are MindInMotion</h1>
       <p class="lede">We Create, Produce, Direct, Film, and Edit. Let&#39;s Create Something Amazing Together.</p>
-      <div class="btns">{reel_btn(solid=True)}<a class="btn" href="contact.html">Get a Quote in 24 Hours</a></div>
+      <div class="btns">{reel_btn(solid=True)}<a class="btn" href="contact.html">Get a Quote</a></div>
     </div>
   </section>
 {logo_row()}
 {grid_sec('Featured Projects', 'h-work', None,
           work_grid(HOME_ALL, 'home-grid', meta=False, titles=HOME_TITLES,
-                    foot='<a class="text-link" href="portfolio.html">View All Projects</a>'))}
+                    foot='<a class="text-link" href="portfolio.html#h-all">View All Projects</a>'), legacy_id='work')}
 {services_sec()}
 {slideshow('h-bts', 'Behind the Scenes', BTS_HOME)}
   <section class="sec" aria-labelledby="h-about">
-    <div class="wrap">
+    <div class="wrap" id="about">
       <div class="sec-head solo"><h2 id="h-about" class="h2">About MindInMotion</h2></div>
       <div class="split pair">
       <div>
         <div class="prose">
           <p>We're Joshua Land, a Baltimore native, and Victor Fink, a Boston transplant. We met in a 16mm filmmaking class in college and founded MindInMotion in 2012.</p>
-          <p>Since then we've made our own feature films together and built a video production company that makes film and video for clients. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
+          <p>Since then, we've made our own feature films and built a video production company serving universities, nonprofits and public agencies. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
           <p>Our feature films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals across the world and are available to view on all major VOD platforms. Our new feature film, "Incubation", is now screening at festivals.</p>
         </div>
         <p style="margin-top:24px"><a class="text-link" href="about.html">Read Our Full Story</a></p>
@@ -1082,13 +1090,13 @@ HOME_BODY = f'''
       </div>
     </div>
   </section>
-{quotes_sec()}
+{quotes_sec(home=True)}
 {closing_form()}'''
 
 PAGES.append(dict(
     slug='index',
     title='Video Production Baltimore | MindInMotion',
-    desc='Award-winning video production in Baltimore. Commercials, corporate videos & films since 2012. Get a free quote within 24 hours.',
+    desc='Award-winning video production in Baltimore. Commercials, corporate videos & films since 2012. Request a free quote. We reply within 24 hours.',
     og_title='MindInMotion - Video Production Baltimore',
     og_desc='Award-winning video production company creating commercials, corporate videos, and films. Serving Baltimore and the Mid-Atlantic since 2012.',
     preload=L + 'hero-poster-1920.webp',
@@ -1173,6 +1181,7 @@ FILM_GROUPS = [
 def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=False):
     groups = []
     for gname, rows in FILM_GROUPS:
+        group_id = gname.lower().replace(' ', '-')
         tiles = []
         for key, t in rows:
             w = W[key]
@@ -1185,10 +1194,10 @@ def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=Fa
           </li>''' % (frame(w, sizes='pair'), t))
         groups.append('''
       <div class="film-group">
-        <h3>%s</h3>
+        <h3 id="%s">%s</h3>
         <ul class="grid">%s
         </ul>
-      </div>''' % (gname, ''.join(tiles)))
+      </div>''' % (group_id, gname, ''.join(tiles)))
     return f'''
   <section class="sec{' alt' if alt else ''}" id="films" aria-labelledby="{hid}">
     <div class="wrap">
@@ -1213,11 +1222,9 @@ PAGES.append(dict(
               [('contact.html', 'Tell Us About Your Project', True)],
               crumbs=[('Home', ''), ('Services', None), ('Film', 'film-production')], pos='50% 8%'),
         copy_split(None,
-                   # The live intro, word for word (Joshua, 2026-10-20: "Longer wording please"), except the
-                   # feature-film count and Orlando, both cut by Joshua on 2026-10-15.
                    'MindInMotion is a full-service film production company in Maryland based in Baltimore. We handle production and finishing for shorts and feature films, from early planning through final delivery. Our own features have screened at festivals worldwide, and most are available on major VOD platforms.',
-                   ["If you're looking to get your next film project started and you don't know where to begin, we've been there. Making a film is rarely straightforward, and every project brings its own constraints. After years of directing, shooting, producing, and editing independent films, we know how to break a schedule and a budget into manageable steps.",
-                    "Making a film is demanding work, and we still put our own projects through it. Among film production companies in Baltimore and up and down the East Coast, we're working filmmakers who produce, shoot, and finish our own features. We'll be direct with you at every stage of production and post, laying out what is realistic for your schedule and how to get the most on screen for your budget. If you're looking for help getting your next film off the ground, or you're looking to fill specific production roles, fill out the <a href=\"contact.html\">contact form</a> and we'll let you know how we can help."],
+                   ["If you're comparing film production companies in Baltimore or elsewhere on the East Coast, tell us what you're making, when you want to shoot and what you have to spend. We'll walk through the script with you and flag the scenes that will take the most time or money.",
+                    "Already have a crew? <a href=\"contact.html\">Tell us which roles you still need to fill</a>. We can also take on the edit and color grade if you've finished shooting."],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
         films_sec(),
         quote_block('Not only are Josh and Victor an amazing creative team with a TON of knowledge on every facet of filmmaking, they&#39;re just great people.', 'Chris Perillo', 'Director'),
@@ -1357,7 +1364,8 @@ ABOUT_BODY = ''.join([
       <div class="sec-head"><h2 id="h-features" class="h2">Our Feature Films</h2><p class="lede">Most are available on all major VOD platforms.</p></div>
       <ul class="grid g3">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k], sizes='third'), t, y) for k, t, y in ABOUT_FILMS)}
       </ul>
-      <p style="margin-top:32px"><a class="text-link" href="film-production.html#films">Plus shorts, music videos, and commercials</a></p>
+      <p class="grid-foot"><a class="text-link" href="film-production.html#short-films">Short films and music videos</a>
+        <a class="text-link" href="commercial-video-production.html#h-work">Commercials</a></p>
     </div>
   </section>''',
     quotes_sec(),
@@ -1412,9 +1420,9 @@ PAGES.append(dict(
               [], bare=True),
         # Same six as the homepage (Victor, 2026-11-02: different featured projects on the two pages was a problem).
         grid_sec('Featured Projects', 'h-cases', None,
-                 work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES)),
+                 work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES), legacy_id='featured-projects'),
         grid_sec('All Work', 'h-all', None,
-                 work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS)),
+                 work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS), legacy_id='portfolio-grid'),
         closing(btn='Start Your Project'),
     ])))
 
@@ -1422,8 +1430,8 @@ PAGES.append(dict(
 FAQ = [
     ('How long does a typical project take?', 'Timeline varies by scope. A simple testimonial video might be delivered in 1-2 weeks, while a full commercial campaign typically takes 4-8 weeks from kickoff to final delivery.'),
     ('Do you travel for productions?', "Yes. We're based in Baltimore, and we regularly travel throughout the Mid-Atlantic, Southeast, and beyond. Travel costs are included in project quotes."),
-    ("What's included in the quoted price?", "Our quotes include pre-production planning, equipment, crew, production, editing, color grading, motion graphics, and final delivery. We'll clearly outline any additional costs upfront."),
-    ('How do revisions work?', "Each project includes a set number of revision rounds. We present rough cuts for feedback and refine until you're happy with the result. Additional revisions can be added if needed."),
+    ("What's included in the quoted price?", "Your quote lists the work and deliverables included in the price. For a shoot, that can include planning, crew and equipment. For post-production, we'll spell out which editing, color grading, sound and motion graphics services are included."),
+    ('How do revisions work?', "Your quote tells you how many rounds of revisions are included. If you need another round, we'll discuss timing and cost before we start."),
     ('Can you match our existing brand guidelines?', 'Yes. We work with your brand assets, color palettes, fonts, and style guides so the videos match the rest of your marketing.'),
 ]
 
@@ -1442,11 +1450,11 @@ CONTACT_BODY = ''.join([
   <section class="contact-top" aria-labelledby="h-page">
     <div class="wrap contact-grid">
       <div class="contact-intro">
-        <h1 id="h-page">Contact Us</h1>
-        <p class="lede">Tell us about your video production project and we&#39;ll send a custom quote within 24 hours.</p>
+        <h1 id="h-page" tabindex="-1">Contact Us</h1>
+        <p class="lede">Tell us about your video production project. We'll reply within 24 hours to discuss your quote.</p>
       </div>
       <div class="contact-form">
-        <h2 id="h-form" class="form-h">Get Your Free Quote</h2>
+        <h2 id="h-form" tabindex="-1" class="form-h">Get Your Free Quote</h2>
         <form class="form" name="contact" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact">
           <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -1474,9 +1482,9 @@ CONTACT_BODY = ''.join([
         </dl>
         <h2 style="margin-top:44px">What happens next?</h2>
         <ol class="steps">
-          <li>We'll review your project details and set up a call</li>
-          <li>We'll discuss your goals, timeline, and budget to understand the scope</li>
-          <li>You'll receive a custom quote with clear deliverables and pricing</li>
+          <li>We'll review your project and set up a call.</li>
+          <li>We'll discuss your goals, schedule and budget to define the scope.</li>
+          <li>We'll send you a quote listing the deliverables and prices.</li>
         </ol>
       </aside>
     </div>
@@ -1512,7 +1520,7 @@ PAGES.append(dict(
   <section class="phero bare">
     <div class="wrap">
       <h1>Thanks for Reaching Out!</h1>
-      <p class="lede">We've received your message and will get back to you within 24 hours, usually much sooner. Keep an eye on your inbox.</p>
+      <p class="lede">We've received your message. We'll reply within 24 hours and send a quote once we've agreed on the scope.</p>
     </div>
   </section>
   <section class="sec">
@@ -1670,7 +1678,8 @@ def write_launch(docs):
     #    Google or another site already points at keeps working, then add the ones the new pages use.
     shutil.copytree(LIVE_REPO / 'images', stage / 'images', dirs_exist_ok=True)
     kept = sum(1 for f in (stage / 'images').rglob('*') if f.is_file())
-    used = {}
+    # Social images use absolute URLs, unlike page-local images.
+    used = {f'share/{slug}.jpg': {OUT / 'img' / 'share' / (slug + '.jpg')} for slug in SERVICE_SLUGS}
     for doc in docs.values():
         for sub in re.findall(re.escape(A) + '(' + IMG_REF + ')', doc):
             used.setdefault(sub, set()).add(ASSETS / sub)

@@ -178,21 +178,22 @@ main > :last-child { padding-bottom: var(--sec); }
 /* ---------- inner page hero ---------- */
 .phero { position: relative; min-height: clamp(460px, 68vh, 760px); display: flex; align-items: flex-end; overflow: hidden; background: #000; }
 .phero.short { min-height: clamp(380px, 52vh, 560px); }
-/* Service banners are as tall as a 16:9 frame at the window's width, up to the screen below the header, so the reels
-   show the whole picture instead of a strip of it (Joshua, 2026-10-20: "we could just make it a bit taller"). */
-.phero.svc { min-height: max(clamp(460px, 68vh, 760px), min(56.25vw, calc(100svh - var(--hdr)))); }
+/* A viewport-height minimum would zoom in past both edges of the reel on a tall screen. */
+.phero.svc { min-height: min(56.25vw, calc(100svh - var(--hdr))); }
 .phero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .phero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, .5) 0%, rgba(0, 0, 0, .2) 45%, rgba(0, 0, 0, 0) 70%), linear-gradient(to top, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .58) 40%, rgba(0, 0, 0, .15) 72%, rgba(0, 0, 0, .3) 100%); }
 .phero .wrap { position: relative; z-index: 2; padding-block: 120px clamp(40px, 6vh, 72px); }
 .phero h1 { font-size: var(--t-xl); line-height: 1; letter-spacing: -.045em; }
 .phero .lede { margin-top: 20px; color: var(--bone); }
 .phero .btns { margin-top: 28px; }
-/* Phones: a service banner as tall as the desktop one shows a slice about a third of the frame wide, which cuts faces
-   and on-screen text in half. Here the picture or reel is the whole 16:9 frame across the screen, with the heading
-   and button under it (the rule: service banners are the full frame and never crop heads). */
-@media (max-width: 760px) {
+/* On phones and portrait tablets put the heading below the full frame. When a phone turns
+   sideways, keep the whole picture between the sticky header and the bottom of the screen. */
+@media (max-width: 760px), (orientation: portrait), (max-height: 500px) {
   .phero.svc { display: block; min-height: 0; }
-  .phero.svc > .hero-media, .phero.svc > img { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; overflow: hidden; }
+  .phero.svc > .hero-media, .phero.svc > img {
+    position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    max-width: calc((100svh - var(--hdr)) * 16 / 9); margin-inline: auto; overflow: hidden;
+  }
   .phero.svc > .hero-media img { position: absolute; inset: 0; }
   .phero.svc::after { display: none; }
   .phero.svc .wrap { padding-block: 24px 0; }
@@ -416,32 +417,47 @@ main > :last-child { padding-bottom: var(--sec); }
 
 /* ---------- footer: a grey band, as on Squarespace ---------- */
 .foot { padding-block: clamp(56px, 6vw, 88px) 36px; font-size: var(--t-s); background: var(--foot); }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
-@media (max-width: 900px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(max-content, 1fr) minmax(0, 1fr); gap: 40px 32px; }
+@media (max-width: 1080px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) {   /* two columns on phones; address and Follow run full width, Follow links in a row */
+  .foot-grid { column-gap: 20px; }
   .foot-grid > div:nth-child(n+3) { grid-column: 1 / -1; }
   .foot-grid > div:nth-child(4) ul { display: flex; flex-wrap: wrap; gap: 0 20px; }
   .foot-grid > div:nth-child(4) li + li { margin-top: 0; }
 }
+@media (max-width: 359px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 .foot-h { font-size: var(--t-s); font-weight: 700; color: var(--bone); letter-spacing: -.01em; line-height: 1.3; margin-bottom: 14px; }   /* labels, not headings: live has no footer headings */
 .foot li + li { margin-top: 0; }
 .foot a { color: var(--bone-2); text-decoration: none; }
 .foot li a { display: inline-block; padding-block: 4px; }   /* 32px rows: easier to tap */
 .foot-grid ul { margin-top: -4px; }   /* so the first link still lines up with the address beside it */
 .foot a:hover { color: var(--bone); text-decoration: underline; }
-.foot address { font-style: normal; color: var(--bone-2); line-height: 1.5; }
+.foot address { font-style: normal; color: var(--bone-2); line-height: 1.5; overflow-wrap: anywhere; }
 .foot .brand { margin-bottom: 14px; }
 .foot-tag { color: var(--bone-3); }
 .foot-base { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--bone-3); }
 
 /* ---------- video player ---------- */
-.player { padding: 0; border: 0; background: transparent; width: min(1280px, 94vw); max-width: none; max-height: none; color: var(--bone); overflow: visible; }
+/* Allow 44px for Close, 12px below the title and 12px above and below the dialog.
+   If the title needs more lines, only the video row shrinks. */
+.player {
+  --screen: 100vh;
+  padding: 0; border: 0; background: transparent; color: var(--bone);
+  width: min(1280px, 94vw, calc((var(--screen) - 80px) * 16 / 9));
+  max-width: none; max-height: calc(var(--screen) - 24px); overflow: auto;
+}
+@supports (height: 100dvh) { .player { --screen: 100dvh; } }
+.player[open] { display: flex; flex-direction: column; }
 .player::backdrop { background: rgba(0, 0, 0, .92); }
-.player-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: var(--t-s); }
-.player-head h2 { font-size: var(--t-s); letter-spacing: 0; }
+.player-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: var(--t-s); line-height: 1.25; }
+.player-title { overflow-wrap: anywhere; }
 .player-head button { min-height: 44px; padding: 0 4px; font-weight: 700; }
-.player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.player-frame { position: relative; aspect-ratio: 16 / 9; min-height: 0; background: #000; }
 .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@supports (width: 1cqh) {
+  .player-frame { container-type: size; }
+  .player-frame iframe { width: min(100%, 177.7778cqh); height: auto; aspect-ratio: 16 / 9; margin: auto; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
