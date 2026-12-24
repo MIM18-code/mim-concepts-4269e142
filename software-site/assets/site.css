@@ -77,26 +77,27 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; letter-spacing: -.025em; text-w
 .stage { margin: 0; font-size: var(--t-s); line-height: 1.3; letter-spacing: 0; color: var(--bone-3); }
 
 /* Landing intro */
-.intro { padding-top: clamp(64px, 9vw, 144px); }
-.intro h1 { margin: 0 0 28px; font-size: var(--t-hero); line-height: 1; letter-spacing: -.045em; max-width: 14em; }
-.intro > p { margin: 0; font-size: var(--t-m); line-height: 1.45; letter-spacing: -.015em; max-width: 40em; color: var(--bone-2); }
+.intro { padding-top: clamp(48px, 6vw, 88px); }
+.intro h1 { margin: 0 0 16px; font-size: var(--t-xl); line-height: 1.02; letter-spacing: -.04em; }
+.intro > p { margin: 0; font-size: var(--t-body); max-width: 40em; color: var(--bone-2); }
 
 /* The five apps as strips on a production board */
-.strips { list-style: none; margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.strips { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; border-top: 1px solid var(--line); }
 .strips li { border-bottom: 1px solid var(--line); }
 .strips a {
   position: relative; display: grid; grid-template-columns: 11em 13em minmax(0, 1fr); align-items: baseline; gap: 4px 32px;
-  padding: 20px 0 20px 28px; text-decoration: none;
+  padding: 14px 0 14px 28px; text-decoration: none;
   transition: background-color .2s ease;
 }
-.strips a::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 6px; background: var(--tape); }
+.strips a::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 6px; background: var(--tape); }
 .strips a:hover { background: rgba(255, 255, 255, .04); }
-.strips b { font-size: var(--t-m); font-weight: 700; letter-spacing: -.02em; }
+.strips b { font-size: var(--t-body); font-weight: 700; letter-spacing: -.02em; }
 .strips .line { color: var(--bone-2); }
 .strips a:hover b { text-decoration: underline; text-decoration-color: var(--line-2); }
 
-/* One app on the landing page: the screenshot wide, the words under it */
+/* One app on the landing page: the words, then the screenshot wide */
 .app { padding-top: var(--sec); }
+.intro + .app { padding-top: clamp(56px, 6vw, 96px); }
 .app .shot { position: relative; }
 .app-text { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 5vw, 80px); margin-bottom: clamp(32px, 4vw, 56px); }
 .app-head { display: flex; align-items: center; gap: 18px; align-self: start; }
