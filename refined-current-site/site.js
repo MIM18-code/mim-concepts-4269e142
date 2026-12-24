@@ -5,11 +5,27 @@
   var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   d.documentElement.classList.add('js');
 
-  /* ----- header: solid once the page scrolls past the top (home hero only) ----- */
+  /* Pictures that move with the scroll are done in site.css; a browser that can't do that gets the plain fade below. */
+  var linked = !reduce.matches && !!(window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)'));
+
+  /* ----- header -----
+     On the homepage it is clear over the opening video and solid after it. On every page it slips away going down, so the
+     work has the whole screen, and comes back as soon as the visitor scrolls up, reaches the top or tabs into it. ----- */
   var hdr = d.querySelector('.hdr');
-  if (hdr && hdr.classList.contains('over')) {
-    var onScroll = function () { hdr.classList.toggle('scrolled', window.scrollY > 24); };
+  if (hdr) {
+    var over = hdr.classList.contains('over') && d.querySelector('.hero');
+    var lastY = window.scrollY, turn = lastY, down = false;
+    var onScroll = function () {
+      var y = Math.max(0, window.scrollY);   /* Safari's bounce at the top reports less than zero */
+      if (over) hdr.classList.toggle('scrolled', y > (linked ? over.offsetHeight - 2 * hdr.offsetHeight : 24));
+      if (y !== lastY && (y > lastY) !== down) { down = y > lastY; turn = lastY; }
+      lastY = y;
+      if (reduce.matches || y < 160 || hdr.querySelector('[aria-expanded="true"]')) hdr.classList.remove('away');
+      else if (down && y - turn > 24) hdr.classList.add('away');
+      else if (!down && turn - y > 24) hdr.classList.remove('away');
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    hdr.addEventListener('focusin', function () { hdr.classList.remove('away'); });
     onScroll();
   }
 
@@ -164,8 +180,9 @@
 
   /* ----- thumbnails fade in as they scroll into view, as on the Squarespace site (Joshua, 2026-10-20).
      Ones already on screen when the page loads show straight away, and reduced motion skips it. Nothing is
-     hidden from search: the tiles are in the page either way, only their opacity changes. ----- */
-  if (!reduce.matches && 'IntersectionObserver' in window) {
+     hidden from search: the tiles are in the page either way, only their opacity changes.
+     Only for browsers that can't tie the pictures to the scroll itself (see "moving down the page" in site.css). ----- */
+  if (!linked && !reduce.matches && 'IntersectionObserver' in window) {
     var fadeIo = new IntersectionObserver(function (en) {
       en.forEach(function (e) {
         if (!e.isIntersecting) return;
@@ -181,6 +198,14 @@
       if (t.getBoundingClientRect().top < window.innerHeight) return;
       t.classList.add('fade');
       fadeIo.observe(t);
+    });
+  }
+
+  /* ----- once the page is up, fetch the pictures further down it, so none of them pops in late while scrolling.
+     Computers only, and not for visitors saving data. ----- */
+  if (window.matchMedia && window.matchMedia('(hover: hover)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    window.addEventListener('load', function () {
+      setTimeout(function () { d.querySelectorAll('main img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; }); }, 1500);
     });
   }
 

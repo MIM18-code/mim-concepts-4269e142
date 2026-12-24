@@ -666,6 +666,7 @@ def page_html(page, body):
 </main>
 {FOOTER}
 {PLAYER}
+{NEXT_PAGE}
 <script src="site.js?v={ASSET_V['site.js']}"></script>{tail}
 </body>
 </html>
@@ -1747,6 +1748,12 @@ def site_date():
     except Exception:
         pass
     return TODAY.isoformat()
+
+
+# Fetch a page as soon as the pointer rests on its link, so it opens at once. Prefetch, not prerender: nothing on the next
+# page runs early, so Analytics, Ads and CallRail count only pages that are really opened.
+NEXT_PAGE = ('<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},'
+             '{"not":{"href_matches":"/thank-you*"}}]},"eagerness":"moderate"}]}</script>')
 
 
 def launch_js():
