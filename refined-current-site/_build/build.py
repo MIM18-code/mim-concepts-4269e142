@@ -726,7 +726,7 @@ def reel_btn(text='Watch Our Reel', solid=False):
     return '<a class="btn%s" href="https://vimeo.com/851026180" target="_blank" rel="noopener" data-vimeo="851026180" data-title="MindInMotion demo reel">%s</a>' % (' btn-solid' if solid else '', text)
 
 
-def copy_split(h2, lede, paras, side, hid, alt=False, rev=False):
+def copy_split(h2, lede, paras, side, hid, alt=False, rev=False, under=''):
     if not h2:
         # Service-page intros: plain paragraphs in one column, read as running text (Victor, 2026-10-16:
         # the big first line beside smaller text "seems weird").
@@ -746,7 +746,7 @@ def copy_split(h2, lede, paras, side, hid, alt=False, rev=False):
     <div class="wrap split intro{' rev' if rev else ''}">
       <div>
         {h}
-        {ld_}
+        {ld_}{under}
       </div>
       <div>
         <div class="prose">{ps}</div>
@@ -754,6 +754,15 @@ def copy_split(h2, lede, paras, side, hid, alt=False, rev=False):
       </div>
     </div>
   </section>'''
+
+
+# The five apps' own icons, from the software site (MIM18-code/software, assets/), at 192px.
+APPS = [('cold-open', 'Cold Open'), ('backlot', 'Backlot'), ('dumptruck', 'Dumptruck'), ('writers-block', 'Writers Block'), ('lacquer', 'Lacquer')]
+
+
+def app_icons():
+    return '\n        <ul class="apps">%s</ul>' % ''.join(
+        '<li><img src="%sapps/%s.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>%s</span></li>' % (L, k, n) for k, n in APPS)
 
 
 def feature(w_key, client, title, sub=None, kind=None, desc=None, alt_override=None, body=None, deliv=None, eager=False):
@@ -1484,7 +1493,7 @@ ABOUT_BODY = ''.join([
     copy_split('Free Software for Filmmakers', None, [
         "We've also started making free software for filmmakers, most of it open source. The apps run on Apple Silicon Macs.",
         'Cold Open is for writing scripts. Backlot does budgets, schedules and call sheets. Dumptruck copies camera cards to several drives and checks the copies. Writers Block types scenes into Final Draft as you dictate, and Lacquer puts a finished film on Blu-ray.'],
-        '<a class="text-link" href="%s" target="_blank" rel="noopener">MindInMotion Software</a>' % SOFTWARE, 'h-software'),
+        '<a class="text-link" href="%s" target="_blank" rel="noopener">MindInMotion Software</a>' % SOFTWARE, 'h-software', under=app_icons()),
     quotes_sec(),
     logo_row().replace('h-clients', 'h-clients-about'),
     closing(btn='Get in Touch', second='<a class="btn" href="portfolio.html">View Our Work</a>'),
