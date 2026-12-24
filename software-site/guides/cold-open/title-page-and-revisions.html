@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Title page, revisions, and locked scene numbers · Cold Open</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Cold Open user guide</a><a href="https://mindinmotionsoftware.com/#cold-open">Get Cold Open</a><a href="https://mindinmotionsoftware.com/downloads/ColdOpen-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="ai.html">The assistant and AI setup</a></li><li><a href="backlot.html">Handoff to Backlot</a></li><li><a href="breakdown.html">Breakdown tagging</a></li><li><a href="co-writing.html">Co-writing</a></li><li><a href="dictation.html">Format Draft and dictation</a></li><li><a href="exports.html">Exports: PDF, FDX, Fountain, Movie Magic, delivery PDFs and actor sides</a></li><li><a href="getting-started.html">Getting started with Cold Open</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="phone.html">The phone remote</a></li><li><a href="reports.html">Reports and sides</a></li><li><a href="scenes-and-views.html">Scenes, the navigator, and views</a></li><li><a href="script-notes.html">Script notes and project material</a></li><li><a href="settings.html">Settings</a></li><li><a href="table-read.html">Table read and voice packs</a></li><li><a aria-current="page" href="title-page-and-revisions.html">Title page, revisions, and locked scene numbers</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="writing.html">Writing and formatting</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="title-page-revisions-and-locked-scene-numbers">Title page, revisions, and locked scene numbers</h1>
+<p>Use Edit &gt; Track Changes… to review wording with a co-writer. Use the Production menu to mark a revision set or lock scene numbers for a shoot.</p>
+<p><img src="images/cmd-revisions.newSet.png" alt="Revisions dialog with a new revision set"></p>
+<h2 id="title-page">Title page</h2>
+<p>File &gt; Title Page… opens the title page editor: Title, Credit (&quot;written by&quot; wording), Author(s), Source, Draft date, Contact, and Copyright and notes.</p>
+<ol>
+<li>Fill in the fields you want.</li>
+<li>Choose Save.</li>
+</ol>
+<p>The title sits centered a third of the way down the page, the contact block prints at the bottom left and the draft date at the bottom right. The title page prints with the script when &quot;Print the title page&quot; is checked in Settings &gt; Printing.</p>
+<h2 id="track-changes">Track changes</h2>
+<ol>
+<li>Choose <strong>Edit &gt; Track Changes…</strong>. Check your name. This is also the name other writers see when you co-write.</li>
+<li>Turn on <strong>Track changes</strong> for the script. New insertions, replacements, deletions and paragraph breaks appear in the panel. A run of typing usually counts as one change. Each writer has a color.</li>
+<li>Use <strong>Previous</strong> and <strong>Next</strong> to move through the script, or click marked words with the panel open. <strong>Go to change</strong> takes you to the passage. The panel shows the deleted wording so it stays off the printed page.</li>
+<li><strong>Accept</strong> keeps the new wording. <strong>Reject</strong> restores the earlier wording, including its formatting. <strong>Accept All…</strong> and <strong>Reject All…</strong> ask before applying the whole batch. Press <code>⌘Z</code> to undo a decision.</li>
+<li>Turn off <strong>Show changes on page</strong> to read a clean page while continuing to track. Turn off <strong>Track changes</strong> to stop recording edits. Pending changes stay available from the status bar.</li>
+</ol>
+<p>If another edit overlaps a proposal, review the newer one first. Cold Open disables Reject where it can no longer identify the passage. If two writers replaced overlapping parts of a sentence while disconnected, you may need to edit the sentence by hand. Accept clears that mark and keeps the current text.</p>
+<p>Choose <strong>File &gt; Save As…</strong> and keep a <code>.screenplay</code> master to reopen or share the review. FDX, Fountain and PDF exports carry the current script wording. Track Changes records text edits. If <a href="#revisions">Revision Mode</a> is also on, it marks edits for production, including wording restored with Reject.</p>
+<h2 id="number-scenes">Number scenes</h2>
+<p>Script &gt; Number Scenes numbers scenes 1, 2, 3. Template choice controls the style: multi-camera sitcom numbers with letters (A, B, C). Script &gt; Remove Scene Numbers takes them off.</p>
+<p>Locked numbers keep their value even when earlier scenes change length; A-numbers (8A) appear when scenes are inserted without renumbering the whole draft.</p>
+<h2 id="revisions">Revisions</h2>
+<p>The Production menu is the revision room:</p>
+<ol>
+<li>Choose Production &gt; Revision Mode to start marking changes.</li>
+<li>Choose Production &gt; Current Revision… to see and clear the current set. A first set defaults to Blue dated today.</li>
+<li>Choose Production &gt; New Revision Set… to open a new color. Colors follow the standard order: White, Blue, Pink, Yellow, Green, Goldenrod, Buff, Salmon, Cherry, Second Blue, Second Pink, Second Yellow, Second Green, Second Goldenrod, Second Buff, Second Salmon, Second Cherry.</li>
+<li>A mark character (an asterisk by default) can label the set. Set its Name, Date and Mark before Create revision set.</li>
+<li>Changed text is marked with the set&#39;s mark; revised pages can print in their revision color (Settings &gt; Printing).</li>
+<li>Choose Production &gt; Clear Revision Marks… when the marking pass ends. Show Revision Marks toggles display.</li>
+</ol>
+<h2 id="locks-and-omissions">Locks and omissions</h2>
+<p>Also in the Production menu:</p>
+<ul>
+<li>Lock Pages and Unlock Pages freeze page breaks so a locked page never reflows; locked numbers such as 12A are how the script stays stable across rewrites.</li>
+<li>Lock Scene Numbers protects the published numbers.</li>
+<li>Omit Scene greys a scene out with zero pages and keeps its text; Restore Omitted Scene brings it back.</li>
+</ul>
+<h2 id="co-writing-conflicts">Co-writing conflicts</h2>
+<p>Two dialogs under Production help when two writers edit the same script at once:</p>
+<ol>
+<li>Production &gt; Scene Number Conflicts… reviews scenes that ended up with the same number; it reports when every number is already unique.</li>
+<li>Production &gt; Scene Move Conflicts… collects typing left behind by the other writer&#39;s move, so you can cut and paste it into the right place yourself. Cold Open never deletes your words.</li>
+</ol>
+<p>Concurrent edits to scene numbers resolve to unique, ordered numbers, and Cold Open tells you which scene moved where.</p>
+<h2 id="draft-history">Draft history</h2>
+<p>File &gt; Draft History / Named Snapshot… (<code>⌘⇧H</code>) opens the local history: up to 64 versions and 128 MB per document, with up to 20 named snapshots protected from pruning. History is stored privately on the Mac, separate from both the screenplay file and crash recovery. Name the current draft there to keep a version before a big move.</p>
+<p>A <code>.screenplay</code> master keeps its history identity across restarts; exchange files cannot hold one.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

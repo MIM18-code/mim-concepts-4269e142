@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Getting started with Backlot · Backlot</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Backlot user guide</a><a href="https://mindinmotionsoftware.com/#backlot">Get Backlot</a><a href="https://mindinmotionsoftware.com/downloads/Backlot-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="breakdown.html">Breakdown</a></li><li><a href="budget-and-costs.html">Budget and costs</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="call-sheets.html">Call sheets</a></li><li><a href="day-reports.html">Day reports</a></li><li><a aria-current="page" href="getting-started.html">Getting started with Backlot</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="people-and-dood.html">People and the DOOD</a></li><li><a href="projects-and-sending.html">Projects, backups, and sending a copy</a></li><li><a href="reports-and-exports.html">Reports and exports</a></li><li><a href="script-import-and-revisions.html">Script import, revisions, and live script</a></li><li><a href="setup-and-ai.html">Setup and AI providers</a></li><li><a href="sharing.html">Sharing a project</a></li><li><a href="stripboard.html">Stripboard</a></li><li><a href="troubleshooting.html">Troubleshooting Backlot</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="getting-started-with-backlot">Getting started with Backlot</h1>
+<p>Start by making a project and importing your screenplay, or add a scene by hand. Backlot includes script import, scene reading, actor sides and PDF output. AI and in-app email are optional setup.</p>
+<p>The downloadable app requires an Apple silicon Mac running macOS 13 or later.</p>
+<h2 id="install-without-using-terminal">Install without using Terminal</h2>
+<ol>
+<li>Open the <a href="https://github.com/MIM18-code/homebrew-backlot/releases/latest">Backlot downloads page</a>.</li>
+<li>Under Assets, click the file whose name ends in <code>.dmg</code>. The source archives are for developers.</li>
+<li>Open the downloaded file. Drag Backlot to the Applications shortcut in the installer window.</li>
+<li>After copying finishes, eject the Backlot installer in Finder.</li>
+<li>Open Applications, then double-click Backlot. If macOS asks whether to open an app downloaded from the Internet, click Open.</li>
+</ol>
+<p>If the app will not open, download a fresh DMG from that page and copy it again. If it still fails, report the exact message with your Mac model and macOS version on the <a href="https://github.com/MIM18-code/homebrew-backlot/issues">public Backlot issue tracker</a>. You do not need to change security settings to follow this guide.</p>
+<p>The app does not update itself. To update without Terminal, repeat these steps with the newer DMG and choose Replace when Finder asks about the existing app.</p>
+<h2 id="your-first-launch">Your first launch</h2>
+<p><img src="images/first-run-home.png" alt="Projects on a fresh installation, with no recent projects"></p>
+<p>Projects is the starting screen. On a new installation, Recent says Nothing opened yet. Create a project or open a file. An empty list is expected.</p>
+<p>Version 0.7.0 beta 12 includes the script reader and desktop PDF renderer. No Python environment, separate Chrome installation or AI download is needed for the workflows below.</p>
+<h2 id="make-an-empty-practice-project">Make an empty practice project</h2>
+<ol>
+<li>Click <strong>New project</strong> and enter <strong>Night Ferry Practice</strong> in Title.</li>
+<li>Click <strong>Choose folder</strong> and select Documents. Backlot will make a folder named Night Ferry Practice inside it. You can also pick a folder when you click Create.</li>
+<li>Choose <strong>Non-union</strong> for this practice project. For a real production, use its union status or leave <strong>Unknown</strong> until you confirm it. A SAG-AFTRA production also asks for its agreement.</li>
+<li>Click <strong>Create</strong>. Backlot opens an empty Stripboard, ready for a script or a scene.</li>
+</ol>
+<p>If Night Ferry Practice already exists, Backlot keeps your choices and offers Night Ferry Practice 2. Click <strong>Create</strong> again to use the suggested folder, or choose another location.</p>
+<p>Keep the whole project folder when you back it up or move it. Its project file, attachments, journal and saved documents belong together.</p>
+<h2 id="start-with-a-script">Start with a script</h2>
+<p>If you already have a screenplay, use <strong>Choose script</strong> in New project. Pick a Final Draft or Fountain file. Backlot suggests a title from the filename if Title is blank. Click <strong>Create and review</strong> to go straight to the preview. You can cancel the import and keep the project. Click <strong>Review attached script</strong> in Breakdown to return to the preview.</p>
+<p>For a script in Cold Open, choose <strong>Start from Cold Open</strong> in New project and click <strong>Create and see steps</strong>. Open your script in Cold Open and choose <strong>File &gt; Review Draft in Backlot…</strong>. Select the project you just created, check the changes and approve the draft. To follow later edits, choose <strong>Watch for changes…</strong> in Breakdown and paste a read-only invite from Cold Open’s Co-writing panel.</p>
+<h2 id="import-a-screenplay">Import a screenplay</h2>
+<ol>
+<li>On an empty Stripboard or in Breakdown, click <strong>Import script</strong>.</li>
+<li>Choose a <code>.fdx</code> or <code>.fountain</code> screenplay. You can use the <a href="sample/Night-Ferry.fountain">six-scene Fountain sample</a> or <a href="sample/Night-Ferry-tagged.fdx">tagged Final Draft sample</a>.</li>
+<li>Review the proposed scenes, page lengths, cast and tags. Cancel keeps the project unchanged.</li>
+<li>Click <strong>Confirm import</strong> when the preview matches your script. The scenes appear in Breakdown and under Unscheduled in Stripboard.</li>
+<li>Use <strong>Read scene</strong> to check a scene’s source text. In Stripboard, click <strong>Start with scene 1</strong> to schedule the opening scene, or drag a different scene onto the board.</li>
+</ol>
+<p>Fountain carries no breakdown tags. Both formats work without AI or another reader. <a href="script-import-and-revisions.html">Script import and revisions</a> explains revised drafts and missing-scene choices.</p>
+<p><img src="images/first-run-import-success.png" alt="Imported screenplay scenes in a practice project"></p>
+<h2 id="add-one-scene-without-importing-a-script">Add one scene without importing a script</h2>
+<ol>
+<li>Click <strong>Add scene</strong> on an empty Stripboard, or <strong>+ Scene</strong> in Breakdown.</li>
+<li>Enter <code>1</code> for Scene number and <code>INT. KITCHEN - DAY</code> for Slug line.</li>
+<li>Leave Pages (eighths) at <code>8</code>, which means one page. Optionally add a short Synopsis.</li>
+<li>Click <strong>Create</strong>. The scene is now in the breakdown.</li>
+<li>Click <strong>Stripboard</strong>. The new scene waits under Unscheduled until you add it to the board. Follow <a href="stripboard.html">Stripboard</a> to build shooting days.</li>
+</ol>
+<p><img src="images/first-run-manual-scene.png" alt="A manually created scene"></p>
+<p>A created scene is saved in the project folder. You can stop here and return to the project later. No AI account or model download is required for these edits.</p>
+<h2 id="add-optional-features-when-you-need-them">Add optional features when you need them</h2>
+<table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>What to do next</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Use AI suggestions</td>
+<td>Follow <a href="setup-and-ai.html">Setup and AI providers</a>. You can close AI settings and keep working.</td>
+</tr>
+<tr>
+<td>Import a revised screenplay</td>
+<td>Follow <a href="script-import-and-revisions.html">Script import</a> and review the changes before confirming.</td>
+</tr>
+<tr>
+<td>Save PDFs or issue a call sheet</td>
+<td>Use Save PDF or Issue in the app. The desktop PDF renderer is included.</td>
+</tr>
+<tr>
+<td>Email a call sheet</td>
+<td>Use <a href="call-sheets.html">Call sheets</a>. In-app delivery needs extra configuration; manual email attachments are an alternative after a PDF is saved.</td>
+</tr>
+</tbody></table>
+<p>The sample scripts are fictional and can be imported directly after installing Backlot.</p>
+<h2 id="if-a-step-fails">If a step fails</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Create is unavailable</td>
+<td>Enter a title. You can leave Union status at Unknown.</td>
+</tr>
+<tr>
+<td>The project folder already exists</td>
+<td>Click Create again for the suggested folder or choose another location. To resume the original project, cancel and click Open file…</td>
+</tr>
+<tr>
+<td>A script cannot be read</td>
+<td>Keep the original, dismiss the error and check that the file is a valid FDX or Fountain screenplay. The project is unchanged. Update an older Backlot installation if it reports a missing Python reader.</td>
+</tr>
+<tr>
+<td>An older Backlot asks for Chrome</td>
+<td>Update to beta 8 or later. The desktop PDF renderer is now included.</td>
+</tr>
+<tr>
+<td>AI is not ready</td>
+<td>Close the AI sheet and keep working, or follow its setup and retry steps in <a href="setup-and-ai.html">Setup and AI providers</a>.</td>
+</tr>
+</tbody></table>
+<p>More recovery steps are in <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<h2 id="find-the-next-view">Find the next view</h2>
+<p>Click the view name in the left sidebar. Keyboard shortcuts are optional.</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Use it for</th>
+<th>Shortcut</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Breakdown</td>
+<td>Scenes and production elements</td>
+<td>⌘1</td>
+</tr>
+<tr>
+<td>Stripboard</td>
+<td>Shooting order and day breaks</td>
+<td>⌘2</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>Shoot dates</td>
+<td>⌘3</td>
+</tr>
+<tr>
+<td>Budget</td>
+<td>Planned spending</td>
+<td>⌘4</td>
+</tr>
+<tr>
+<td>Costs</td>
+<td>Money committed and spent</td>
+<td>⌘5</td>
+</tr>
+<tr>
+<td>DOOD</td>
+<td>Who works on which day</td>
+<td>⌘6</td>
+</tr>
+<tr>
+<td>People</td>
+<td>Cast, crew, contacts and locations</td>
+<td>⌘7</td>
+</tr>
+<tr>
+<td>Call sheets</td>
+<td>Daily calls and instructions</td>
+<td>⌘8</td>
+</tr>
+<tr>
+<td>Day reports</td>
+<td>What happened on the shoot day</td>
+<td>⌘9</td>
+</tr>
+</tbody></table>
+<p>Photos, Reports and History are further down the sidebar. The appearance button switches Light, Dark and Match macOS. The AI pill at the top opens AI settings when you choose to use them.</p>
+<h2 id="homebrew-alternative">Homebrew alternative</h2>
+<p>If you already use Homebrew, you can install with these commands instead of the DMG:</p>
+<pre><code class="language-bash">brew tap MIM18-code/backlot
+brew trust MIM18-code/backlot
+brew install --cask backlot
+</code></pre>
+<p>Homebrew requires <a href="https://docs.brew.sh/Tap-Trust">explicit trust for third-party taps</a>. To update, run <code>brew upgrade --cask backlot</code>.</p>
+<h2 id="video-walkthrough">Video walkthrough</h2>
+<p><a href="videos/getting-started.mp4">First launch and an empty practice project</a> · <a href="videos/getting-started.srt">Captions</a>. See <a href="videos/index.html">video notes and draft narration</a>.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

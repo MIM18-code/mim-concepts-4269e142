@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Script notes and project material · Cold Open</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Cold Open user guide</a><a href="https://mindinmotionsoftware.com/#cold-open">Get Cold Open</a><a href="https://mindinmotionsoftware.com/downloads/ColdOpen-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="ai.html">The assistant and AI setup</a></li><li><a href="backlot.html">Handoff to Backlot</a></li><li><a href="breakdown.html">Breakdown tagging</a></li><li><a href="co-writing.html">Co-writing</a></li><li><a href="dictation.html">Format Draft and dictation</a></li><li><a href="exports.html">Exports: PDF, FDX, Fountain, Movie Magic, delivery PDFs and actor sides</a></li><li><a href="getting-started.html">Getting started with Cold Open</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="phone.html">The phone remote</a></li><li><a href="reports.html">Reports and sides</a></li><li><a href="scenes-and-views.html">Scenes, the navigator, and views</a></li><li><a aria-current="page" href="script-notes.html">Script notes and project material</a></li><li><a href="settings.html">Settings</a></li><li><a href="table-read.html">Table read and voice packs</a></li><li><a href="title-page-and-revisions.html">Title page, revisions, and locked scene numbers</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="writing.html">Writing and formatting</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="script-notes-and-project-material">Script notes and project material</h1>
+<p>Two note systems, each with a different job:</p>
+<ul>
+<li>Script notes ride along with the screenplay and reach Final Draft as script notes.</li>
+<li>Threaded notes, bookmarks, cuts and beats stay in your <code>.screenplay</code> file. <a href="#alternate-dialogue">Alternate dialogue</a> also travels with a Final Draft script.</li>
+</ul>
+<h2 id="script-notes">Script notes</h2>
+<p><img src="images/panel-fdxNotes.png" alt="Script notes panel"></p>
+<p>Script notes are pinned to a passage in the script. They follow the text as you edit, never print, and export to Final Draft as script notes.</p>
+<ol>
+<li>Select the passage the note is about.</li>
+<li>Choose Tools &gt; New Script Note… (or open the Script Notes panel via Tools &gt; Script Notes or View &gt; Show Script Notes and choose New at selection…).</li>
+<li>Type the note text, set an Author name and a color, and save.</li>
+</ol>
+<p>Notes whose text moved away from their anchor become orphans; you can reattach them explicitly. Cold Open retains any uncommon Final Draft range data it does not understand instead of guessing a new range. Notes round-trip through Final Draft 13.</p>
+<h2 id="notes-bookmarks-alternatives-cuts-and-beats">Notes, bookmarks, alternatives, cuts and beats</h2>
+<p><img src="images/panel-rewrite.png" alt="Notes panel with project material"></p>
+<p>The Tools menu keeps them together: Tools &gt; Notes, Bookmarks and Alternatives opens the panel, and the shorter items create each kind:</p>
+<ol>
+<li>Tools &gt; New Note (<code>⌘⇧M</code>): a small floating box that saves as you type, attached to the line the caret is on. Press Dictate to talk instead of typing, and <code>⌘↵</code> or Esc when you&#39;re done. Tools &gt; New Note with Title… opens the longer form.</li>
+<li>Tools &gt; New Bookmark… (<code>⌘⇧B</code>): a mark at a spot in the script.</li>
+<li>Tools &gt; Save Selected Passage to Cuts…: keeps a copy of selected text and formatting without deleting anything from the draft.</li>
+<li>Tools &gt; New Alternative…: alternate wording. The script is unchanged until you swap it in, and the swap is reversible.</li>
+<li>Tools &gt; New Beat…: a planning idea that lives in Beats and the Canvas.</li>
+</ol>
+<p>The panel groups them under Project material with filters: Notes, Bookmarks, Alternatives, Cuts, and Include resolved notes. Searching filters them as you type.</p>
+<p>Save a <code>.screenplay</code> master to keep all the project material. Only the active wording prints.</p>
+<h2 id="alternate-dialogue">Alternate dialogue</h2>
+<ol>
+<li>Place the caret in a dialogue paragraph. Choose <strong>Tools &gt; New Alternative…</strong> and write a different take. <strong>Keep alternative</strong> saves it without changing the speech on the page.</li>
+<li>Choose <strong>Script &gt; Alternate Dialogue</strong> to see saved takes, including those that came from Final Draft. Search by speaker or wording. <strong>Go to text</strong> shows the line in context.</li>
+<li>Choose <strong>Swap into draft…</strong> to make a take active. The previous line becomes an alternative. Press <code>⌘Z</code> to reverse the swap. If Track Changes is on, rejecting the swap also puts both lines back.</li>
+</ol>
+<p>Saving or exporting a full Final Draft file shares the other takes attached to dialogue, even when you haven&#39;t swapped them in. Keep private experiments in the Dialogue Desk. Project names, authors, unfinished Dialogue Desk drafts, unattached wording and alternatives to action, lyrics or parentheticals stay in the <code>.screenplay</code> file. Fountain and PDF include only the active take.</p>
+<p>If Cold Open cannot interpret a group of takes, it keeps the original FDX data and warns you. The editor can hold up to 400 project items, including alternate lines.</p>
+<h2 id="brainstorm">Brainstorm</h2>
+<p>Click Brainstorm, left of Write in the title bar, and the caret is already in a new note. Type an idea, or press Dictate and talk; the microphone only starts when you press it. The note saves as you go.</p>
+<p>Press <code>⌘↵</code> or Done to finish the note and start the next one. Your open notes are listed under the box, where you can edit, resolve, reply to or remove them. Brainstorm notes aren&#39;t attached to a line in the script, and they also appear in the Notes panel.</p>
+<h2 id="since-last-time">Since last time</h2>
+<p>When notes arrive while you&#39;re away, from the iPhone or a co-writer, the status bar shows how many are new. Click it, or choose Tools &gt; Notes Since Last Time, to see them in a tray where you can resolve a note, pin it to the passage at the caret, or dismiss it.</p>
+<h2 id="editing-character-dialogue-as-a-block">Editing character dialogue as a block</h2>
+<p>Tools &gt; Edit Character Dialogue… (the Dialogue Desk) shows one character&#39;s speeches all in context: the parenthetical before, the following beat after. Edit the real source paragraphs there; the field edits apply back to the script with the normal undo and revision handling, and Apply to script is per speech.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

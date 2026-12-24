@@ -1,0 +1,53 @@
+{
+  "_comment": "Fallback release facts written into the pages. The pages also read the newest GitHub release when they load, so these only show when GitHub cannot be reached. After a release: edit the app's entry, run `python3 scripts/build-site.py`, commit.",
+  "cold-open": {
+    "version": "0.1.0 beta 42",
+    "size": "149 MB",
+    "dmg": "https://github.com/MIM18-code/cold-open/releases/download/v0.1.0-beta.42/ColdOpen-0.1.0-beta.42.dmg",
+    "dmg_file": "ColdOpen-0.1.0-beta.42.dmg",
+    "sha256": "a30df21d1dde93bf08d20447888a3f1aabca8eac5b3201e771bb1e62b1dbd9da",
+    "release": "https://github.com/MIM18-code/cold-open/releases/tag/v0.1.0-beta.42",
+    "source": "https://github.com/MIM18-code/cold-open/releases/download/v0.1.0-beta.42/ColdOpen-0.1.0-beta.42-source.tar.gz",
+    "source_note": "7.3 MB",
+    "sums": "https://github.com/MIM18-code/cold-open/releases/download/v0.1.0-beta.42/SHA256SUMS"
+  },
+  "backlot": {
+    "version": "0.7.0 beta 12",
+    "size": "129 MB",
+    "dmg": "https://github.com/MIM18-code/homebrew-backlot/releases/download/v0.7.0-beta.12/Backlot-0.7.0-beta.12.dmg",
+    "dmg_file": "Backlot-0.7.0-beta.12.dmg",
+    "sha256": "ea41fb8e1d0092256e128c26402e0c35bbc94a79733115048db81e33c5664c85",
+    "release": "https://github.com/MIM18-code/homebrew-backlot/releases/tag/v0.7.0-beta.12",
+    "source": "https://github.com/MIM18-code/homebrew-backlot/releases/download/v0.7.0-beta.12/Backlot-0.7.0-beta.12-source.tar.gz",
+    "source_note": "2.5 MB",
+    "sums": "https://github.com/MIM18-code/homebrew-backlot/releases/download/v0.7.0-beta.12/SHA256SUMS"
+  },
+  "dumptruck": {
+    "version": "0.8.1 beta",
+    "size": "122 MB",
+    "dmg": "https://github.com/MIM18-code/dumptruck/releases/download/v0.8.1-beta/Dumptruck-0.8.1-beta-arm64.dmg",
+    "dmg_file": "Dumptruck-0.8.1-beta-arm64.dmg",
+    "sha256": "d83d02eb9962e6772a53a43b669224570d78a684a6ebf8a0c9f5da49d1668787",
+    "release": "https://github.com/MIM18-code/dumptruck/releases/tag/v0.8.1-beta"
+  },
+  "lacquer": {
+    "version": "0.3.0 beta",
+    "size": "27 MB",
+    "dmg": "https://github.com/MIM18-code/lacquer/releases/download/v0.3.0-beta/Lacquer-0.3.0-arm64.dmg",
+    "dmg_file": "Lacquer-0.3.0-arm64.dmg",
+    "sha256": "2c17d6513041c910a72966b0065d509b0e2ea6d99ee1caf65431e68ba66911ea",
+    "release": "https://github.com/MIM18-code/lacquer/releases/tag/v0.3.0-beta",
+    "source": "https://github.com/MIM18-code/lacquer/releases/download/v0.3.0-beta/Lacquer-0.3.0-source.tar.gz",
+    "source_note": "19 MB",
+    "sums": "https://github.com/MIM18-code/lacquer/releases/download/v0.3.0-beta/SHA256SUMS"
+  },
+  "writers-block": {
+    "version": "0.3.2 beta",
+    "size": "166 MB",
+    "dmg": "https://github.com/MIM18-code/writers-block-releases/releases/download/v0.3.2-beta/WritersBlock-0.3.2-arm64.dmg",
+    "dmg_file": "WritersBlock-0.3.2-arm64.dmg",
+    "sha256": "f5b8d771db1db6a9cccebb1aa25a9829987c5f312fe7891194395dd06900ca93",
+    "release": "https://github.com/MIM18-code/writers-block-releases/releases/tag/v0.3.2-beta",
+    "sums": "https://github.com/MIM18-code/writers-block-releases/releases/download/v0.3.2-beta/SHA256SUMS"
+  }
+}

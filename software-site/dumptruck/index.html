@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dumptruck: free camera card offload for Mac with verification</title>
+<meta name="description" content="Dumptruck is a free, open-source Mac app for copying camera cards to backup drives, verifying files with checksums and writing ASC MHL manifests.">
+<link rel="canonical" href="https://mindinmotionsoftware.com/dumptruck/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MindInMotion Software">
+<meta property="og:title" content="Dumptruck: free camera card offload for Mac with verification">
+<meta property="og:description" content="Dumptruck is a free, open-source Mac app for copying camera cards to backup drives, verifying files with checksums and writing ASC MHL manifests.">
+<meta property="og:url" content="https://mindinmotionsoftware.com/dumptruck/">
+<meta property="og:image" content="https://mindinmotionsoftware.com/assets/og/dumptruck.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='3' width='28' height='6' fill='%234CC97A'/%3E%3Crect x='2' y='10' width='28' height='6' fill='%236FA0FF'/%3E%3Crect x='2' y='17' width='28' height='6' fill='%23F7BF34'/%3E%3Crect x='2' y='24' width='28' height='6' fill='%23F4705C'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "MindInMotion", "url": "https://mindinmotionsoftware.com/", "logo": "https://mindinmotionsoftware.com/assets/dumptruck-512.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Dumptruck", "description": "Dumptruck is a free, open-source Mac app for copying camera cards to backup drives, verifying files with checksums and writing ASC MHL manifests.", "url": "https://mindinmotionsoftware.com/dumptruck/", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 14 Sonoma or later (Apple Silicon)", "softwareVersion": "0.8.1 beta", "downloadUrl": "https://github.com/MIM18-code/dumptruck/releases/download/v0.8.1-beta/Dumptruck-0.8.1-beta-arm64.dmg", "license": "https://spdx.org/licenses/Apache-2.0.html", "image": "https://mindinmotionsoftware.com/assets/dumptruck-512.png", "screenshot": "https://mindinmotionsoftware.com/assets/shots/dumptruck-copying-1600.webp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "MindInMotion", "url": "https://mindinmotionsoftware.com/"}}</script>
+</head>
+<body style="--tape: var(--yellow)">
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="../"><img src="../assets/mindinmotion-logo.png" alt="" width="30" height="30">MindInMotion Software</a>
+    <nav aria-label="Apps"><a href="../cold-open/">Cold Open</a><a href="../backlot/">Backlot</a><a href="../dumptruck/" aria-current="page">Dumptruck</a><a href="../writers-block/">Writers Block</a><a href="../lacquer/">Lacquer</a></nav>
+  </div>
+</header>
+<div class="wrap">
+  <header class="app-top">
+    <img class="app-icon" src="../assets/dumptruck-512.png" alt="" width="72" height="72">
+    <p class="stage">On set</p>
+    <h1><span class="name">Dumptruck</span> <span class="what">Free camera card offload and verification for Mac</span></h1>
+    <p class="lede">Copy a camera card to several drives at once. In Full mode, Dumptruck reads back each new copy and checks it against the source. For a whole-card backup, select the card itself. If you choose a folder, the result covers only that folder.</p>
+    <div class="actions">
+      <a class="button" data-app="dumptruck" data-href="dmg" href="https://github.com/MIM18-code/dumptruck/releases/download/v0.8.1-beta/Dumptruck-0.8.1-beta-arm64.dmg">Download <small><span data-app="dumptruck" data-field="size">122 MB</span></small></a>
+      
+    </div>
+    <p class="fineprint">Version <span data-app="dumptruck" data-field="version">0.8.1 beta</span>. macOS 14 Sonoma or later, Apple Silicon. Free, Apache-2.0. <a href="#install">Other ways to install</a></p>
+  </header>
+  <figure class="shot"><img src="../assets/shots/dumptruck-copying-1600.webp" srcset="../assets/shots/dumptruck-copying-800.webp 800w, ../assets/shots/dumptruck-copying-1600.webp 1600w" sizes="(max-width: 1440px) 94vw, 1328px" width="1600" height="615" alt="Dumptruck copying card A001 to two destinations: a truck on an orange bar at 62% copied, and a blue verified bar for each destination." fetchpriority="high"></figure>
+  <main class="page">
+    <p class="note">SAFE TO CLEAR applies to the whole card at the time of the check. A drive can fail later. Dumptruck is still a beta, so keep your usual backup routine and check your copies before erasing a card. Dumptruck has no erase button.</p>
+    <section aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <dl class="features">
+        <div><dt>Verification modes</dt><dd>Full compares checksums for new copies. Fast compares file sizes only and never gives clearance to erase a card.</dd></div>
+        <div><dt>A day&#x27;s cards</dt><dd>Add cards in sequence, then check the names and destinations in Review Batch. Run ready jobs together or one at a time. If you shoot more footage on the same card, Dumptruck can add just the new clips.</dd></div>
+        <div><dt>Pause and resume</dt><dd>Pause holds a transfer where it is, and Resume carries on with nothing copied twice. Pull the wrong card or lose power and the next run picks up what is already verified.</dd></div>
+        <div><dt>Folders and clips</dt><dd>Choose a folder or drag in individual clips. A verified folder reads FOLDER VERIFIED · KEEP CARD. To copy the whole card, open the source menu and choose Use All of followed by the card name.</dd></div>
+        <div><dt>Presets and folders</dt><dd>Save your destination drives and transfer settings as a preset for the next shoot day. A folder template such as {Project}/Raws lays out every drive the same way.</dd></div>
+        <div><dt>Reports and history</dt><dd>Search Job History, export a CSV or build a wrap report for the day. View checksums opens the saved list without reading the footage again.</dd></div>
+        <div><dt>Check a drive later</dt><dd>Use Verify Old Copies before handing a drive to post. It reads the files again and flags missing or changed copies. Keep the folder idle while the check runs.</dd></div>
+        <div><dt>Camera formats</dt><dd>The optional camera helpers read R3D, BRAW and ARRIRAW metadata. The bundled ARRIRAW helper can render ALEXA Mini previews using the camera’s Rec.709 look. You can copy and verify files without enabling the helpers.</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="clips-title">
+      <h2 id="clips-title">See it work</h2>
+      <div class="clips one">
+        <figure><video controls muted playsinline preload="none" width="1600" height="980" poster="../assets/video/dumptruck-two-destinations.webp" aria-label="Copying one card to two destinations"><source src="../assets/video/dumptruck-two-destinations.mp4" type="video/mp4"></video><figcaption>Dumptruck copies A001 to two destinations and verifies every file. The card and both destinations are disk images on one Mac, so it shows VERIFIED and tells you to keep the card.</figcaption></figure>
+      </div>
+    </section>
+<section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <h3>How do I update Dumptruck?</h3>
+      <p>From 0.6.9 on, choose Check for Updates… in the Dumptruck menu. Click Download Update, then Install and Relaunch when the queue is empty and all checks and ejects have finished. The optional daily check never installs anything on its own.</p>
+      <h3>How does it check a copy?</h3>
+      <p>With the Standard preset, Dumptruck hashes each new file as it reads the card. It reads each new copy back from the destination and compares the checksums. A second read of the source is optional.</p>
+      <h3>When does a card show SAFE TO CLEAR?</h3>
+      <p>The job must cover the whole card, have at least two independent verified backups and pass all required checks. Two folders or partitions on one disk count as one drive. If you added footage after an earlier offload, recheck the earlier copies too.</p>
+      <h3>What does it write besides the copies?</h3>
+      <p>Dumptruck saves a JSON receipt and writes checksum manifests in Full mode. You can add an HTML report with thumbnails and metadata. PDF reports require Chrome or Chromium.</p>
+      <h3>Does it send anything over the internet?</h3>
+      <p>You can turn off the daily GitHub update check in Settings. The request includes the app version and no job details. Optional webhooks send the job label, results and counts to an address you choose. They are off by default.</p>
+    </section>
+    <section id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p>Open the disk image and drag Dumptruck to Applications. If you have 0.6.8 or earlier, finish your transfers and quit the old version before replacing it. Requires an Apple Silicon Mac with macOS 14 Sonoma or later.</p>
+      <p class="actions"><a class="button" data-app="dumptruck" data-href="dmg" href="https://github.com/MIM18-code/dumptruck/releases/download/v0.8.1-beta/Dumptruck-0.8.1-beta-arm64.dmg">Download <small><span data-app="dumptruck" data-field="size">122 MB</span></small></a></p>
+      <details class="tech">
+        <summary>Homebrew, source code and checksums</summary>
+        <h3>Homebrew</h3>
+        <div class="code">
+          <pre id="brew-dumptruck">brew tap MIM18-code/dumptruck
+brew trust MIM18-code/dumptruck
+brew install --cask dumptruck</pre>
+          <button class="copy" type="button" data-copy="brew-dumptruck">Copy</button>
+        </div>
+        <p class="small">Same notarized build as the download. Update later with <code>brew upgrade --cask dumptruck</code>.</p>
+        <h3>Build from source</h3>
+        <div class="code">
+          <pre id="src-dumptruck">git clone https://github.com/MIM18-code/dumptruck.git</pre>
+          <button class="copy" type="button" data-copy="src-dumptruck">Copy</button>
+        </div>
+        <p class="small">The README walks through the Python engine, FFmpeg and the SwiftUI app build.</p>
+        <ul class="links">
+          <li><a href="https://github.com/MIM18-code/dumptruck">Source code</a><span class="aside">Apache-2.0, on GitHub</span></li>
+          <li><a data-app="dumptruck" data-href="release" href="https://github.com/MIM18-code/dumptruck/releases/tag/v0.8.1-beta">Release notes</a><span class="aside">On GitHub</span></li>
+        </ul>
+        <p class="hash" data-app="dumptruck" data-field="sha" data-file="Dumptruck-0.8.1-beta-arm64.dmg">DMG SHA-256: d83d02eb9962e6772a53a43b669224570d78a684a6ebf8a0c9f5da49d1668787</p>
+      </details>
+    </section>
+  </main>
+  <nav class="others" aria-label="The other apps">
+    <h2>The other apps</h2>
+    <ul><li style="--tape: var(--green)"><a href="../cold-open/"><b>Cold Open</b><span>Write, outline and revise scripts in Final Draft format.</span></a></li><li style="--tape: var(--blue)"><a href="../backlot/"><b>Backlot</b><span>Budgets, breakdowns, schedules and call sheets for a film shoot.</span></a></li><li style="--tape: var(--teal)"><a href="../writers-block/"><b>Writers Block</b><span>Say a scene out loud and get Final Draft paragraphs.</span></a></li><li style="--tape: var(--red)"><a href="../lacquer/"><b>Lacquer</b><span>Turns your finished film master into a Blu-ray.</span></a></li></ul>
+  </nav>
+</div>
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="foot-h"><img src="../assets/mindinmotion-logo.png" alt="" width="24" height="24">MindInMotion</p>
+      <p>MindInMotion is a film and video production company in Baltimore. See our work at <a href="https://mindinmotion.tv/">mindinmotion.tv</a>.</p>
+      <p class="fine">Copyright MindInMotion LLC. Cold Open, Backlot and Lacquer are open source under GPL-3.0, and Dumptruck under Apache-2.0. Writers Block is free to use under the MIT license; its source code is not published. No warranty. Third-party components keep their own licenses, listed in each release.</p>
+    </div>
+    <nav aria-label="All apps"><p class="foot-h">Apps</p><a href="../cold-open/">Cold Open</a><a href="../backlot/">Backlot</a><a href="../dumptruck/">Dumptruck</a><a href="../writers-block/">Writers Block</a><a href="../lacquer/">Lacquer</a><a href="https://github.com/MIM18-code">GitHub</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,000
+Step-by-step screens: start on Projects and choose New project.
+
+2
+00:00:08,000 --> 00:00:16,000
+Choose a folder, enter a title, and keep or change the project file path.
+
+3
+00:00:16,000 --> 00:00:24,000
+Leave optional technical fields blank to create an empty project.
+
+4
+00:00:24,000 --> 00:00:32,000
+In Breakdown, add a scene manually if you want to start without a script.
+
+5
+00:00:32,000 --> 00:00:40,000
+Or choose Import FDX and select a Final Draft or Fountain screenplay.
+
+6
+00:00:40,000 --> 00:00:48,000
+The bundled reader imports scenes. This screen shows the imported sample.
+
+7
+00:00:48,000 --> 00:00:56,000
+Select an imported scene and use Read scene to check its screenplay text.
+
+8
+00:00:56,000 --> 00:01:04,000
+AI is optional. Beta 8 needs no external script reader or Chrome for import.

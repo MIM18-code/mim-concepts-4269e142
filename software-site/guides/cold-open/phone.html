@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The phone remote · Cold Open</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Cold Open user guide</a><a href="https://mindinmotionsoftware.com/#cold-open">Get Cold Open</a><a href="https://mindinmotionsoftware.com/downloads/ColdOpen-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="ai.html">The assistant and AI setup</a></li><li><a href="backlot.html">Handoff to Backlot</a></li><li><a href="breakdown.html">Breakdown tagging</a></li><li><a href="co-writing.html">Co-writing</a></li><li><a href="dictation.html">Format Draft and dictation</a></li><li><a href="exports.html">Exports: PDF, FDX, Fountain, Movie Magic, delivery PDFs and actor sides</a></li><li><a href="getting-started.html">Getting started with Cold Open</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a aria-current="page" href="phone.html">The phone remote</a></li><li><a href="reports.html">Reports and sides</a></li><li><a href="scenes-and-views.html">Scenes, the navigator, and views</a></li><li><a href="script-notes.html">Script notes and project material</a></li><li><a href="settings.html">Settings</a></li><li><a href="table-read.html">Table read and voice packs</a></li><li><a href="title-page-and-revisions.html">Title page, revisions, and locked scene numbers</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="writing.html">Writing and formatting</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="the-phone-remote">The phone remote</h1>
+<p>An iPhone can read the live script, send notes straight into Notes, and send writing, dictation and scene suggestions to the Review inbox on the Mac.</p>
+<p>Tools &gt; Phone Companion… opens the Phone panel.</p>
+<h2 id="connect-at-home-wi-fi">Connect at home (Wi-Fi)</h2>
+<ol>
+<li>Connect the Mac and iPhone to the same Wi-Fi.</li>
+<li>Open Tools &gt; Phone Companion… and check that <strong>Connect through</strong> shows <strong>Home network</strong>. You can skip <strong>Use from anywhere</strong> on the same Wi-Fi.</li>
+<li>Choose Start phone pairing….</li>
+<li>In Cold Open on the iPhone, tap <strong>Pair</strong> at the top left (or swipe left), then tap <strong>Scan code</strong> and point at the QR code on the Mac. Or choose <strong>Copy app pairing code</strong> on the Mac and <strong>Paste a pairing code</strong> on the phone.</li>
+</ol>
+<p>A pairing made this way works only while the iPhone is on the same network as the Mac, which usually means your home Wi-Fi. To keep working after you leave the house, pair through Tailscale instead (next section). That pairing works at home too.</p>
+<p>The link is encrypted automatically. The QR code carries a secret that never crosses the network, and both devices encrypt everything they send with keys made from it. There is no certificate to install and nothing to choose. Keep the QR code and the copied pairing code private: whoever has one can read the script while the pairing lasts.</p>
+<p>A one-off pairing expires after two hours. To reconnect after a restart, save the script first and select <strong>Remember this iPhone</strong> before pairing. Keep the port under Advanced unchanged while the phone is remembered.</p>
+<p>If the iPhone answers a fresh code with &quot;Scan the code in the Mac&#39;s Phone panel&quot;, update Cold Open on the iPhone. An iPhone that an earlier Cold Open remembered over Wi-Fi no longer connects, because that pairing was not encrypted. The Mac lists it with &quot;Pair this iPhone again&quot;: pair it again, then revoke the old entry. Takes still waiting on that iPhone can be sent to the Mac by AirDrop first.</p>
+<h3 id="the-table-read-page-in-safari">The table-read page in Safari</h3>
+<p>The Phone panel can also make a link to a page in Safari that reads the table read aloud and controls the Mac&#39;s. A web page cannot use the encrypted link. Over Tailscale the page is served over HTTPS: choose Copy Safari link. On home Wi-Fi the page is off unless you open Advanced and tick Also make a Safari link (not encrypted) before a one-off pairing. Anyone on that Wi-Fi could then read what the page shows and sends. The iPhone app&#39;s link stays encrypted either way.</p>
+<p>The page keeps working when the script changes on the Mac. Its playback buttons carry on, and a note you send goes through as long as its passage still has the same words. If the words changed, the page keeps your text and asks you to attach it to a passage again.</p>
+<h2 id="connect-from-anywhere-tailscale">Connect from anywhere (Tailscale)</h2>
+<p>Tailscale is a separate app, made by another company, that privately links your own devices over the internet. With it on the Mac and the iPhone, the phone reaches the Mac from a café, a set or another city. You need a Tailscale account; its Personal plan is free (checked November 2026).</p>
+<p>Set this up once, while the iPhone is at the Mac. In the Phone panel, open Use from anywhere. Its list ticks off each step as you finish it, and Check again looks afresh.</p>
+<ol>
+<li><strong>Install Tailscale on the Mac.</strong> Choose Install Tailscale in the panel.</li>
+<li><strong>Sign in.</strong> Open Tailscale on the Mac and sign in, or make an account. Its icon sits in the menu bar.</li>
+<li><strong>Turn on MagicDNS.</strong> Choose Open Tailscale&#39;s DNS page in the panel. On that page, turn on MagicDNS if it is off. It gives the Mac a name the iPhone can find.</li>
+<li><strong>Turn on HTTPS.</strong> On the same page, find HTTPS Certificates and choose Enable HTTPS. Cold Open uses it to encrypt the link. When you pair, Cold Open gets a certificate for the Mac, and certificates are listed in a public record along with the Mac&#39;s Tailscale name. If the name says more than you&#39;d like, such as your full name, rename the Mac on Tailscale&#39;s Machines page before you pair.</li>
+<li><strong>Install Tailscale on the iPhone.</strong> Get it from the App Store and sign in with the same account as the Mac. The iPhone asks to add a VPN configuration; allow it.</li>
+<li><strong>Pair through Tailscale.</strong> In the Phone panel, choose Tailscale under Connect through, tick Remember this iPhone, choose Start phone pairing…, and confirm with Start private-network link. Scan the QR code in Cold Open on the iPhone. If the panel is showing a pairing code and no Connect through, choose Pair another iPhone (or Stop sharing / revoke link, for a one-off pairing) to bring it back. The list ticks this step once the iPhone has connected.</li>
+</ol>
+<p>An iPhone you already paired at home has to be paired again this way, because a home pairing only ever reaches the Mac on its own network. Do it at home, after everything you wrote has reached the Mac: what is still waiting belongs to the old pairing and is not sent through the new one. On the iPhone, tap the tray icon at the top right of the script to open Status and check that nothing says Pending. Then choose Disconnect and pair again, confirm Disconnect, and scan the new code.</p>
+<p>When you leave:</p>
+<ul>
+<li>In the Phone panel, tick Keep this Mac awake while it shares with an iPhone. Leave Cold Open and the paired script open, and Tailscale connected.</li>
+<li>On a MacBook, leave the lid open and the charger in. A closed lid still puts it to sleep, unless the MacBook is connected to a display. The screen can still turn off and lock.</li>
+<li>Keep Tailscale on in the iPhone.</li>
+<li>If the iPhone can&#39;t reach the Mac, what you write waits on the phone and sends when it reaches the Mac again.</li>
+</ul>
+<p>The last, optional item on the list is an iCloud Drive folder. Choose it in the Mac&#39;s Phone panel, then choose the same folder on the iPhone: open Status (the tray icon) and tap Choose iCloud Drive fallback folder. When the iPhone can&#39;t reach the Mac, it saves what you write to that folder. Once iCloud has synced the file to the Mac, it lands in the review inbox.</p>
+<h2 id="notes-and-the-review-inbox">Notes and the Review inbox</h2>
+<p><strong>Notes.</strong> Notes sent from the iPhone do not need a script line and skip review on an editable script: they file straight into Notes, pinned to their passage if you picked one (or unattached if that passage changed). On a read-only script, notes wait in the Review inbox instead.</p>
+<p><strong>Review inbox.</strong> Writing, dictation and scene suggestions arrive in the Review inbox with their attached passage so nothing changes in the script without your review.</p>
+<ol>
+<li>On the iPhone, pick a script line to write or dictate, or send a scene suggestion after the Mac&#39;s current scene or at the end of the script.</li>
+<li>On the Mac, accept each item (Accept draft, Save to Cuts for review, or Accept scene) or remove it (Ignore draft or Discard inbox item).</li>
+<li>If the attached passage changed, place the item at the cursor instead (Insert draft at cursor or Save to Cuts at cursor). If a scene suggestion&#39;s destination scene was removed, pick another scene from the list.</li>
+<li>Accepted and ignored decisions return to the phone when the live link reconnects.</li>
+</ol>
+<p>Items stay in the Review inbox until you accept or discard them, even after sharing stops.</p>
+<p>The native iPhone app saves unfinished writing on the phone. If the app closes before you send, it reopens your text. If pairing ends while you write, copy your text before pairing again.</p>
+<p>Tools &gt; Stop One-Off Phone Link ends a one-off pairing. Remembered iPhones stay connected; to remove one, choose Revoke beside it. The Connect through drop-down at the top of the panel chooses the path: Tailscale, or Home network with its address (and interface name if the Mac has more than one).</p>
+<h2 id="limits-worth-knowing">Limits worth knowing</h2>
+<ul>
+<li>Opening another document ends a one-off link; a remembered iPhone resumes when its script is open again.</li>
+<li>The Safari page on home Wi-Fi is not encrypted. Use the iPhone app, or Tailscale, for anything private.</li>
+<li>Home Wi-Fi pairing needs a current Cold Open on both the Mac and the iPhone.</li>
+</ul>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>
