@@ -24,15 +24,11 @@
 /post-services                         /post-production                       301!
 /post-services/                        /post-production                       301!
 
-# Orlando was dropped (2026-10-07). The Orlando page and every old Orlando address go straight to the
-# Commercial page, in one hop.
-/orlando-commercial-video-production       /commercial-video-production       301!
-/orlando-commercial-video-production/      /commercial-video-production       301!
-/orlando-commercial-video-production.html  /commercial-video-production       301!
-/orlando-video-production              /commercial-video-production           301!
-/orlando-video-production/             /commercial-video-production           301!
-/orlando                               /commercial-video-production           301!
-/orlando/                              /commercial-video-production           301!
+# Older Orlando addresses
+/orlando-video-production              /orlando-commercial-video-production   301!
+/orlando-video-production/             /orlando-commercial-video-production   301!
+/orlando                               /orlando-commercial-video-production   301!
+/orlando/                              /orlando-commercial-video-production   301!
 
 # Repo files that are not site content (only matter if the repo root is the publish folder)
 /README.md          /404.html  404!

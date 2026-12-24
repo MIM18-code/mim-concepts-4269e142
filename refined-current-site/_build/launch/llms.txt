@@ -8,6 +8,7 @@ Primary service areas:
 - Baltimore, MD
 - Washington DC
 - Mid-Atlantic region
+- Orlando, Central Florida and the Southeast (traveling from Baltimore)
 
 Core services:
 - Commercial video production (TV spots, digital ads, branded content)
@@ -28,6 +29,7 @@ Key differentiators:
 - [Corporate video production](https://mindinmotion.tv/corporate-video-production): recruitment, testimonial, training and internal videos
 - [Film production](https://mindinmotion.tv/film-production): feature films, documentaries, narrative work
 - [Post-production](https://mindinmotion.tv/post-production): editing, color grading, VFX, motion graphics
+- [Orlando video production](https://mindinmotion.tv/orlando-commercial-video-production): projects in Orlando, Central Florida and the Southeast
 - [Portfolio](https://mindinmotion.tv/portfolio): selected work
 - [About](https://mindinmotion.tv/about): founders Joshua Land and Victor Fink, company history, feature films
 - [Contact](https://mindinmotion.tv/contact): request a quote; (443) 527-5181
@@ -36,3 +38,10 @@ Key differentiators:
 ## Location
 
 - Baltimore, MD: 3617 Chestnut Ave, Baltimore, MD 21211
+- Phone: (443) 527-5181
+- Hours: Monday to Friday, 10 AM to 7 PM
+- Google Maps: https://g.page/r/Cebm122V_KOAEAE
+
+## Related site
+
+- [MindInMotion Software](https://mindinmotionsoftware.com/): free Mac apps for filmmakers, most of them open source

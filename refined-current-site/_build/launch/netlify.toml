@@ -52,7 +52,6 @@
     X-Robots-Tag = "all"
 
 # .html -> clean-route 301s (Netlify does not support suffix wildcards like /*.html).
-# The old Orlando addresses are in _redirects.
 
 [[redirects]]
   from = "/index.html"
@@ -87,6 +86,12 @@
 [[redirects]]
   from = "/film-production.html"
   to = "/film-production"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/orlando-commercial-video-production.html"
+  to = "/orlando-commercial-video-production"
   status = 301
   force = true
 

@@ -4,7 +4,7 @@ The current mindinmotion.tv layout, rebuilt without Tailwind or React, with Conc
 
 - `ASSESSMENT.md`: the side-by-side of the live site, Squarespace and Concept D, and what the demo keeps, cuts and brings back.
 - `COPY-REVIEW.md`: every copy change from the approved Concept D copy, with the old line, the new line and why.
-- `_build/build.py`: writes all eleven pages (the eight, plus thank-you, privacy policy and 404). Run it from the repo root with `python3 refined-current-site/_build/build.py` (needs Pillow). Copy, work list, logos and slideshows all live in that file. With `--launch <folder>` it writes the launch build instead.
+- `_build/build.py`: writes all twelve pages (the eight, the plain Orlando page, thank-you, privacy policy and 404). Run it from the repo root with `python3 refined-current-site/_build/build.py` (needs Pillow). Copy, work list, logos and slideshows all live in that file. With `--launch <folder>` it writes the launch build instead.
 - `_build/launch/`: the launch build's `netlify.toml`, `_redirects`, `robots.txt`, `llms.txt` and `manifest.json`.
 - `_build/checks/check_copy.py` checks search phrases, response times, portfolio coverage and quote links on the demo or launch build. See [LAUNCH.md](LAUNCH.md) for the local simulator and migration tests.
 - `img/share/` contains JPEG exports of the existing service stills used for shared links. The launch build copies them to `/images/share/`.

@@ -1,6 +1,6 @@
 # Search and tracking changes in the redesign
 
-For Joshua's SEO consultant, to review before anything launches. None of this is live. The redesign is compared with the live site as it stands on 2026-12-11 (the live repo's `main` at `184e528`, which is what mindinmotion.tv serves). Anything not listed stays exactly as it is now.
+For Joshua's SEO consultant, to review before anything launches. None of this is live. The redesign is compared with the live site as it stands on 2026-12-24 (the live repo's `main` at `184e528`, which is what mindinmotion.tv serves). Anything not listed stays exactly as it is now.
 
 There are two builds of the same pages:
 
@@ -8,6 +8,17 @@ There are two builds of the same pages:
 - **The launch build** (`python3 refined-current-site/_build/build.py --launch <folder>`). The same pages with the live site's settings, plus every file Netlify and search engines read. This document describes the launch build. [LAUNCH.md](LAUNCH.md) has the steps and the checks that were run.
 
 The wording on the pages is the live site's, with a short list of exceptions. The line-by-line list is in [COPY-REVIEW.md](COPY-REVIEW.md).
+
+## December 24 changes
+
+- **The Orlando page stays** (see "The Orlando page stays" below). Earlier versions of this document said it would redirect to the Commercial page.
+- **Google Business Profile.** The profile link the live site uses (`g.page/r/Cebm122V_KOAEAE`) opens the Baltimore listing, and the site's address, phone and website match it. New: the business entry in the structured data carries the listing's opening hours (Monday to Friday, 10 AM to 7 PM) and its permanent Google Maps address in `sameAs`. Contact shows the hours and links the street address to the listing, and the footer's Follow list has a "Google" link. If the hours change on the profile, change them in `build.py` too.
+- **A link to mindinmotionsoftware.com**, the company's free Mac apps for filmmakers (Joshua, 2026-12-24): a short section on About with a new H2, "Free Software for Filmmakers", and a footer link on every page. Plain links, opening in a new tab.
+- **Copy pass.** About 20 lines were made plainer. No title, H1 or existing H2 changed, and no tracked phrase fell. The table is in [COPY-REVIEW.md](COPY-REVIEW.md#december-24-2026). Contact's FAQPage data changes with its first and third answers.
+- **About's meta description** loses "film school friends" (they met in a class at Johns Hopkins): "Meet Josh & Victor, college film classmates turned production partners since 2012. Feature films and clients including Johns Hopkins."
+- **Image alt text.** The project stills' alt text now starts with the project's name, as the live site's names it, followed by the description of the picture ("Good Mom MD Excels TV PSA. A woman stands in a dark bathroom at night, lit by cold blue light.").
+- **Privacy policy.** The list of form details now includes "how you heard about us", which the form has always asked. Its "Last updated" date is December 24, 2026.
+- **Two photos traded places.** About now has the on-set photo of the founders, as on live. The homepage has the screening photo.
 
 ## December 11 changes
 
@@ -20,7 +31,7 @@ The wording on the pages is the live site's, with a short list of exceptions. Th
 
 ## Questions for the consultant
 
-Please review these six decisions and the December 11 changes before launch.
+Please review these eight points and the December changes before launch.
 
 1. **Five page titles gain "Baltimore"** (Joshua, 2026-12-03). On live, Commercial, Corporate, Post-Production, Portfolio and Contact don't name the city in the title. The new ones are in the table under "Titles and descriptions". If he chose the live titles on purpose, they go back.
 2. **Service-page intros were edited** (Joshua, 2026-12-03: remove the filler "without hurting keywords"). Slogan lines came out ("not just look good in a conference room", "work we take seriously", "To say we love making films is an understatement", "across the finish line" and the like) and plain statements went in. No tracked phrase fell in frequency between the December 3 and December 11 demos. The table under "Body text" has the counts. Old and new wording, line by line, is in COPY-REVIEW.md.
@@ -28,10 +39,12 @@ Please review these six decisions and the December 11 changes before launch.
 4. **The footer line** on every page is now "Baltimore video production and post-production since 2012." On live it is "Creative Production & Post" on the homepage and two Orlando lines on the inner pages.
 5. **Breadcrumbs and FAQ.** Seven pages carry breadcrumb structured data although no breadcrumb is drawn on the page, and Contact's five questions are FAQ structured data but no longer headings. Google rarely shows FAQ results for sites like this one. His choice: draw a breadcrumb line or drop that data, and make the questions H3s again or leave them.
 6. **Privacy policy and the sitemap.** As on live, the privacy policy is indexable but not in the sitemap. Add it, or mark it noindex?
+7. **CallRail and the Google profile.** Read on 2026-12-24, the site's CallRail script swaps (443) 527-5181, the number the new pages use, so dropping the 407 number doesn't break it. It only swaps for visitors it recognizes as coming from the Google Business Profile, by "google_my" or "google_business" in the referral. Does the website link on the profile carry the tag CallRail looks for, and should other sources, such as Ads, be tracked too?
+8. **The Orlando page.** Is the plain version enough to hold its rankings, and is anything else still pointing at a Florida office: the Orlando Google profiles, directory listings, or Ads targeting?
 
 ## What stays the same
 
-- **Page addresses.** All eight stay: `/`, `/commercial-video-production`, `/corporate-video-production`, `/film-production`, `/post-production`, `/about`, `/portfolio`, `/contact`. So do `/thank-you`, `/privacy-policy` and the 404 page, which now exist in the new design. Canonical tags are unchanged. Internal links use the clean addresses, so none goes through a redirect.
+- **Page addresses.** All nine stay: `/`, `/commercial-video-production`, `/corporate-video-production`, `/film-production`, `/post-production`, `/orlando-commercial-video-production`, `/about`, `/portfolio`, `/contact`. So do `/thank-you`, `/privacy-policy` and the 404 page, which now exist in the new design. Canonical tags are unchanged. Internal links use the clean addresses, so none goes through a redirect.
 - **Tracking.** The launch build puts the live site's own snippets on every page, character for character:
   - The Google tag (GA4 `G-QKX4700C3T` and Google Ads `AW-11297450275`), first thing in `<head>`, as now.
   - The CallRail number swap (`swap.js`, company 848705250), last thing in `<body>`, as now. The phone number is written as on live: `(443) 527-5181` in text and `tel:4435275181` in links. One difference: the privacy policy page now carries CallRail too, because the new header and footer show the phone number there. The swap itself can only be confirmed on the real domain (LAUNCH.md).
@@ -39,26 +52,26 @@ Please review these six decisions and the December 11 changes before launch.
   - Search Console: the live site has no verification tag or file in its pages, so verification is through DNS or the Google tag. Both carry over untouched.
 - **Contact form and conversion.** Same Netlify form name (`contact`), the same field names, the same required fields and the same option values. It posts to `/thank-you`, which fires the Ads conversion. Three small differences: "How did you hear about us?" sits before the message box instead of after it; the project-type label "Testimonial / Case Study" reads "Testimonial" (the value sent, `testimonial`, is the same); and the form sits beside the heading, as Squarespace's did, so it is in the first screen.
 - **New: a second form on the homepage.** The homepage ends with a short quote form (name, email, phone, project), as Squarespace's did. It is a separate Netlify form named `contact-home` and posts to the same `/thank-you` page, so the Ads conversion fires for it too. At launch, check that Netlify's form notifications cover it (a notification set to one form by name won't), and add it anywhere submissions are tracked by form name.
-- **Redirects.** Every redirect the live site answers today still answers the same way, apart from the Orlando ones below: the `.html` to clean-address 301s, the old Squarespace 301s (`/blog`, `/blog/*`, `/our-team`, `/commercial`, `/corporate`, `/film`, `/nonprofit`, `/post-services`, with and without a trailing slash), trailing-slash 301s (`/about/` to `/about`), and `www` and `http` to `https://mindinmotion.tv` (those two are Netlify domain settings, not files).
+- **Redirects.** Every redirect the live site answers today still answers the same way: the `.html` to clean-address 301s, the old Squarespace 301s (`/blog`, `/blog/*`, `/our-team`, `/commercial`, `/corporate`, `/film`, `/nonprofit`, `/post-services`, with and without a trailing slash), trailing-slash 301s (`/about/` to `/about`), and `www` and `http` to `https://mindinmotion.tv` (those two are Netlify domain settings, not files).
 - **robots.txt.** Identical to live, byte for byte.
 - **Picture addresses.** Everything the live site serves under `/images/` is still there at the same address (282 files), so pictures already in Google Images or linked from elsewhere keep working. The new pictures are added beside them.
 - **Security headers.** The live site's own (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, and the rest). The Content-Security-Policy is the live one with the hosts only the old pages used taken out and one added: `https://www.google.com` as a script source, which Google's own guide lists for Ads conversion tags. It was tested in a browser on every page with the real Google tag loaded and its outgoing calls stopped before they were sent: the tag made its Analytics, conversion and remarketing calls and the policy blocked none. The same test with the live site's script rules also blocked nothing, so nothing is wrong on live today.
 
-## The one address change: the Orlando page
+## The Orlando page stays
 
-Joshua dropped Orlando on 2026-10-07, so `/orlando-commercial-video-production` goes away. The launch build does all of this:
+Joshua dropped Orlando on 2026-10-07, then chose on 2026-12-24 to keep a plain Orlando page, so the address keeps its place in search:
 
-- 301 `/orlando-commercial-video-production` (with and without a trailing slash, and its `.html`) to `/commercial-video-production`.
-- The four old Orlando redirects (`/orlando`, `/orlando/`, `/orlando-video-production`, `/orlando-video-production/`) point straight at `/commercial-video-production`, so there are no redirect chains.
-- `sitemap.xml` lists 8 addresses, down from 9, in the live order with the live priorities. Their `lastmod` is the date the site's source last changed, so rebuilding unchanged pages doesn't move it.
-- `llms.txt` has no Orlando (the live file mentions it 8 times, plus the Kissimmee address and the 407 number), and "selected work and case studies" reads "selected work".
+- `/orlando-commercial-video-production` stays at its address, in the new design. Same title, meta description, keywords tag, social tags and H1 ("Orlando Video Production"). The H2 "What We Do in Orlando" and its five H3s stay.
+- It now says the company is based in Baltimore and travels to Florida. The office, the Kissimmee address, the 407 number, the price table, the view count and the sales lines are gone.
+- The structured data was a LocalBusiness at the Kissimmee address. It is now a Service offered by the Baltimore business, with Orlando, Tampa, Central Florida, Florida and the Southeast as the area served, plus breadcrumbs and FAQPage data for the page's three questions.
+- The only links to it are in the footer of every page ("Orlando Video Production"). On live it is in the header, the menu and the footer.
+- All four old Orlando redirects and the `.html` one still point to it, as on live. `sitemap.xml` has the same 9 addresses in the same order.
+- `llms.txt` lists the page and says Orlando, Central Florida and the Southeast are served from Baltimore. The live file's "Baltimore & Orlando" lines, the Kissimmee address and the 407 number are gone, and "selected work and case studies" reads "selected work".
 - `manifest.json`'s description reads "serving Baltimore and the Mid-Atlantic".
-- The (407) 584-8891 number and the Kissimmee address come off the header, footer, contact page, thank-you page, 404 page and structured data.
-- He'll know whether anything else points at Orlando: a Google Business Profile for the Kissimmee address, listings that cite it, a CallRail number for 407, or Ads targeting.
 
 ## Titles and descriptions
 
-Of the eight main page titles, only About stays the same. Five gain Baltimore. Home and Film drop Orlando. The homepage description also reflects the 24-hour reply policy.
+Of the nine main page titles, About and Orlando stay the same. Five gain Baltimore. Home and Film drop Orlando. The homepage description also reflects the 24-hour reply policy.
 
 | Page | Title | Meta description | Social (og) title and description |
 |---|---|---|---|
@@ -67,7 +80,7 @@ Of the eight main page titles, only About stays the same. Five gain Baltimore. H
 | Corporate | "Corporate Video Production \| MindInMotion" becomes "Corporate Video Production Baltimore \| MindInMotion" | Drops "& Orlando" | Title as the page title. Description drops Orlando and "Elevate your brand." |
 | Film | "Film Production Baltimore & Orlando \| MindInMotion" becomes "Film Production Baltimore \| MindInMotion" | "6 features screened at festivals worldwide" becomes "Our features have screened at festivals worldwide"; drops "& Orlando" | Title as the page title; description "6 feature films" becomes "Feature films" |
 | Post-Production | "Post-Production Services \| MindInMotion" becomes "Post-Production Services Baltimore \| MindInMotion" | Drops "& Orlando" | Title as the page title. Description drops "Where the magic actually happens." |
-| About | Same | "6 feature films, 100+ clients including Johns Hopkins. Let's create together." becomes "Feature films and clients including Johns Hopkins." | Title drops "& Orlando" |
+| About | Same | "6 feature films, 100+ clients including Johns Hopkins. Let's create together." becomes "Feature films and clients including Johns Hopkins." The first sentence changed on 2026-12-24 (above). | Title drops "& Orlando" |
 | Portfolio | "Our Work \| MindInMotion Video Production" becomes "Our Work \| Baltimore Video Production \| MindInMotion" | Drops "See what we can create for you." | Title as the page title |
 | Contact | "Contact Us \| MindInMotion Video Production" becomes "Contact Us \| Baltimore Video Production \| MindInMotion" | Drops "Orlando," | Same |
 | Thank-you, Privacy, 404 | Same | Same (none) | Same (none) |
@@ -137,7 +150,7 @@ Run `python3 refined-current-site/_build/checks/check_copy.py` from the repo roo
 - **Five videos removed from the site (Victor, confirmed by Joshua, 2026-11-02).** Johns Hopkins AAP 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships and FIVES Heart & Thunder are off Portfolio and the service pages. None of them was in the structured-data video list, so that list is unchanged.
 - **Homepage services.** The sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." is cut (Victor, 2026-10-15). The H2 "Full-Service Production" stays. Three of the four service descriptions change by a few words so they carry the page's phrases ("TV commercials, PSAs, and social media ads", "Corporate videos for recruitment, training, testimonials, and internal communications", "Video editing, color grading, and VFX"). The About paragraph now says "a video production company".
 - **Footer line.** "Baltimore video production and post-production since 2012." on every page (question 4 at the top).
-- **Removed site-wide.** Orlando, the stats row (100+ clients, 1.8M+ video views, 6 feature films) and the feature-film counts.
+- **Removed site-wide.** Orlando outside its own page and the footer link, the stats row (100+ clients, 1.8M+ video views, 6 feature films) and the feature-film counts.
 - **Added.** The client logo wall, a client testimonial on Commercial, Corporate, Film and About (verbatim from the homepage), and the phone number in every closing section, where CallRail can swap it.
 - **Video links.** Each video still is a normal link to the video on Vimeo or YouTube (`vimeo.com/ID`, `youtu.be/ID`), as on the live service pages, so crawlers can follow them. A click plays the video in the page.
 - **Privacy policy.** The live text, with two changes: "contact form" reads "contact forms" (there are two now), and the sentence about embedded video says the homepage and the Commercial, Corporate and Film pages load a muted background video when the page opens (the live policy says video companies receive data only when a visitor plays a video, which was already not true of the homepage). The "Last updated" date changes.
@@ -152,12 +165,13 @@ Speed. The pages no longer load the 195 KB app script or the Tailwind stylesheet
 
 ## Structured data (JSON-LD)
 
-On the eight main pages. Thank-you, privacy policy and 404 have none, as live.
+On the nine main pages. Thank-you, privacy policy and 404 have none, as live.
 
 - **Business.** Same name, Baltimore address, phone, email and founding year, and the same ID (`https://mindinmotion.tv/#organization`). The type is LocalBusiness and ProfessionalService. Changes from live:
-  - The Kissimmee address, the 407 number and the Orlando and Florida service areas are removed.
+  - The Kissimmee address and the 407 number are removed. The Orlando and Florida service areas move from the business entry to the Orlando page's own Service entry.
+  - The opening hours and the Google Maps address of the listing are added (2026-12-24).
   - The map link and map coordinates move from the homepage's separate Baltimore location entry (`#baltimore`, now gone) into the business entry.
-  - Both founders are listed with their IMDb pages, so the two IMDb links move from the business's `sameAs` to the founders. The five social profiles stay in `sameAs`.
+  - Both founders are listed with their IMDb pages, so the two IMDb links move from the business's `sameAs` to the founders. The five social profiles stay in `sameAs`, with the Google Maps listing added.
   - `image` is the share picture (`og-share.jpg`); on live it is the logo. `logo` is unchanged.
   - `telephone` is one number, not a list of two.
   - The business entry is the same on every page. On live, the service pages and Contact each give the business a page-specific description. That text now sits on each page's own entries (next two lines).

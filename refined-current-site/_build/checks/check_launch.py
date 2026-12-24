@@ -20,7 +20,7 @@ LAUNCH, LIVE, BASE = sys.argv[1], sys.argv[2], sys.argv[3].rstrip('/')
 if not re.fullmatch(r'http://127\.0\.0\.1:[0-9]+', BASE):
     sys.exit('Use http://127.0.0.1:PORT for the local simulator. This check includes a test POST.')
 PAGES = ['index', 'commercial-video-production', 'corporate-video-production', 'film-production', 'post-production',
-         'about', 'portfolio', 'contact', 'thank-you', 'privacy-policy', '404']
+         'orlando-commercial-video-production', 'about', 'portfolio', 'contact', 'thank-you', 'privacy-policy', '404']
 ORIGIN = 'https://mindinmotion.tv'
 bad = []
 
@@ -188,6 +188,7 @@ def get(path, method='GET'):
     return int(code), loc.replace(BASE, '')
 
 C = '/commercial-video-production'
+O = '/orlando-commercial-video-production'
 expect = {
     '/': (200, ''), '/about': (200, ''), '/portfolio': (200, ''), C: (200, ''), '/corporate-video-production': (200, ''),
     '/film-production': (200, ''), '/post-production': (200, ''), '/contact': (200, ''), '/thank-you': (200, ''),
@@ -198,9 +199,8 @@ expect = {
     '/portfolio.html': (301, '/portfolio'), '/commercial-video-production.html': (301, C),
     '/corporate-video-production.html': (301, '/corporate-video-production'), '/film-production.html': (301, '/film-production'),
     '/post-production.html': (301, '/post-production'), '/privacy-policy.html': (301, '/privacy-policy'), '/thank-you.html': (301, '/thank-you'),
-    '/orlando': (301, C), '/orlando/': (301, C), '/orlando-video-production': (301, C), '/orlando-video-production/': (301, C),
-    '/orlando-commercial-video-production': (301, C), '/orlando-commercial-video-production/': (301, C),
-    '/orlando-commercial-video-production.html': (301, C),
+    O: (200, ''), O + '/': (301, O), O + '.html': (301, O),
+    '/orlando': (301, O), '/orlando/': (301, O), '/orlando-video-production': (301, O), '/orlando-video-production/': (301, O),
     '/blog': (301, '/post-production'), '/blog/x': (301, '/post-production'),
     '/blog/how-to-start-up-your-own-post-production-companies': (301, '/post-production'),
     '/our-team': (301, '/about'), '/our-team/': (301, '/about'), '/commercial': (301, C), '/commercial/': (301, C),
@@ -226,21 +226,25 @@ missing = [i for i in sorted(live_imgs) if not os.path.isfile(f'{LAUNCH}/images/
 note(not missing, f'{len(live_imgs)} image paths referenced by the live site: {len(missing)} missing from the launch build {missing[:5]}')
 
 print('== sitemap, robots, llms, manifest')
+# The Orlando page stays, but there is no Florida office (Joshua, 2026-12-24).
+FLORIDA_OFFICE = ('kissimmee', 'bonfire beach', '34746', '584-8891', '4075848891', 'baltimore and orlando', 'baltimore &amp; orlando', 'baltimore & orlando')
 sm = open(f'{LAUNCH}/sitemap.xml').read()
 locs = re.findall(r'<loc>(.*?)</loc>', sm)
 live_locs = re.findall(r'<loc>(.*?)</loc>', open(f'{LIVE}/sitemap.xml').read())
-note(locs == [l for l in live_locs if 'orlando' not in l], f'sitemap: the live list minus Orlando, same order ({len(locs)} addresses)')
+note(locs == live_locs, f'sitemap: the live list, same order ({len(locs)} addresses)')
 note(open(f'{LAUNCH}/robots.txt').read() == open(f'{LIVE}/robots.txt').read(), 'robots.txt identical to live')
 for f in ('llms.txt', 'manifest.json', 'sitemap.xml', '_redirects', 'netlify.toml'):
     t = open(f'{LAUNCH}/{f}').read().lower()
-    left = [w for w in ('orlando', 'kissimmee', '407', 'florida', 'case stud') if w in t and not (f in ('_redirects', 'netlify.toml') and w == 'orlando')]
-    note(not left, f'{f}: no Orlando leftovers {left}')
+    left = [w for w in FLORIDA_OFFICE + ('case stud',) if w in t]
+    note(not left, f'{f}: no Florida office or "case study" {left}')
 json.load(open(f'{LAUNCH}/manifest.json'))
 for p in PAGES:
     t = open(f'{LAUNCH}/{p}.html').read()
     vis = re.sub(r'<script.*?</script>|<style.*?</style>|<[^>]+>', ' ', t, flags=re.S).lower()
-    left = [w for w in ('orlando', 'kissimmee', '(407)', 'case stud') if w in vis]
-    note(not left, f'{p}: no Orlando or "case study" in visible text {left}')
+    left = [w for w in FLORIDA_OFFICE if w in t.lower()] + [w for w in ('case stud',) if w in vis]
+    note(not left, f'{p}: no Florida office or "case study" {left}')
+    page_links = re.findall(r'<a [^>]*href="' + O + '"', t)
+    note(len(page_links) == 1 and page_links[0] in t.split('<footer', 1)[1], f'{p}: the Orlando page is linked once, from the footer')
     for m in re.findall(r'<script type="application/ld\+json">(.*?)</script>', t, re.S):
         json.loads(m)
 
