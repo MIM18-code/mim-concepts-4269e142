@@ -66,6 +66,8 @@ Neon suggestions not taken:
 | "Get Your Free Quote" becomes "Get a Quote" | Button and form labels stay as on live |
 | Name Frame.io as the review tool | Not confirmed as the one clients use |
 
+Layout only, later on December 24: the feature films run newest first (Incubation, Ape Canyon, Bad Witch, I Like Me, Lotus Eyes) on Film and About, two then three, so no row ends in a gap; the three music videos share one row. On phones, Portfolio's All Work is two a row with titles only, like the Film page (the credit lines stay on larger screens and in the page). The client logos are larger and evened out. No wording changes.
+
 ## December 11, 2026
 
 A client gets a reply within 24 hours. Pricing follows agreement on the scope. The form fields, submit buttons and delivery addresses stay the same. Search changes are in [SEO-CHANGES.md](SEO-CHANGES.md).
@@ -286,7 +288,7 @@ Small fixes made while getting the demo ready to launch. Most are spelling and c
 | Privacy policy: "through our contact form"; "when you play a video"; "← Back to Home" link | "through our contact forms"; says the banner videos load when the page opens; no back link | Two forms now; the old sentence wasn't true of the banner videos; no arrows. Everything else is the live policy word for word. |
 | Sydney B. and LUNG FORCE thumbnails with blurred side bars and a white frame | The same pictures cropped to the picture | They were the only stills with borders |
 
-About's "Our Feature Films" run in release order (Lotus Eyes, I Like Me, Bad Witch, Ape Canyon, Incubation). The live page has Ape Canyon before Bad Witch; both are 2021.
+(Changed December 24, 2026: now newest first.) About's "Our Feature Films" run in release order (Lotus Eyes, I Like Me, Bad Witch, Ape Canyon, Incubation). The live page has Ape Canyon before Bad Witch; both are 2021.
 
 ## Copy pass, 2026-12-03
 

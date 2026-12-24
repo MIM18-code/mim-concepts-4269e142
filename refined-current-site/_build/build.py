@@ -97,7 +97,7 @@ def dims(src):
 SIZES = {
     'tile': '(min-width: 1440px) 636px, (min-width: 621px) 46vw, calc(100vw - 40px)',    # work grids: two a row, one on phones
     'pair': '(min-width: 1440px) 636px, 46vw',                                           # Film page: two a row at every width
-    'third': '(min-width: 1440px) 405px, (min-width: 901px) 30vw, 46vw',                 # About's films: three a row, two on phones
+    'third': '(min-width: 1440px) 405px, (min-width: 621px) 30vw, 46vw',                 # film rows of three, two on phones
     'half': '(min-width: 1440px) 636px, (min-width: 901px) 46vw, calc(100vw - 40px)',    # a picture beside text
     # a picture beside text that is stretched to the text's height and cropped, so it is drawn wider than its column
     'tall': '(min-width: 1440px) 940px, (min-width: 901px) 92vw, calc(100vw - 40px)',
@@ -172,16 +172,16 @@ BONE = (255, 255, 255)  # logo colour: plain white, same as the text
 CLIENTS = [
     # (key, name, source file, mode, display height). Sources: ../assets/img/ for the logos the live site
     # already had; img/logos-src/ for ones fetched from each organization's own site (see SOURCES.md there).
-    ('johns-hopkins', 'Johns Hopkins University', A + 'logo-johns-hopkins.png', 'sil', 32),
-    ('usm', 'University System of Maryland', L + 'logos-src/usm.png', 'sil', 36),
-    ('msde', 'Maryland State Department of Education', L + 'logos-src/msde.png', 'lum', 36),
-    ('american-lung', 'American Lung Association', A + 'logo-american-lung.png', 'sil', 40),
-    ('interpublic', 'Interpublic Group', A + 'logo-interpublic.png', 'sil', 30),
-    ('aacpd', 'Anne Arundel County Police Department', A + 'logo-aacpd.png', 'badge', 60),
-    ('infinite-legacy', 'Infinite Legacy', A + 'logo-infinite-legacy.png', 'sil', 44),
-    ('packard', 'The Packard Center for ALS Research', A + 'logo-packard-center.png', 'sil', 44),
-    ('pearlstone', 'Pearlstone', L + 'logos-src/pearlstone.png', 'sil', 40),
-    ('rising-tide', 'Rising Tide Innovation Center', L + 'logos-src/rising-tide.png', 'sil', 36),
+    ('johns-hopkins', 'Johns Hopkins University', A + 'logo-johns-hopkins.png', 'sil', 36),
+    ('usm', 'University System of Maryland', L + 'logos-src/usm.png', 'sil', 40),
+    ('msde', 'Maryland State Department of Education', L + 'logos-src/msde.png', 'lum', 44),
+    ('american-lung', 'American Lung Association', A + 'logo-american-lung.png', 'sil', 50),
+    ('interpublic', 'Interpublic Group', A + 'logo-interpublic.png', 'sil', 28),
+    ('aacpd', 'Anne Arundel County Police Department', A + 'logo-aacpd.png', 'badge', 68),
+    ('infinite-legacy', 'Infinite Legacy', A + 'logo-infinite-legacy.png', 'sil', 54),
+    ('packard', 'The Packard Center for ALS Research', A + 'logo-packard-center.png', 'sil', 60),
+    ('pearlstone', 'Pearlstone', L + 'logos-src/pearlstone.png', 'sil', 50),
+    ('rising-tide', 'Rising Tide Innovation Center', L + 'logos-src/rising-tide.png', 'sil', 46),
 ]
 
 
@@ -227,7 +227,7 @@ def make_logo(key, src, mode, height):
     bbox = res.getbbox()
     if bbox:
         res = res.crop(bbox)
-    if res.height > height * 2:      # the sources run to 2300 pixels wide; the wall shows them 30 to 60 pixels high
+    if res.height > height * 2:      # the sources run to 2300 pixels wide; the wall shows them 28 to 68 pixels high
         res = res.resize((round(res.width * height * 2 / res.height), height * 2), Image.LANCZOS)
     res.save(out, optimize=True)
     return L + 'logos/%s.png' % key
@@ -347,6 +347,16 @@ def credit(cr):
     return ', '.join('<span class="nw">%s</span>' % e(x) for x in parts)
 
 
+def fill_grid(n):
+    """Class and picture sizes for a group of n films, so no row ends in a gap: five run two then three, three run
+    in one row. On phones both open with one full-width still, then pairs."""
+    if n == 5:
+        return ' g5', ['tile', 'pair'] + ['third'] * 3
+    if n == 3:
+        return ' g1x3', ['tile'] + ['third'] * 2
+    return '', ['pair'] * n
+
+
 def tile(key, all_set=None, meta=True, title=None, cr=None, sizes='tile', desc=None):
     w = dict(W[key], title=title) if title else W[key]
     if cr:
@@ -370,14 +380,14 @@ def tile(key, all_set=None, meta=True, title=None, cr=None, sizes='tile', desc=N
         </li>''' % (attrs, frame(w, sizes=sizes), e(w['title']), m)
 
 
-def work_grid(keys, gid, all_keys=None, filters=None, cols='', foot=None, meta=True, titles=None, descs=None):
+def work_grid(keys, gid, all_keys=None, filters=None, cols='', foot=None, meta=True, titles=None, descs=None, sizes='tile'):
     """A grid of work. With filters, every tile is in the page and the buttons show and hide them."""
     bar = ''
     if filters:
         btns = ''.join('<button type="button" data-cat="%s" aria-pressed="%s">%s</button>' % (c, 'true' if c == 'all' else 'false', t)
                        for c, t in filters)
         bar = '<div class="filters ui" data-filters="%s" role="group" aria-label="Filter the work">%s</div><p class="vh filter-status" role="status"></p>' % (gid, btns)
-    tiles = ''.join(tile(k, all_set=set(all_keys) if all_keys else None, meta=meta, title=(titles or {}).get(k), desc=(descs or {}).get(k)) for k in keys)
+    tiles = ''.join(tile(k, all_set=set(all_keys) if all_keys else None, meta=meta, title=(titles or {}).get(k), desc=(descs or {}).get(k), sizes=sizes) for k in keys)
     f = '<div class="grid-foot">%s</div>' % foot if foot else ''
     return '%s<ul class="grid%s" id="%s">%s\n      </ul>%s' % (bar, ' ' + cols if cols else '', gid, tiles, f)
 
@@ -1194,8 +1204,8 @@ PAGES.append(dict(
 
 # ---------------------------------------------------------------- film
 FILM_GROUPS = [
-    ('Feature films', [('lotus', 'Lotus Eyes'), ('ilikeme', 'I Like Me'), ('badwitch', 'Bad Witch'),
-                       ('ape', 'Ape Canyon'), ('incubation', 'Incubation (teaser)')]),
+    ('Feature films', [('incubation', 'Incubation (teaser)'), ('ape', 'Ape Canyon'), ('badwitch', 'Bad Witch'),
+                       ('ilikeme', 'I Like Me'), ('lotus', 'Lotus Eyes')]),   # newest first
     ('Short films', [('farmhouse', 'The Farmhouse'), ('hiking', "Don't Go Hiking")]),
     ('Music videos', [('ghost', 'Juliet Lloyd - Ghost Light'), ('cyw', 'Juliet Lloyd - Call Your Wife'),
                       ('lovers', 'FIVES - Lovers in Lullaby')]),
@@ -1207,7 +1217,8 @@ def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=Fa
     for gname, rows in FILM_GROUPS:
         group_id = gname.lower().replace(' ', '-')
         tiles = []
-        for key, t in rows:
+        cols, sizes = fill_grid(len(rows))
+        for (key, t), size in zip(rows, sizes):
             w = W[key]
             tiles.append('''
           <li class="tile">
@@ -1215,13 +1226,13 @@ def films_sec(hid='h-films', h2='Feature films, shorts and music videos', alt=Fa
             <div class="tile-cap">
               <h4 class="tile-t">%s</h4>
             </div>
-          </li>''' % (frame(w, sizes='pair'), t))
+          </li>''' % (frame(w, sizes=size), t))
         groups.append('''
       <div class="film-group">
         <h3 id="%s">%s</h3>
-        <ul class="grid">%s
+        <ul class="grid%s">%s
         </ul>
-      </div>''' % (group_id, gname, ''.join(tiles)))
+      </div>''' % (group_id, gname, cols, ''.join(tiles)))
     return f'''
   <section class="sec{' alt' if alt else ''}" id="films" aria-labelledby="{hid}">
     <div class="wrap">
@@ -1379,9 +1390,9 @@ PAGES.append(dict(
     ])))
 
 # ---------------------------------------------------------------- about
-# Five features in release order. The Summer Before counts but isn't shown (Joshua, 2026-10-15).
-ABOUT_FILMS = [('lotus', 'Lotus Eyes', '2016'), ('ilikeme', 'I Like Me', '2018'), ('badwitch', 'Bad Witch', '2021'),
-               ('ape', 'Ape Canyon', '2021'), ('incubation', 'Incubation', 'Now screening at festivals')]
+# Five features, newest first. The Summer Before counts but isn't shown (Joshua, 2026-10-15).
+ABOUT_FILMS = [('incubation', 'Incubation', 'Now screening at festivals'), ('ape', 'Ape Canyon', '2021'),
+               ('badwitch', 'Bad Witch', '2021'), ('ilikeme', 'I Like Me', '2018'), ('lotus', 'Lotus Eyes', '2016')]
 POSTERS = [('still-lotus-eyes.webp', 'Lotus Eyes feature film — two leads against an industrial skyline', 'Lotus Eyes', 'Feature'),
            ('poster-i-like-me.webp', 'I Like Me feature film poster', 'I Like Me', 'Feature'),
            ('poster-ape-canyon.webp', 'Ape Canyon feature film poster', 'Ape Canyon', 'Feature'),
@@ -1452,7 +1463,7 @@ ABOUT_BODY = ''.join([
   <section class="sec" aria-labelledby="h-features">
     <div class="wrap">
       <div class="sec-head"><h2 id="h-features" class="h2">Our Feature Films</h2><p class="lede">Most are on the major VOD platforms.</p></div>
-      <ul class="grid g3">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k], sizes='third'), t, y) for k, t, y in ABOUT_FILMS)}
+      <ul class="grid{fill_grid(len(ABOUT_FILMS))[0]}">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k], sizes=size), t, y) for (k, t, y), size in zip(ABOUT_FILMS, fill_grid(len(ABOUT_FILMS))[1]))}
       </ul>
       <p class="grid-foot"><a class="text-link" href="film-production.html#short-films">Short films and music videos</a>
         <a class="text-link" href="commercial-video-production.html#h-work">Commercials</a></p>
@@ -1516,7 +1527,7 @@ PAGES.append(dict(
         grid_sec('Featured Projects', 'h-cases', None,
                  work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES), legacy_id='featured-projects'),
         grid_sec('All Work', 'h-all', None,
-                 work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS), legacy_id='portfolio-grid'),
+                 work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS, cols='two', sizes='pair'), legacy_id='portfolio-grid'),
         closing(btn='Start Your Project'),
     ])))
 
