@@ -105,8 +105,9 @@ main > :last-child { padding-bottom: var(--sec); }
 .text-link:hover { text-decoration-color: var(--bone); }
 
 /* ---------- header ---------- */
-.hdr { position: sticky; top: 0; z-index: 40; height: var(--hdr); background: var(--ink); border-bottom: 1px solid var(--line); }
-.hdr.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; transition: background-color .25s ease, border-color .25s ease; }
+.hdr { position: sticky; top: 0; z-index: 40; height: var(--hdr); background: var(--ink); border-bottom: 1px solid var(--line); transition: transform .4s var(--ease); }
+.hdr.away { transform: translateY(-101%); }   /* slips off going down the page, back as soon as the visitor scrolls up (site.js) */
+.hdr.over { position: fixed; left: 0; right: 0; background: transparent; border-bottom-color: transparent; transition: transform .4s var(--ease), background-color .25s ease, border-color .25s ease; }
 .hdr.over.scrolled { background: var(--ink); border-bottom-color: var(--line); }
 .hdr.over:not(.scrolled) .nav a, .hdr.over:not(.scrolled) .nav .dd-btn, .hdr.over:not(.scrolled) .hdr-tel { color: var(--bone); text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
 .hdr .wrap { height: 100%; display: flex; align-items: center; gap: 32px; }
@@ -508,6 +509,42 @@ main > :last-child { padding-bottom: var(--sec); }
 @supports (width: 1cqh) {
   .player-frame { container-type: size; }
   .player-frame iframe { width: min(100%, 177.7778cqh); height: auto; aspect-ratio: 16 / 9; margin: auto; }
+}
+
+/* ---------- moving down the page ---------- */
+/* Tied to the scroll itself rather than set off by it, so everything follows the visitor's hand and stops when they stop
+   (Joshua, 2026-12-23: moving through the page didn't feel premium). The pictures move; the words hold still. Only
+   opacity, scale and translate change, which the browser can run without redrawing the page.
+   Browsers without scroll timelines get the simple fade in site.js. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes arrive { from { opacity: 0; } }
+    @keyframes settle { from { scale: 1.12; } }
+    @keyframes widen { from { scale: .86; } }
+    @keyframes hold-back { to { translate: 0 38%; opacity: .55; } }
+    @keyframes leave { to { opacity: 0; } }
+
+    /* a still comes up out of black as its frame rises into view, a touch enlarged, and settles to the full picture */
+    .tile-frame, .svc a.svc-img, .bio-photo { view-timeline: --still; animation: arrive linear both; animation-timeline: --still; animation-range: entry 0% entry 60%; }
+    .tile-frame img, .svc-img img, .bio-photo img { animation: settle ease-out both; animation-timeline: --still; animation-range: cover 0% cover 42%; }
+    .split figure img { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+
+    /* the slideshow starts about as wide as the column and opens out to the edges of the screen */
+    .show { view-timeline: --show; animation: widen ease-out both; animation-timeline: --show; animation-range: cover 0% cover 50%; }
+    .show-stage img { animation: settle ease-out both; animation-timeline: --show; animation-range: cover 0% cover 50%; }
+
+    /* the opening picture lags behind the page and dims, so the page seems to slide up over it */
+    .hero, .phero { view-timeline: --banner; }
+    .hero-media { overflow: hidden; }   /* the YouTube reels' title bar sits just above the frame: keep it cut off as the frame moves */
+    .hero > .hero-media, .phero:not(.svc) > img { animation: hold-back linear both; animation-timeline: --banner; animation-range: exit 0% exit 100%; }
+    .hero > .hero-body, .phero:not(.svc, .bare) > .wrap { animation: leave linear both; animation-timeline: --banner; animation-range: exit 18% exit 58%; }
+    /* the service banners start under the menu bar, so they wait until it has slipped away; on phones their heading
+       sits below the picture and nothing overlaps */
+    @media (min-width: 761px) and (orientation: landscape) and (min-height: 501px) {
+      .phero.svc > .hero-media, .phero.svc > img { animation: hold-back linear both; animation-timeline: --banner; animation-range: exit 16% exit 100%; }
+      .phero.svc > .wrap { animation: leave linear both; animation-timeline: --banner; animation-range: exit 20% exit 60%; }
+    }
+  }
 }
 
 /* ---------- between pages ---------- */
