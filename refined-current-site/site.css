@@ -31,6 +31,11 @@
   --max: 1440px;   /* 1360 originally; Victor asked for a little wider (2026-10-15), 1600 read too wide (Joshua, 2026-10-20) */
   --hdr: 72px;
   --sec: clamp(64px, 7.5vw, 112px);
+
+  /* Motion (Joshua, 2026-12-23): short and quiet. One easing curve, slow only on the pictures. */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --quick: .2s;
+  --slow: .7s;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -89,13 +94,14 @@ main > :last-child { padding-bottom: var(--sec); }
   font-size: var(--t-s); font-weight: 400; letter-spacing: -.005em;
   color: var(--bone); background: transparent; border: 1px solid var(--line-2);
   text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition: background-color var(--quick) ease, border-color var(--quick) ease, color var(--quick) ease, transform var(--quick) var(--ease);
 }
+.btn:active { transform: scale(.98); }
 .btn:hover { border-color: var(--bone); background: rgba(255, 255, 255, .06); }
 .btn-solid { background: var(--bone); color: var(--ink); border-color: var(--bone); }
-.btn-solid:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.btn-solid:hover { background: #cfcfcf; border-color: #cfcfcf; color: var(--ink); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.text-link { font-size: var(--t-s); font-weight: 700; text-decoration: underline; text-decoration-color: var(--line-2); }
+.text-link { font-size: var(--t-s); font-weight: 700; text-decoration: underline; text-decoration-color: var(--line-2); transition: text-decoration-color var(--quick) ease; }
 .text-link:hover { text-decoration-color: var(--bone); }
 
 /* ---------- header ---------- */
@@ -109,23 +115,28 @@ main > :last-child { padding-bottom: var(--sec); }
 .brand img { width: 30px; height: 30px; }
 .nav { display: flex; align-items: center; gap: 28px; font-size: var(--t-s); }
 .nav > li { position: relative; }
-.nav a, .nav .dd-btn { color: var(--bone-2); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.nav a, .nav .dd-btn { color: var(--bone-2); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; transition: color var(--quick) ease; }
 .nav a:hover, .nav .dd-btn:hover, .nav a[aria-current="page"], .nav .cur > .dd-btn { color: var(--bone); }
 .nav a[aria-current="page"], .nav .cur > .dd-btn { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: .5em; }
 .dd-btn svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .2s; }
 .dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.dd-menu { position: absolute; top: calc(100% + 6px); left: -18px; min-width: 240px; padding: 8px 0; background: var(--ink-2); border: 1px solid var(--line); display: none; }
-.dd-menu.open { display: block; }
+.dd-menu { position: absolute; top: calc(100% + 6px); left: -18px; min-width: 240px; padding: 8px 0; background: var(--ink-2); border: 1px solid var(--line);
+  visibility: hidden; opacity: 0; transform: translateY(-6px); transition: opacity .18s ease, transform .18s var(--ease), visibility 0s .18s; }
+.dd-menu::before { content: ''; position: absolute; inset: -8px 0 100%; }   /* bridges the gap under the button, so the menu stays open as the mouse moves down to it */
+.dd-menu.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
 .dd-menu a { display: flex; padding: 0 18px; min-height: 44px; color: var(--bone-2); }
 .dd-menu a:hover { background: rgba(255, 255, 255, .06); color: var(--bone); }
-.hdr-tel { font-size: var(--t-s); color: var(--bone-2); text-decoration: none; white-space: nowrap; }
+.hdr-tel { font-size: var(--t-s); color: var(--bone-2); text-decoration: none; white-space: nowrap; transition: color var(--quick) ease; }
 .hdr-tel:hover { color: var(--bone); }
 .hdr .btn { min-height: 40px; padding: 0 16px; }
 .menu-btn { display: none; font-size: var(--t-s); font-weight: 700; min-height: 44px; padding: 0 4px; margin-left: auto; }
 
 /* mobile menu */
-.mnav { position: fixed; inset: 0; z-index: 60; background: var(--ink); display: none; flex-direction: column; overflow-y: auto; }
-.mnav.open { display: flex; }
+.mnav { position: fixed; inset: 0; z-index: 60; background: var(--ink); display: flex; flex-direction: column; overflow-y: auto;
+  visibility: hidden; opacity: 0; transition: opacity .22s ease, visibility 0s .22s; }
+.mnav.open { visibility: visible; opacity: 1; transition-delay: 0s; }
+.mnav > ul, .mnav-foot { transform: translateY(10px); transition: transform .35s var(--ease); }
+.mnav.open > ul, .mnav.open .mnav-foot { transform: none; }
 .mnav-top { height: var(--hdr); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--gut); border-bottom: 1px solid var(--line); }
 .mnav-top button { font-size: var(--t-s); font-weight: 700; min-height: 44px; min-width: 44px; padding: 0 8px; margin-right: -8px; }
 .mnav ul { padding: 16px var(--gut) 0; }
@@ -141,7 +152,7 @@ main > :last-child { padding-bottom: var(--sec); }
   .hdr nav, .hdr-tel, .hdr .btn { display: none; }
   .menu-btn { display: inline-flex; align-items: center; }
 }
-@media (min-width: 1081px) { .mnav.open { display: none; } }   /* the phone menu never covers the desktop layout */
+@media (min-width: 1081px) { .mnav { display: none; } }   /* the phone menu never covers the desktop layout */
 
 /* ---------- home hero ---------- */
 .hero { position: relative; min-height: max(620px, 100svh); display: flex; align-items: flex-end; overflow: hidden; background: #000; }
@@ -222,7 +233,7 @@ main > :last-child { padding-bottom: var(--sec); }
 
 /* ---------- work grid: two big stills a row, plain titles ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-left: -6px; margin-bottom: 36px; font-size: var(--t-s); }
-.filters button { min-height: 44px; padding: 0 6px; color: var(--bone-3); border-bottom: 1px solid transparent; }
+.filters button { min-height: 44px; padding: 0 6px; color: var(--bone-3); border-bottom: 1px solid transparent; transition: color var(--quick) ease, border-color var(--quick) ease; }
 .filters button:hover { color: var(--bone); }
 .filters button[aria-pressed="true"] { color: var(--bone); border-bottom-color: var(--bone); }
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 4.5vw, 64px) var(--cgap); }
@@ -241,19 +252,31 @@ main > :last-child { padding-bottom: var(--sec); }
   .two .meta { display: none; }
 }
 .tile[hidden] { display: none; }
-.tile.fade { opacity: 0; transform: translateY(18px); }
-.tile.fade.in { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+#all-grid { transition: opacity .28s ease; }
+#all-grid.swap { opacity: 0; transition-duration: .14s; }   /* the filters fade the grid out, change it, and fade it back */
+.fade { opacity: 0; transform: translateY(18px); }
+.fade.in { opacity: 1; transform: none; transition: opacity .8s ease, transform .8s var(--ease); }
 .tile-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-3); text-align: left; text-decoration: none; }
 .tile-frame img { width: 100%; height: 100%; object-fit: cover; }
 /* play cue: a plain white triangle in the middle of the frame (Victor, 2026-10-15) */
 .cue {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center;
-  color: var(--bone); font-size: var(--t-s); font-weight: 700; opacity: 0; transition: opacity .2s ease;
+  color: var(--bone); font-size: var(--t-s); font-weight: 700; opacity: 0; transition: opacity .25s ease;
   filter: drop-shadow(0 1px 10px rgba(0, 0, 0, .55));
 }
 .cue svg { width: clamp(30px, 3.4vw, 44px); height: auto; aspect-ratio: 10 / 12; fill: currentColor; margin-left: .12em; }
 .cue-txt { height: 34px; padding: 0 12px; background: rgba(0, 0, 0, .72); filter: none; white-space: nowrap; }
 .tile-frame:hover .cue, .tile-frame:focus-visible .cue { opacity: 1; }   /* on hover (Joshua, 2026-10-15) */
+/* Under the mouse a still pushes in 3% and dims a little, so the play mark reads on bright pictures. Not on touch screens,
+   where the hover would stick after a tap. */
+.tile-frame img, .svc-img img { transition: transform var(--slow) var(--ease), filter .35s ease; }
+@media (hover: hover) {
+  .tile-frame:hover img, .svc:has(a:hover) .svc-img img { transform: scale(1.03); }
+  .tile-frame:hover img { filter: brightness(.82); }
+  .cue svg { transform: scale(.88); transition: transform .35s var(--ease); }
+  .tile-frame:hover .cue svg, .tile-frame:focus-visible .cue svg { transform: none; }
+}
+@media (hover: none) { .tile-frame:active img, .svc-img:active img { filter: brightness(.82); } }
 @media (hover: none) { .cue { opacity: 1; } }   /* phones can't hover */
 @media (max-width: 620px) {   /* smaller cue on the small stills */
   .two .cue svg, #films .cue svg { width: 24px; }
@@ -261,8 +284,8 @@ main > :last-child { padding-bottom: var(--sec); }
 }
 .tile-cap { margin-top: 14px; }
 .tile-t { font-size: var(--t-m); line-height: 1.2; letter-spacing: -.025em; }
-.tile-t a { text-decoration: none; }
-.tile-t a:hover { text-decoration: underline; }
+.tile-t a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color var(--quick) ease; }
+.tile-t a:hover { text-decoration-color: currentColor; }
 .tile-cap .meta { margin-top: 6px; }
 .tile-d { margin-top: 8px; font-size: var(--t-s); line-height: 1.5; letter-spacing: 0; color: var(--bone-2); max-width: 34em; }   /* what the project is (Portfolio's featured six) */
 .grid-foot { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
@@ -274,8 +297,8 @@ main > :last-child { padding-bottom: var(--sec); }
 .svc a.svc-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink-3); }
 .svc a.svc-img img { width: 100%; height: 100%; object-fit: cover; }
 .svc h3 { margin-top: 18px; }
-.svc h3 a { text-decoration: none; }
-.svc h3 a:hover { text-decoration: underline; }
+.svc h3 a { text-decoration: underline; text-decoration-color: transparent; transition: text-decoration-color var(--quick) ease; }
+.svc:has(a:hover) h3 a, .svc h3 a:hover { text-decoration-color: currentColor; }
 .svc p { margin-top: 8px; color: var(--bone-2); max-width: 30em; }
 
 /* ---------- slideshow: just the pictures, controls over the corner ---------- */
@@ -291,7 +314,7 @@ main > :last-child { padding-bottom: var(--sec); }
 .show-bar { position: absolute; right: max(var(--gut), (100% - var(--max)) / 2 + var(--gut)); bottom: 16px; z-index: 2; background: rgba(0, 0, 0, .5); }   /* lined up with the column */
 @media (max-width: 620px) { .show-bar { right: 8px; bottom: 8px; } }
 .show-ctl { display: flex; align-items: center; }
-.show-ctl button { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--bone-2); }
+.show-ctl button { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--bone-2); transition: color var(--quick) ease; }
 .show-ctl button:hover { color: var(--bone); }
 .show-ctl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .show-head { padding-top: var(--sec); margin-bottom: clamp(28px, 3vw, 40px); }
@@ -423,6 +446,12 @@ main > :last-child { padding-bottom: var(--sec); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: '+'; font-weight: 400; color: var(--bone-3); }
 .faq details[open] summary::after { content: '\2212'; }
+/* Answers slide open where the browser can animate to an automatic height, and open at once elsewhere. */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq details::details-content { block-size: 0; overflow: clip; opacity: 0; transition-property: block-size, opacity, content-visibility; transition-duration: .3s; transition-timing-function: var(--ease); transition-behavior: allow-discrete; }
+  .faq details[open]::details-content { block-size: auto; opacity: 1; }
+}
 .faq .a { padding: 0 0 24px; color: var(--bone-2); max-width: var(--measure); }
 
 /* ---------- footer: a grey band, as on Squarespace ---------- */
@@ -438,10 +467,11 @@ main > :last-child { padding-bottom: var(--sec); }
 @media (max-width: 359px) { .foot-grid { grid-template-columns: minmax(0, 1fr); } }
 .foot-h { font-size: var(--t-s); font-weight: 700; color: var(--bone); letter-spacing: -.01em; line-height: 1.3; margin-bottom: 14px; }   /* labels, not headings: live has no footer headings */
 .foot li + li { margin-top: 0; }
-.foot a { color: var(--bone-2); text-decoration: none; }
+.foot a { color: var(--bone-2); text-decoration: underline; text-decoration-color: transparent; transition: color var(--quick) ease, text-decoration-color var(--quick) ease; }
+.foot a.brand { text-decoration: none; }
 .foot li a { display: inline-block; padding-block: 4px; }   /* 32px rows: easier to tap */
 .foot-grid ul { margin-top: -4px; }   /* so the first link still lines up with the address beside it */
-.foot a:hover { color: var(--bone); text-decoration: underline; }
+.foot a:hover { color: var(--bone); text-decoration-color: currentColor; }
 .foot address { font-style: normal; color: var(--bone-2); line-height: 1.5; overflow-wrap: anywhere; }
 .foot .brand { margin-bottom: 14px; }
 .foot-tag { color: var(--bone-3); }
@@ -460,14 +490,33 @@ main > :last-child { padding-bottom: var(--sec); }
 @supports (height: 100dvh) { .player { --screen: 100dvh; } }
 .player[open] { display: flex; flex-direction: column; }
 .player::backdrop { background: rgba(0, 0, 0, .92); }
+/* The player fades up over the page and back down. site.js adds .closing and shuts it when the fade is done, because
+   only Chrome can fade a dialog out by itself. */
+.player[open] { animation: player-in .3s var(--ease) backwards; }
+.player[open]::backdrop { animation: fade-in .3s ease backwards; }
+.player.closing { animation: fade-out .18s ease both; }
+.player.closing::backdrop { animation: fade-out .18s ease both; }
+@keyframes player-in { from { opacity: 0; transform: scale(.975); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
 .player-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: var(--t-s); line-height: 1.25; }
 .player-title { overflow-wrap: anywhere; }
 .player-head button { min-height: 44px; padding: 0 4px; font-weight: 700; }
-.player-frame { position: relative; aspect-ratio: 16 / 9; min-height: 0; background: #000; }
-.player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-frame { position: relative; aspect-ratio: 16 / 9; min-height: 0; background: #000 center / cover no-repeat; }   /* site.js puts the project's still here, so there is a picture while the video loads */
+.player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s ease; }
+.player-frame iframe.ready { opacity: 1; }
 @supports (width: 1cqh) {
   .player-frame { container-type: size; }
   .player-frame iframe { width: min(100%, 177.7778cqh); height: auto; aspect-ratio: 16 / 9; margin: auto; }
+}
+
+/* ---------- between pages ---------- */
+/* A short crossfade instead of a hard cut, with the header holding still. Browsers without it change pages as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .hdr { view-transition-name: header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+  ::view-transition-group(header), ::view-transition-old(header), ::view-transition-new(header) { animation-duration: .25s; }
 }
 
 @media (prefers-reduced-motion: reduce) {

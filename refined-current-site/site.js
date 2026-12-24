@@ -17,7 +17,24 @@
   d.querySelectorAll('.dd-btn').forEach(function (btn) {
     var menu = d.getElementById(btn.getAttribute('aria-controls'));
     function set(open) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); menu.classList.toggle('open', open); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); set(btn.getAttribute('aria-expanded') !== 'true'); });
+    /* A mouse opens it by pointing, as well as by clicking. The short wait before it shuts forgives a slip off the edge,
+       and a click just after pointing keeps it open rather than closing what the visitor was reaching for. */
+    var li = btn.parentNode, shut = null, pointed = 0;
+    li.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(shut);
+      if (btn.getAttribute('aria-expanded') !== 'true') { set(true); pointed = Date.now(); }
+    });
+    li.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(shut);
+      shut = setTimeout(function () { if (!menu.contains(d.activeElement)) set(false); }, 180);
+    });
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (e.detail && Date.now() - pointed < 600) return;
+      set(btn.getAttribute('aria-expanded') !== 'true');
+    });
     d.addEventListener('click', function (e) { if (!menu.contains(e.target)) set(false); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
     menu.addEventListener('focusout', function (e) { if (!menu.contains(e.relatedTarget) && e.relatedTarget !== btn) set(false); });
@@ -160,7 +177,7 @@
         fadeIo.unobserve(t);
       });
     }, { rootMargin: '0px 0px -8% 0px' });
-    d.querySelectorAll('.grid > .tile').forEach(function (t) {
+    d.querySelectorAll('.grid > .tile, .svcs > .svc').forEach(function (t) {
       if (t.getBoundingClientRect().top < window.innerHeight) return;
       t.classList.add('fade');
       fadeIo.observe(t);
@@ -182,12 +199,16 @@
     if (y) return 'https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0&modestbranding=1';
     return null;
   }
+  /* fade out, then close; with reduced motion it closes at once */
   function closePlayer() {
-    if (!player || !player.open) return;
-    player.close();
+    if (!player || !player.open || player.classList.contains('closing')) return;
+    if (reduce.matches) { player.close(); return; }
+    player.classList.add('closing');
+    setTimeout(function () { if (player.open) player.close(); }, 180);
   }
   if (player) {
-    player.addEventListener('close', function () { frame.innerHTML = ''; if (lastOpener) lastOpener.focus(); });
+    player.addEventListener('close', function () { player.classList.remove('closing'); frame.innerHTML = ''; frame.style.backgroundImage = ''; if (lastOpener) lastOpener.focus(); });
+    player.addEventListener('cancel', function (e) { if (!reduce.matches && e.cancelable) { e.preventDefault(); closePlayer(); } });   /* Escape */
     player.querySelector('.player-close').addEventListener('click', closePlayer);
     player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
   }
@@ -212,6 +233,12 @@
     f.title = btn.getAttribute('data-title') || 'Video';
     f.allow = 'autoplay; fullscreen; picture-in-picture';
     f.setAttribute('allowfullscreen', '');
+    /* the project's still holds the frame until the video's own player is up */
+    var pic = btn.querySelector('img');
+    frame.style.backgroundImage = pic && pic.currentSrc ? 'url("' + pic.currentSrc + '")' : '';
+    var up = function () { f.classList.add('ready'); };
+    f.addEventListener('load', up);
+    setTimeout(up, 2500);
     frame.appendChild(f);
     player.showModal();
   });
@@ -221,20 +248,28 @@
     var grid = d.getElementById(bar.getAttribute('data-filters'));
     var tiles = [].slice.call(grid.querySelectorAll('.tile'));
     var status = bar.parentNode.querySelector('.filter-status');
+    var swap = null;
     bar.querySelectorAll('button').forEach(function (b) {
       b.addEventListener('click', function () {
         var cat = b.getAttribute('data-cat');
+        if (b.getAttribute('aria-pressed') === 'true') return;
         bar.querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        var shown = 0;
-        tiles.forEach(function (t) {
-          var cats = (t.getAttribute('data-cats') || '').split(' ');
-          var show = cat === 'all' ? t.hasAttribute('data-all') : cats.indexOf(cat) > -1;
-          t.hidden = !show;
-          if (show) shown++;
-        });
-        if (status) status.textContent = shown + ' ' + (shown === 1 ? 'project' : 'projects') + ' shown';
+        clearTimeout(swap);
+        if (reduce.matches) { apply(cat); return; }
+        grid.classList.add('swap');
+        swap = setTimeout(function () { apply(cat); grid.classList.remove('swap'); }, 140);
       });
     });
+    function apply(cat) {
+      var shown = 0;
+      tiles.forEach(function (t) {
+        var cats = (t.getAttribute('data-cats') || '').split(' ');
+        var show = cat === 'all' ? t.hasAttribute('data-all') : cats.indexOf(cat) > -1;
+        t.hidden = !show;
+        if (show) shown++;
+      });
+      if (status) status.textContent = shown + ' ' + (shown === 1 ? 'project' : 'projects') + ' shown';
+    }
   });
 
   /* ----- slideshows: advance on their own every few seconds.
