@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Settings · Cold Open</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Cold Open user guide</a><a href="https://mindinmotionsoftware.com/#cold-open">Get Cold Open</a><a href="https://mindinmotionsoftware.com/downloads/ColdOpen-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="ai.html">The assistant and AI setup</a></li><li><a href="backlot.html">Handoff to Backlot</a></li><li><a href="breakdown.html">Breakdown tagging</a></li><li><a href="co-writing.html">Co-writing</a></li><li><a href="dictation.html">Format Draft and dictation</a></li><li><a href="exports.html">Exports: PDF, FDX, Fountain, Movie Magic, delivery PDFs and actor sides</a></li><li><a href="getting-started.html">Getting started with Cold Open</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="phone.html">The phone remote</a></li><li><a href="reports.html">Reports and sides</a></li><li><a href="scenes-and-views.html">Scenes, the navigator, and views</a></li><li><a href="script-notes.html">Script notes and project material</a></li><li><a aria-current="page" href="settings.html">Settings</a></li><li><a href="table-read.html">Table read and voice packs</a></li><li><a href="title-page-and-revisions.html">Title page, revisions, and locked scene numbers</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="writing.html">Writing and formatting</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="settings">Settings</h1>
+<p>Cold Open &gt; Settings… (<code>⌘,</code>) opens a single window with these panes. A few refer to their own guide page.</p>
+<p><img src="images/settings-appearance.png" alt="Settings, appearance"></p>
+<table>
+<thead>
+<tr>
+<th>Pane</th>
+<th>What it controls</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Appearance</td>
+<td>Match the system, Light, Dark.</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td>Interface text size, control spacing, paper appearance (match theme, white or warm), high-contrast interface, continuous writing view. These are display only and change no page counts or exported typography.</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td>Zoom, writing tips in new scripts and which element follows Return.</td>
+</tr>
+<tr>
+<td>Writing &amp; navigation</td>
+<td>Typewriter mode, native document tabs, focus mode behavior, and the View shortcut reference… button.</td>
+</tr>
+<tr>
+<td>Keyboard shortcuts</td>
+<td>Presets (Default, Final Draft elements, WriterDuet-style elements), per-command remapping, collision warnings, export/import of a map. Bare letter and Option-letter shortcuts are refused so they stay free for typing.</td>
+</tr>
+<tr>
+<td>SmartType lists</td>
+<td>Add or exclude character names, locations, transitions, times of day and cue extensions per project. Save project lists with a <code>.screenplay</code> master.</td>
+</tr>
+<tr>
+<td>Draft history</td>
+<td>Automatic local history for saved native documents (checked once a minute); Browse draft history…</td>
+</tr>
+<tr>
+<td>Autosave</td>
+<td>Off by default. Turn it on to save changes to <code>.screenplay</code> files every 30 seconds. Save the file once first. Cold Open pauses autosave if the file changes outside the app. Recovery copies work even with autosave off.</td>
+</tr>
+<tr>
+<td>Workspace memory</td>
+<td>Return to the last writing position when reopening a saved script; reopen up to 20 saved scripts and window positions at launch. Positions live in this Mac&#39;s settings, never in the file or a cloud.</td>
+</tr>
+<tr>
+<td>Local features</td>
+<td>Table-read voice packs, the Format Draft formatter, speech-helper diagnostics, optional AI provider readiness, clear generated speech cache.</td>
+</tr>
+<tr>
+<td>Formatting models</td>
+<td>The pinned Ollama model Format Draft uses on this Mac (see <a href="dictation.html">Format Draft and dictation</a>).</td>
+</tr>
+<tr>
+<td>Draft formatting</td>
+<td>Auto-format incoming dictation and plain-text paste; preview manual changes; configure the formatter.</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Set up AI… guided setup, provider choice and keys, Advanced local address/model, sentence completion, proofreading checks, Backlot production data (see <a href="ai.html">AI setup</a>).</td>
+</tr>
+<tr>
+<td>Dictation</td>
+<td>Speech engine (Parakeet recommended, Apple speech recognition, Whisper), download or remove the offline Parakeet speech engine, dictation button style, Format with (your selected AI model or only a model on this Mac), model server.</td>
+</tr>
+<tr>
+<td>Printing</td>
+<td>Scene numbers, (CONT&#39;D) behavior, header text, paper, title page, revision marks (see <a href="exports.html">Exports</a>).</td>
+</tr>
+<tr>
+<td>Co-writing</td>
+<td>Your display name and the optional self-hosted relay (see <a href="co-writing.html">Co-writing</a>).</td>
+</tr>
+<tr>
+<td>Workspace &amp; optional goals</td>
+<td>Three workspace presets (writing, rewriting, rehearsal), Save current workspace, Restore saved workspace, and an optional private word goal shown in the status bar. Off by default; no streaks, reminders or analytics.</td>
+</tr>
+</tbody></table>
+<p>Two panes in this window have their own dialogs in the Tools menu for reachability: Tools &gt; Local Features and Model Readiness… opens the same Local features pane, and Tools &gt; Manage Local Formatting Models… opens Formatting models.</p>
+<h2 id="the-command-palette">The command palette</h2>
+<p>Open Tools &gt; Command Palette… (<code>⌘K</code> or <code>⌘⇧P</code>) and type what you want to do. Try “save PDF”, “import Fountain”, “pair iPhone”, “make actor sides” or “send to Backlot”. Press Return to run the selected command. If a command is unavailable, select it to see why.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

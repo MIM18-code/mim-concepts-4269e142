@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Format Draft and dictation · Cold Open</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Cold Open user guide</a><a href="https://mindinmotionsoftware.com/#cold-open">Get Cold Open</a><a href="https://mindinmotionsoftware.com/downloads/ColdOpen-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="ai.html">The assistant and AI setup</a></li><li><a href="backlot.html">Handoff to Backlot</a></li><li><a href="breakdown.html">Breakdown tagging</a></li><li><a href="co-writing.html">Co-writing</a></li><li><a aria-current="page" href="dictation.html">Format Draft and dictation</a></li><li><a href="exports.html">Exports: PDF, FDX, Fountain, Movie Magic, delivery PDFs and actor sides</a></li><li><a href="getting-started.html">Getting started with Cold Open</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="phone.html">The phone remote</a></li><li><a href="reports.html">Reports and sides</a></li><li><a href="scenes-and-views.html">Scenes, the navigator, and views</a></li><li><a href="script-notes.html">Script notes and project material</a></li><li><a href="settings.html">Settings</a></li><li><a href="table-read.html">Table read and voice packs</a></li><li><a href="title-page-and-revisions.html">Title page, revisions, and locked scene numbers</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="writing.html">Writing and formatting</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="format-draft-and-dictation">Format Draft and dictation</h1>
+<p>Format Draft turns rough text into screenplay elements. Dictation writes the rough text in the first place.</p>
+<h2 id="format-draft">Format Draft</h2>
+<p>Format &gt; Format Draft Selection / Paragraph (<code>⌘⇧Enter</code>) formats the selected text, or the current paragraph if nothing is selected, into screenplay elements.</p>
+<p>The toolbar calls it &quot;Format Draft&quot; with the shortcut shown next to it.</p>
+<ol>
+<li>Paste or type a rough passage. Wording from Wispr Flow, a dictation transcript or a friend&#39;s email all work.</li>
+<li>Select it.</li>
+<li>Press <code>⌘⇧Enter</code> or choose Format &gt; Format Draft Selection / Paragraph.</li>
+<li>Review the result. If a preview opens, choose Apply formatting or Keep original.</li>
+</ol>
+<p>Without a selection, only the current paragraph is formatted. To preview each manual formatting result, turn on &quot;Always preview manual Format Draft changes&quot; in Settings &gt; Draft formatting. It is off by default. Uncertain results, wording changes, styled text, and held Auto-format takes always show a preview regardless of the setting. Other results apply directly as one undoable edit.</p>
+<p>If Auto-format held a take for review, pressing <code>⌘⇧Enter</code> or choosing <strong>Format Draft</strong> (with the passage selected, inside it, or from the blank line right below it) opens that held result immediately without running the model again.</p>
+<h2 id="automatic-formatting-for-wispr-flow">Automatic formatting for Wispr Flow</h2>
+<p>Turn on <strong>Auto-format</strong> beside Format Draft, or use Settings &gt; Draft formatting &gt; Automatically format incoming text. Wispr Flow&#39;s completed dictation and plain-text paste from other apps then format automatically. The option is off until you enable it.</p>
+<p>Auto-format and Format Draft check for a formatter before they run. With no AI set up, the Set up AI sheet opens first and Auto-format stays off until setup finishes; close the sheet and nothing changes. Once setup finishes and you close the sheet, Auto-format turns on, or Format Draft formats the passage you asked for. If AI was set up but stopped working (Ollama not running, the formatting model missing, ChatGPT signed out or an API key missing), a message says what is wrong and opens the place to fix it.</p>
+<p>Each incoming passage goes into its own paragraph. The cursor moves to a fresh line so you can dictate again or keep typing while formatting runs. Earlier writing stays outside the replacement range, including text before and after a paste made in the middle of a paragraph. Successive takes format in order.</p>
+<p>If you edit or undo an incoming passage before formatting finishes, that result cannot replace your work. Turning Auto-format off cancels pending formatting, clears any held review take, and keeps the incoming text. Incoming passages format cleanly right onto the page without inserting review notes. Missing times of day are inferred from the scene context, and speech with no named speaker uses <code>UNKNOWN</code> (keeping any extension such as <code>(V.O.)</code>).</p>
+<p>Only an unavailable formatter or damage to the words (dropped, added, or reordered text) leaves the incoming passage unchanged. The notice explains why in plain terms for pasted or dictated text (&quot;original words&quot;, &quot;the scene&quot;). Editing a held passage, switching documents, or turning Auto-format off clears the held result. If the formatter was unavailable or returned an error, no result is cached; select or place the cursor in the passage and run <strong>Format Draft</strong> again once the formatter is ready.</p>
+<p>A highlighted selection uses normal paste. Text copied within Cold Open keeps its existing screenplay formatting. Normal typing does not trigger automatic formatting.</p>
+<h2 id="the-formatting-model">The formatting model</h2>
+<p>Settings &gt; Dictation &gt; Format with decides which model formats Dictate, Format Draft, Auto-format and dictation from your iPhone:</p>
+<ul>
+<li><strong>My selected AI model</strong> (the default). If Settings &gt; AI has ChatGPT signed in, or an API key set for the provider you chose, that provider formats. Cold Open uses the provider&#39;s fast model automatically unless you chose a specific model in Settings &gt; AI, so Auto-format and Dictate stay quick. The text you dictate or select is sent to that provider to be formatted. If no cloud provider is set up, the model on your Mac formats instead.</li>
+<li><strong>Only a model on this Mac.</strong> Nothing is sent off your Mac for formatting, whatever Settings &gt; AI says.</li>
+</ul>
+<p>Speech-to-text always runs on-device (on your Mac for Dictate, or on your iPhone before it sends text to your Mac for formatting). Settings &gt; Dictation shows which model will format the next take, and each take says &quot;Formatted with ChatGPT&quot; or &quot;Formatted on this Mac&quot;. The same checks run on every result, whichever model wrote it. If the selected provider fails during a take (you signed out, hit a usage limit, or lost the connection), Cold Open says so and keeps your text. It does not switch to the local model partway through.</p>
+<p>The model on your Mac runs through Ollama. No microphone is needed. To set it up:</p>
+<ol>
+<li>Try Format Draft. If the default formatter is missing, its setup opens. You can also open Tools &gt; Manage Local Formatting Models….</li>
+<li>Choose Set up formatting on this Mac… and confirm Download model. Cold Open can install and start the local runtime for you; allow about 4 GB for the runtime and model.</li>
+<li>Wait for the formatter download to finish. The model is qwen3.5:4b. Cold Open displays its size as 3.10 GB, using binary units; the <a href="https://ollama.com/library/qwen3.5:4b">Ollama registry</a> uses decimal sizes. This is a one-time download outside Cold Open&#39;s release.</li>
+<li>Choose Pin and use this version for Format Draft. A newer download never replaces the pinned version without your say.</li>
+</ol>
+<p>The same model setting lives under Settings &gt; Dictation (Model server: Ollama, or an OpenAI-compatible server such as LM Studio on the local machine only).</p>
+<h2 id="dictation">Dictation</h2>
+<p>Tools &gt; Start/Stop Dictation (<code>⌘⇧D</code>) starts and stops recording. Talk the scene in order; no voice commands are needed. What you get is draft text on the page, in the sequence you spoke.</p>
+<p>Each take continues at the end of the script, even if you left the cursor earlier in the page. Stop recording and a take that passes the formatting checks formats cleanly right onto the page in the main editor. The cursor stays after the new text, ready for the next take or more typing. Undo removes one take at a time.</p>
+<p>To replace existing text, highlight it before starting dictation. The Dictate panel shows the take for review and offers <strong>Replace selected text</strong>. Moving the cursor afterward does not change what will be replaced. If you edit the highlighted passage before applying the take, Cold Open keeps the take for review and refuses to replace your newer work.</p>
+<p>Dictated passages format cleanly right onto the page without inserting review notes. Missing times of day are inferred from context, and speech with no named speaker uses <code>UNKNOWN</code>. Spoken edit commands, replacements, and takes where the formatter dropped, added, or reordered words open the Dictate panel for review. Insert or discard the current take before formatting another transcript. You can type the next transcript while a take is pending; Cold Open keeps that text in its box.</p>
+<p><img src="images/panel-dictation.png" alt="The Dictate panel"></p>
+<p>To set the engine, open Settings &gt; Dictation:</p>
+<ol>
+<li>Speech engine: Parakeet (recommended), Apple speech recognition (macOS 26 or later), or Whisper.</li>
+<li>Download the offline Parakeet speech engine once (about 603 MB) from the Dictate panel or Settings &gt; Dictation. It stays installed across Cold Open updates and runs offline on your Mac afterward. Choose Prepare engine to warm it before recording. Apple speech needs macOS 26 or later and may download the <a href="https://developer.apple.com/documentation/speech/assetinventory">system speech asset</a> for your language when you choose Prepare engine; prepare it while online before recording offline.</li>
+<li>Dictation button: click to start and stop, or hold to talk.</li>
+</ol>
+<p>macOS asks for microphone access the first time; only recording needs it.</p>
+<p>For Wispr Flow, choose <strong>Continue at end</strong> in the toolbar to put the cursor after your script, then use Flow&#39;s shortcut. With Auto-format on, the new passage formats automatically. With it off, select the dictated passage and press <code>⌘⇧Enter</code> to format it in place. Without a selection, manual Format Draft formats the current paragraph.</p>
+<p>The Dictate panel also accepts a pasted transcript. Paste it, choose Format, then Insert to append the result to the script. Insert returns focus to the editor so you can keep writing.</p>
+<h2 id="what-each-piece-costs">What each piece costs</h2>
+<ul>
+<li>Cold Open itself is free.</li>
+<li>The local formatter model is a 3.10 GB Ollama model, downloaded once, on your disk.</li>
+<li>Formatting with ChatGPT counts against your ChatGPT plan&#39;s usage; with an API key, the provider bills that key.</li>
+<li>Dictation runs offline on your Mac after a one-time 603 MB Parakeet download inside the app. Wispr Flow users can use Flow&#39;s normal shortcut in the script editor.</li>
+<li>Wispr Flow, if you use it, bills under its own plan; Cold Open only receives its text.</li>
+</ul>
+<h2 id="video-walkthrough">Video walkthrough</h2>
+<p><a href="videos/format-draft-dictation.mp4">Format a transcript and set up dictation</a> · <a href="videos/format-draft-dictation.srt">Captions</a>. See <a href="videos/index.html">video notes and draft narration</a>.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

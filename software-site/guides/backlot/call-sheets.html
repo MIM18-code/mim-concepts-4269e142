@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Call sheets · Backlot</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Backlot user guide</a><a href="https://mindinmotionsoftware.com/#backlot">Get Backlot</a><a href="https://mindinmotionsoftware.com/downloads/Backlot-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="breakdown.html">Breakdown</a></li><li><a href="budget-and-costs.html">Budget and costs</a></li><li><a href="calendar.html">Calendar</a></li><li><a aria-current="page" href="call-sheets.html">Call sheets</a></li><li><a href="day-reports.html">Day reports</a></li><li><a href="getting-started.html">Getting started with Backlot</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="people-and-dood.html">People and the DOOD</a></li><li><a href="projects-and-sending.html">Projects, backups, and sending a copy</a></li><li><a href="reports-and-exports.html">Reports and exports</a></li><li><a href="script-import-and-revisions.html">Script import, revisions, and live script</a></li><li><a href="setup-and-ai.html">Setup and AI providers</a></li><li><a href="sharing.html">Sharing a project</a></li><li><a href="stripboard.html">Stripboard</a></li><li><a href="troubleshooting.html">Troubleshooting Backlot</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="call-sheets">Call sheets</h1>
+<p><img src="images/call-sheets.png" alt="A draft call sheet"></p>
+<p>Open Call sheets (<code>⌘8</code>) to prepare a shoot day. You can review a draft, save a numbered PDF and send it to the crew in separate steps.</p>
+<h2 id="draft-and-review">Draft and review</h2>
+<ol>
+<li>Choose <strong>Draft</strong> beside the day you want. Backlot fills in the scheduled scenes, roles and linked locations.</li>
+<li>Use <strong>Before issuing</strong> to go straight to missing details. Enter the date and calls, check the crew list and confirm each location&#39;s address and nearest emergency room. A date entered here applies to this sheet. Clear it to use the board date.</li>
+<li>If a role needs an actor, select the prompt to open <a href="people-and-dood.html">People</a>. Add the actor or link an existing contact, then use the return link above the People tabs to reopen the same draft.</li>
+<li>Choose <strong>Preview draft</strong> to review a copy while you can still make changes.</li>
+<li>Choose <strong>Issue PDF</strong> to review any remaining warnings. Cancel to make changes or continue if the omissions are intentional. Issuing locks a numbered copy. Nobody receives a message until you send one.</li>
+</ol>
+<h2 id="make-sides">Make sides</h2>
+<p>Sides are the script pages for that day&#39;s scenes. The <strong>Sides</strong> section lists the scene numbers and the source Backlot will read. <strong>Choose script</strong> attaches a file for reading. If the script changed, review the new pages with <strong>Import script</strong> in Breakdown before making sides. When Backlot reports changes from a live Cold Open session, choose <strong>Review changes</strong> in Breakdown.</p>
+<p>Choose <strong>Make sides</strong> for your day to save a PDF. If the attached pages differ from the last import, choose <strong>Cancel</strong> to review them or <strong>Make sides anyway</strong> to print the attached draft. If someone edits those pages again before you confirm, check the latest pages and try again. To include sides when emailing the issued sheet, select <strong>Attach sides</strong> under Distribute.</p>
+<h2 id="distribute">Distribute</h2>
+<p>Issue a call sheet, then send it by email, as a text message, or as a phone-friendly published page. Recipients confirm receipt from their copy, and you can remind anyone who has not confirmed.</p>
+<p>Confirmation links need the deployed confirm pages and a shared secret (see <a href="setup-and-ai.html#email-and-confirmation-links">Setup and AI providers</a>); without them, save the issued PDF and attach it manually in your own mail app. Backlot&#39;s distribution panel has no attachment-only email mode.</p>
+<h2 id="what-the-phone-page-uploads">What the phone page uploads</h2>
+<p>When the confirmation site is set up, every email or text you send uploads one phone page per recipient to that site. The office&#39;s own Netlify confirm site stores it in its <code>sheets</code> store. Each page holds the same details as that person&#39;s call sheet:</p>
+<ul>
+<li>the production name, shoot day, date and general call</li>
+<li>the recipient&#39;s name and their own call, pickup, makeup and on-set times, and any personal note</li>
+<li>each location&#39;s address, parking and notes, and the site contact&#39;s name and phone number</li>
+<li>the nearest hospital, today&#39;s scenes with their synopses, the notes and safety notes</li>
+<li>background performers&#39; names and notes, and the advance schedule for the next day</li>
+</ul>
+<p>Only someone with that person&#39;s link can open the page. The link carries a long random code, and the page is never listed or indexed by search engines. Anyone the recipient forwards the link to can open it too.</p>
+<p>When they tap &quot;Got it&quot;, the site also records the issue, the time and the phone&#39;s browser name for that link.</p>
+<p>While Backlot is open, it checks now and then for shoot days more than 30 days past and removes the pages and confirmation records of the issues this Mac sent for them, saving any confirmations first; a day already more than 90 days past is left to the confirm site. Publishing a page starts the confirm site&#39;s periodic cleanup, which removes pages last published more than 60 days ago. When you send a correction, each earlier page shows only a notice that the sheet was replaced, without the earlier sheet&#39;s names, times or phone numbers.</p>
+<h2 id="corrections">Corrections</h2>
+<p>To change an issued sheet, issue a correction. Backlot marks the change inside the corrected sheet; the original stays as issued. Then choose Distribute for the new issue and send it to the recipients. Issuing alone does not notify them.</p>
+<h2 id="delivery-history">Delivery history</h2>
+<p>Each issue keeps a delivery history with one row per attempt and its outcome.</p>
+<ol>
+<li>Retry failed deliveries from the history.</li>
+<li>Send the same issue to recipients added late.</li>
+<li>Remind recipients who have not confirmed.</li>
+<li>A delivery with an unknown outcome must be resolved before retrying, so one retry cannot become a duplicate send.</li>
+</ol>
+<h2 id="video-walkthrough">Video walkthrough</h2>
+<p><a href="videos/call-sheets.mp4">Draft and preview a call sheet</a> · <a href="videos/call-sheets.srt">Captions</a>. See <a href="videos/index.html">video notes and draft narration</a>.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>

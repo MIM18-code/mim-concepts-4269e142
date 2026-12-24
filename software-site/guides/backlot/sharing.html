@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sharing a project · Backlot</title><link rel="stylesheet" href="guide.css"></head>
+<body><a class="skip" href="#content">Skip to content</a><header><a class="brand" href="index.html">Backlot user guide</a><a href="https://mindinmotionsoftware.com/#backlot">Get Backlot</a><a href="https://mindinmotionsoftware.com/downloads/Backlot-user-guide.zip" download>Download complete guide</a></header><div class="layout"><nav aria-label="Guide pages"><details><summary>Guide pages</summary><ul><li><a href="index.html">Guide home</a></li><li><a href="breakdown.html">Breakdown</a></li><li><a href="budget-and-costs.html">Budget and costs</a></li><li><a href="calendar.html">Calendar</a></li><li><a href="call-sheets.html">Call sheets</a></li><li><a href="day-reports.html">Day reports</a></li><li><a href="getting-started.html">Getting started with Backlot</a></li><li><a href="how-do-i.html">How do I…?</a></li><li><a href="people-and-dood.html">People and the DOOD</a></li><li><a href="projects-and-sending.html">Projects, backups, and sending a copy</a></li><li><a href="reports-and-exports.html">Reports and exports</a></li><li><a href="script-import-and-revisions.html">Script import, revisions, and live script</a></li><li><a href="setup-and-ai.html">Setup and AI providers</a></li><li><a aria-current="page" href="sharing.html">Sharing a project</a></li><li><a href="stripboard.html">Stripboard</a></li><li><a href="troubleshooting.html">Troubleshooting Backlot</a></li><li><a href="videos/index.html">Video walkthroughs</a></li></ul></details></nav><main id="content"><h1 id="sharing-a-project">Sharing a project</h1>
+<p>Sharing lets someone else open and work in your project from their own Mac. Your Mac keeps the only copy of the files. They work in it live, over your Wi-Fi or over Tailscale. Nothing goes through a cloud server.</p>
+<p>In this chapter the person who owns the project is the host, and the person who joins is the guest. The examples use Dana Ruiz hosting, Sam Okafor joining and a project called &quot;Lantern Road&quot;.</p>
+<p>Sharing is not the same as Send a Copy. Send a Copy hands someone a separate file, and the two copies drift apart. Sharing keeps one project that both of you work in. See <a href="projects-and-sending.html">Projects, backups, and sending a copy</a> for Send a Copy.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Both Macs need the same Backlot release.</li>
+<li>Both Macs need to be on the same Wi-Fi or wired network, or both signed in to the same Tailscale network.</li>
+<li>The host&#39;s Backlot has to be open on the project, and the host&#39;s Mac awake. Guests can reach the project only then.</li>
+<li>Whoever you invite can see everything in the project, including the budget and contacts&#39; phone numbers and emails. Backlot has no role that hides the budget.</li>
+</ul>
+<h2 id="share-a-project-host">Share a project (host)</h2>
+<ol>
+<li>Open the project in Backlot.</li>
+<li>Choose File &gt; Share Project…, or click Share in the top bar.</li>
+<li>Type your name in &quot;Your name&quot; and choose Save name. Guests see it, and it appears in History next to your changes.</li>
+<li>Turn on Sharing. The line reads &quot;Sharing is on&quot;. The top bar now shows &quot;Shared · nobody connected&quot;. Click it to reopen the panel.</li>
+<li>macOS may ask whether Backlot can accept incoming connections. Choose Allow. If you choose Deny, no one can connect.</li>
+</ol>
+<p>&quot;Keep this Mac awake while sharing&quot; is checked by default. Closing the lid still puts the Mac to sleep, and guests lose the connection until it wakes.</p>
+<p>The panel shows a plain-English readiness line (&quot;Ready for teammates on the same Wi-Fi&quot; or &quot;Ready for teammates on your Wi-Fi or working remotely with Tailscale&quot;) and an expandable guide for sharing across different locations with Tailscale. Exact network addresses and the Port setting live under <strong>Network &amp; advanced settings</strong> at the bottom of the panel (leave the Port as-is unless another app uses it).</p>
+<p>Sharing stays on for that project. When you open the same project in Backlot again, sharing resumes.</p>
+<h2 id="invite-someone-host">Invite someone (host)</h2>
+<ol>
+<li>In the Sharing panel, type the person&#39;s name under &quot;Their name&quot;.</li>
+<li>Choose their Access: &quot;Can edit&quot; or &quot;Can view&quot;.</li>
+<li>Choose Create Invite.</li>
+<li>Choose Copy Invite and send the text to that person yourself, by Messages or email.</li>
+</ol>
+<p>The invite works once, on the first Mac that uses it, and expires in 72 hours. Backlot shows it once. After you leave the panel, you cannot read it again, so create a new one if you lose it. Until it is used, the person&#39;s row says &quot;Invite not used yet&quot; and when it expires. Choose Revoke… on that row to cancel it.</p>
+<p>Each person you have invited has a row with the access menu, Rename… and Revoke…. Under each Can edit person is a &quot;Can send to crew&quot; checkbox, covered below.</p>
+<h2 id="join-a-shared-project-guest">Join a shared project (guest)</h2>
+<ol>
+<li>Click the link in the invite. Or choose File &gt; Join Shared Project…, paste the whole invite message and choose Continue.</li>
+<li>Backlot shows who the invite is from and which access it gives (expand <strong>Connection details</strong> if you want to check the exact network addresses and port first). Nothing has connected yet. If you did not expect this invite, choose Cancel.</li>
+<li>Choose Join. Backlot says &quot;Connecting to Dana Ruiz&#39;s Mac…&quot; and opens the project in your window.</li>
+</ol>
+<p>The top bar shows &quot;Shared by Dana Ruiz · Can edit&quot; where the project switcher normally sits. Click it to see your device code.</p>
+<p>Later, open the project again from Home, under &quot;Shared with you&quot;. The card reads &quot;Lantern Road · from Dana Ruiz&quot;.</p>
+<h3 id="compare-the-codes">Compare the codes</h3>
+<p>Your code appears in the top bar menu: &quot;Your code with Dana Ruiz: 482 913&quot;. The host sees the same number next to your name in the Sharing panel: &quot;Code 482 913&quot;. Compare them by phone or in person. If they differ, someone may have intercepted the invite. The host chooses Revoke… and sends a new invite. The check is optional and you can do it at any time.</p>
+<h2 id="what-you-can-do-as-a-guest">What you can do as a guest</h2>
+<ul>
+<li><strong>Can view.</strong> You can look at everything and open report previews. Controls that change the project are disabled, and the top says &quot;You can view this project. Ask Dana Ruiz for edit access to make changes.&quot;</li>
+<li><strong>Can edit.</strong> You can change the board, breakdown, budget, people, locations, call sheet drafts and day reports. You can add and delete attachments. You can issue a call sheet.</li>
+<li><strong>Can edit with &quot;Can send to crew&quot;.</strong> You can also email call sheets and daily reports, remind people, text crew and sync confirmations.</li>
+</ul>
+<p>Your changes show on Dana&#39;s screen within about a second. Dana sees a toast such as &quot;Sam Okafor: Move scene 12 to Day 2&quot;, and History lists the change under your name with &quot;· remote&quot;. You see Dana&#39;s changes the same way.</p>
+<p>⌘Z undoes your own latest change, and nothing else. It never undoes Dana&#39;s or another guest&#39;s. If someone changed the same items afterwards, Backlot says who and refuses. If you have nothing to undo, it says &quot;You have nothing of your own to undo.&quot;</p>
+<p>Some things only the host can do, from the host&#39;s Mac. They stay visible in your window but are disabled, with a reason such as &quot;Only Dana Ruiz can import a script, from their Mac.&quot;. These are AI suggestions, importing a script, schedule or breakdown, linking a live script, saving PDFs and the production book, exporting files, restoring backups, Send a Copy, setting up mail, and resolving an uncertain delivery. Phone-page previews and the host&#39;s folders are hidden.</p>
+<p>If the host changes your access while you work, you see &quot;Dana Ruiz changed your access to Can view.&quot; or &quot;Dana Ruiz turned off sending to crew for you.&quot;</p>
+<h2 id="send-to-crew-from-a-shared-copy">Send to crew from a shared copy</h2>
+<p>You need Can edit and &quot;Can send to crew&quot;. If sending is off, the Send, Remind and Text controls are disabled with &quot;Dana Ruiz has turned off sending to crew for you. Ask Dana Ruiz to send it, or to turn it back on.&quot;</p>
+<ol>
+<li>Open Call sheets and choose the day. Choose Issue PDF if the sheet is not issued yet. You get &quot;Issued Day 4, issue 3.&quot; with Open PDF.</li>
+<li>In the Distribute panel, tick the recipients. The list shows only the people the call sheet calls. You cannot add anyone else or type an address.</li>
+<li>Add an optional note under &quot;Note at the top of the email (optional)&quot;. The crew read it as &quot;Note from Sam Okafor.&quot;</li>
+<li>Choose Send to 28. A confirm names the mail account: &quot;Each person gets the PDF and a one-tap confirmation link, from <a href="mailto:office@lanternroad.example">office@lanternroad.example</a> (Dana Ruiz&#39;s account). Dana Ruiz gets a notice that you sent it.&quot; Choose Send.</li>
+<li>The panel shows &quot;Sending… 12 of 28&quot; and a Stop button. At the end you get a toast such as &quot;Sent to 26, 2 skipped&quot;.</li>
+</ol>
+<p>The email goes out from Dana&#39;s mail account, run by Dana&#39;s Mac. Phone pages go to Dana&#39;s confirm site. Texts are different: Text the crew opens Messages on your own Mac and the texts come from your own number. The confirm says so.</p>
+<p>Daily reports work the same way. Choose Send… on the day report, pick &quot;Producers and department heads&quot; or &quot;Everyone with an email&quot;, and confirm.</p>
+<p>You can stop a send with Stop. Backlot asks &quot;Stop after the current email? 16 people won&#39;t get it until someone sends again.&quot; Choose Stop Sending, or Keep Sending to carry on. The email already going out still finishes, and the rest stay unsent so you can send them later.</p>
+<p>Closing your window or losing the connection does not stop the send. It runs on Dana&#39;s Mac. When you reconnect, Backlot shows how it went. If Dana&#39;s Backlot restarted in the meantime, you see &quot;Dana Ruiz&#39;s Backlot restarted during your send. The delivery list shows who got it; ask Dana Ruiz to check anyone marked uncertain.&quot;</p>
+<p>Backlot limits what one guest can send: one send at a time, 12 sends and 10 issues an hour, and 300 recipients in 24 hours. A send over a limit is refused whole.</p>
+<h3 id="what-the-host-sees">What the host sees</h3>
+<p>Dana gets a notification and a toast when your send starts, with a Stop button: &quot;Sam Okafor is sending the Day 4 call sheet&quot; with &quot;Issue 2 to 28 people from <a href="mailto:office@lanternroad.example">office@lanternroad.example</a>. Open Backlot to stop it.&quot; When it ends: &quot;Sam Okafor sent the Day 4 call sheet&quot;, with how many it reached and how many were skipped. If you entered or changed a recipient&#39;s address in the last week, the end notice names that person. History lists each delivery under your name.</p>
+<p>Dana can also stop your send. Then you see &quot;Dana Ruiz stopped your send of the Day 4 call sheet after 12 of 28. The other 16 haven&#39;t been sent it.&quot;</p>
+<h2 id="when-the-host39s-mac-goes-away">When the host&#39;s Mac goes away</h2>
+<p>If the host&#39;s Mac sleeps, the host quits Backlot, opens another project or turns sharing off, your window keeps what it last showed, read-only. A strip across the top says why, for example &quot;Dana Ruiz&#39;s Mac went to sleep. Showing “Lantern Road” as of 18:04. Changes are off until it wakes.&quot; Backlot keeps trying and picks up when the host is back. Do not retype changes in the meantime. They will not save.</p>
+<p>A change that was being saved when the connection dropped shows &quot;The connection to Dana Ruiz&#39;s Mac dropped while saving “Move scene 12”. It may or may not have saved.&quot; Choose Retry. Backlot does not save it twice if it already landed.</p>
+<h2 id="stop-sharing-revoke-and-leave">Stop sharing, revoke and leave</h2>
+<p><strong>Host: stop sharing.</strong> In the Sharing panel, turn off Sharing. If people are connected, Backlot asks first: &quot;Stop sharing “Lantern Road”? Sam Okafor disconnects now. The people you invited keep their access and reconnect when you share again.&quot; Choose Stop Sharing. Any send a guest is running stops after the current email.</p>
+<p><strong>Host: quit or switch projects.</strong> Quitting, or opening another project, disconnects guests. Backlot asks first and names them: &quot;Sam Okafor is working in “Lantern Road”. Quit and disconnect them?&quot; If a guest&#39;s send is going out, the dialog names it and says it stops after the current email.</p>
+<p><strong>Host: revoke.</strong> Choose Revoke… on the person&#39;s row and confirm: &quot;Stop sharing with Sam Okafor?&quot; Revoke ends their access for good. Their Backlot disconnects now and cannot reconnect. To work with them again, send a new invite. A send they have running stops after the current email.</p>
+<p><strong>Host: change access.</strong> Use the access menu on the row to switch between Can edit and Can view, or tick or clear &quot;Can send to crew&quot;. Clearing it while the person is sending asks &quot;Turn off sending and stop it after the current email?&quot;</p>
+<p><strong>Guest: revoked.</strong> Your window shows &quot;Dana Ruiz stopped sharing “Lantern Road” with you.&quot; Choose Back to Home.</p>
+<p><strong>Guest: leave.</strong> Choose File &gt; Leave Shared Project…. Backlot asks &quot;Leave “Lantern Road”?&quot; and tells you that you will need a new invite from Dana Ruiz to come back. Choose Leave.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<p>Joining and connection problems are in <a href="troubleshooting.html#sharing-problems">Troubleshooting</a>.</p>
+<footer>MindInMotion LLC. Beta software; the guide identifies differences between released and newer screens. <a href="LICENSE.txt">Guide license</a>.</footer></main></div></body></html>
