@@ -8,6 +8,7 @@ live in releases.json, so a release only edits that file and runs this.
 Output is plain HTML checked in beside it; GitHub Pages serves it as is.
 """
 import datetime
+import hashlib
 import html
 import json
 import pathlib
@@ -17,6 +18,8 @@ SITE = "https://mindinmotionsoftware.com"
 RELEASES = {k: v for k, v in json.loads((ROOT / "releases.json").read_text()).items()
             if not k.startswith("_")}
 TODAY = datetime.date.today().isoformat()
+# Changes with the stylesheet, so a returning visitor never gets new pages with old styles.
+CSS_VERSION = hashlib.sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:8]
 
 # Most important first. Sets the order on the home page, the nav and the footer.
 ORDER = ["cold-open", "backlot", "dumptruck", "writers-block", "lacquer"]
@@ -24,8 +27,7 @@ ORDER = ["cold-open", "backlot", "dumptruck", "writers-block", "lacquer"]
 APPS = {
     "cold-open": {
         "name": "Cold Open",
-        "stage": "Writing",
-        "color": "green", "tape": "var(--green)",
+        "color": "green",
         "icon": "assets/cold-open-512.png",
         "macos": "macOS 14 Sonoma or later", "license": "GPL-3.0",
         "category": "DesignApplication",
@@ -72,8 +74,7 @@ APPS = {
     },
     "writers-block": {
         "name": "Writers Block",
-        "stage": "Writing",
-        "color": "teal", "tape": "var(--teal)",
+        "color": "teal",
         "icon": "assets/writers-block-512.png",
         "macos": "macOS 14 Sonoma or later", "license": "MIT",
         "category": "DesignApplication",
@@ -105,8 +106,7 @@ APPS = {
     },
     "backlot": {
         "name": "Backlot",
-        "stage": "Pre-production",
-        "color": "blue", "tape": "var(--blue)",
+        "color": "blue",
         "icon": "assets/backlot-mark.svg",
         "macos": "macOS 13 Ventura or later", "license": "GPL-3.0",
         "category": "BusinessApplication",
@@ -154,8 +154,7 @@ APPS = {
     },
     "dumptruck": {
         "name": "Dumptruck",
-        "stage": "On set",
-        "color": "yellow", "tape": "var(--yellow)",
+        "color": "yellow",
         "icon": "assets/dumptruck-512.png",
         "macos": "macOS 14 Sonoma or later", "license": "Apache-2.0",
         "category": "MultimediaApplication",
@@ -197,8 +196,7 @@ APPS = {
     },
     "lacquer": {
         "name": "Lacquer",
-        "stage": "Delivery",
-        "color": "red", "tape": "var(--red)",
+        "color": "red",
         "icon": "assets/lacquer-512.png",
         "macos": "macOS 13 Ventura or later", "license": "GPL-3.0",
         "category": "MultimediaApplication",
@@ -266,7 +264,7 @@ def head(*, title, description, path, root, image, extra_ld=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='3' width='28' height='6' fill='%234CC97A'/%3E%3Crect x='2' y='10' width='28' height='6' fill='%236FA0FF'/%3E%3Crect x='2' y='17' width='28' height='6' fill='%23F7BF34'/%3E%3Crect x='2' y='24' width='28' height='6' fill='%23F4705C'/%3E%3C/svg%3E">
 <link rel="preload" href="{root}assets/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css?v={CSS_VERSION}">
 {blocks}
 </head>
 """
@@ -291,7 +289,7 @@ def shot(slug, root, *, lazy, wide=False, link=None):
     pic = app.get("shot", slug)
     w, h = Image.open(ROOT / f"assets/shots/{pic}-1600.webp").size
     loading = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
-    sizes = "(max-width: 1440px) 94vw, 1328px" if wide else "(max-width: 900px) 94vw, 620px"
+    sizes = "(max-width: 1280px) 94vw, 1200px" if wide else "(max-width: 1000px) 94vw, 784px"
     img = (f'<img src="{root}assets/shots/{pic}-1600.webp" '
            f'srcset="{root}assets/shots/{pic}-800.webp 800w, {root}assets/shots/{pic}-1600.webp {w}w" '
            f'sizes="{sizes}" width="{w}" height="{h}" alt="{esc(app["shot_alt"])}"{loading}>')
@@ -331,43 +329,31 @@ def build_index():
         path="/", root="", image="assets/og/index.png",
         extra_ld={"@context": "https://schema.org", "@type": "WebSite",
                   "name": "MindInMotion Software", "url": SITE + "/"})]
-    strips = "".join(
-        f'<li style="--tape: {APPS[slug]["tape"]}"><a href="#{slug}">'
-        f'<span class="stage">{esc(APPS[slug]["stage"])}</span>'
-        f'<b>{esc(APPS[slug]["name"])}</b>'
-        f'<span class="line">{esc(APPS[slug]["tagline"])}</span></a></li>'
-        for slug in ORDER)
-    parts.append('<body>\n' + masthead("") + f"""
-<main>
-<section class="intro wrap">
-  <h1>Free Mac apps for making a film</h1>
-  <p>MindInMotion, an independent film company, makes five free apps for Apple Silicon Macs. Write the screenplay or dictate it into Final Draft, break it down, budget and schedule the shoot, back up the camera cards, and put the finished film on a Blu-ray. Four of the five are open source.</p>
-  <ol class="strips" aria-label="The five apps">{strips}</ol>
+    parts.append('<body>\n' + masthead("") + """
+<main class="wrap">
+<section class="intro">
+  <h1>Free Mac apps for filmmakers</h1>
+  <p>Made by <a href="https://mindinmotion.tv/">MindInMotion</a>, a film and video production company in Baltimore. Four of the five are open source, and all of them need an Apple Silicon Mac.</p>
 </section>
 """)
     first = True
     for slug in ORDER:
         app, rel = APPS[slug], RELEASES[slug]
-        parts.append(f"""<section class="app wrap" id="{slug}" aria-labelledby="{slug}-title" style="--tape: {app["tape"]}">
+        parts.append(f"""<section class="app" id="{slug}" aria-labelledby="{slug}-title">
   <div class="app-text">
     <div class="app-head">
-      <img src="{app["icon"]}" alt="" width="64" height="64">
-      <div>
-        <p class="stage">{esc(app["stage"])}</p>
-        <h2 id="{slug}-title"><a href="{slug}/">{esc(app["name"])}</a></h2>
-      </div>
+      <img src="{app["icon"]}" alt="" width="52" height="52">
+      <h2 id="{slug}-title"><a href="{slug}/">{esc(app["name"])}</a></h2>
     </div>
-    <div class="app-body">
-      <p class="tagline">{esc(app["tagline"])}</p>
-      <p class="summary">{esc(app["summary"])}</p>
-      <div class="actions">
-        {download_button(slug)}
-        <a class="more" href="{slug}/">More about {esc(app["name"])}</a>
-      </div>
-      <p class="fineprint">Version <span data-app="{slug}" data-field="version">{rel["version"]}</span>. {esc(app["macos"])}, Apple Silicon. {app["license"]}.</p>
+    <p class="tagline">{esc(app["tagline"])}</p>
+    <p class="summary">{esc(app["summary"])}</p>
+    <div class="actions">
+      {download_button(slug)}
+      <a class="more" href="{slug}/">More about {esc(app["name"])}</a>
     </div>
+    <p class="fineprint">Version <span data-app="{slug}" data-field="version">{rel["version"]}</span>. {esc(app["macos"])}. {app["license"]}.</p>
   </div>
-  {shot(slug, "", lazy=not first, wide=True, link=f"{slug}/")}
+  {shot(slug, "", lazy=not first, link=f"{slug}/")}
 </section>
 """)
         first = False
@@ -396,7 +382,7 @@ def clips_section(slug, root):
     if "guide" in app:
         guide = app["guide"][0].rsplit("/", 1)[0] + "/videos/index.html"
         hint = f'\n      <p class="hint"><a href="{root}{guide}">Full-length versions are in the user guide.</a></p>'
-    return f"""<section aria-labelledby="clips-title">
+    return f"""<section{" class=\"media\"" if len(figures) > 1 else ""} aria-labelledby="clips-title">
       <h2 id="clips-title">See it work</h2>{hint}
       <div class="clips{" one" if len(figures) == 1 else ""}">
         {chr(10).join("        " + f for f in figures).strip()}
@@ -418,7 +404,7 @@ def gallery_section(slug, root):
             f'alt="{esc(app["name"])} screenshot" loading="lazy" decoding="async"></a>'
             f"<figcaption>{esc(caption)}</figcaption></figure>")
     title = "More screenshots" if len(figures) > 1 else "Another screenshot"
-    return f"""<section aria-labelledby="gallery-title">
+    return f"""<section{" class=\"media\"" if len(figures) > 1 else ""} aria-labelledby="gallery-title">
       <h2 id="gallery-title">{title}</h2>
       <div class="gallery{" one" if len(figures) == 1 else ""}">
         {chr(10).join("        " + f for f in figures).strip()}
@@ -431,6 +417,7 @@ def install_section(slug, root):
     app, rel = APPS[slug], RELEASES[slug]
     out = [f"""<section id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install</h2>
+      <div>
       <p>{esc(app["install_note"])}</p>
       <p class="actions">{download_button(slug)}</p>
 """]
@@ -484,6 +471,7 @@ brew install --cask {tap}</pre>
         </ul>
         <p class="hash" data-app="{slug}" data-field="sha" data-file="{rel["dmg_file"]}">DMG SHA-256: {rel["sha256"]}</p>
       </details>
+      </div>
     </section>
 """)
     return "".join(out)
@@ -514,26 +502,29 @@ def build_app(slug):
     if "extras" in app:
         intro, items = app["extras"]
         extras = ('<section aria-labelledby="extras-title">\n      <h2 id="extras-title">Optional extras</h2>\n'
-                  f"      <p>{esc(intro)}</p>\n      <ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>\n    </section>\n    ")
+                  f"      <div>\n      <p>{esc(intro)}</p>\n      <ul>" + "".join(f"<li>{esc(i)}</li>" for i in items) + "</ul>\n      </div>\n    </section>\n    ")
     faq = "".join(f"      <h3>{esc(q)}</h3>\n      <p>{esc(a)}</p>\n" for q, a in app["faq"])
     others = "".join(
-        f'<li style="--tape: {APPS[o]["tape"]}"><a href="{root}{o}/"><b>{esc(APPS[o]["name"])}</b><span>{esc(APPS[o]["tagline"])}</span></a></li>'
+        f'<li><a href="{root}{o}/"><img src="{root}{APPS[o]["icon"]}" alt="" width="44" height="44" loading="lazy"><b>{esc(APPS[o]["name"])}</b><span>{esc(APPS[o]["tagline"])}</span></a></li>'
         for o in ORDER if o != slug)
     page = head(title=app["title"], description=app["description"], path=f"/{slug}/", root=root,
                 image=f"assets/og/{slug}.png", extra_ld=ld)
-    page += f"""<body style="--tape: {app["tape"]}">
+    page += f"""<body>
 {masthead(root, slug)}
 <div class="wrap">
   <header class="app-top">
-    <img class="app-icon" src="{root}{app["icon"]}" alt="" width="72" height="72">
-    <p class="stage">{esc(app["stage"])}</p>
-    <h1><span class="name">{esc(app["name"])}</span> <span class="what">{esc(app["what"])}</span></h1>
-    <p class="lede">{esc(app["lede"])}</p>
-    <div class="actions">
-      {download_button(slug)}
-      {guide_link}
+    <div>
+      <img class="app-icon" src="{root}{app["icon"]}" alt="" width="72" height="72">
+      <h1><span class="name">{esc(app["name"])}</span> <span class="what">{esc(app["what"])}</span></h1>
     </div>
-    <p class="fineprint">Version <span data-app="{slug}" data-field="version">{rel["version"]}</span>. {esc(app["macos"])}, Apple Silicon. Free, {app["license"]}.{size_note} <a href="#install">Other ways to install</a></p>
+    <div>
+      <p class="lede">{esc(app["lede"])}</p>
+      <div class="actions">
+        {download_button(slug)}
+        {guide_link}
+      </div>
+      <p class="fineprint">Version <span data-app="{slug}" data-field="version">{rel["version"]}</span>. {esc(app["macos"])}, Apple Silicon. Free, {app["license"]}.{size_note} <a href="#install">Other ways to install</a></p>
+    </div>
   </header>
   {shot(slug, root, lazy=False, wide=True)}
   <main class="page">
@@ -544,7 +535,9 @@ def build_app(slug):
     </section>
     {clips_section(slug, root)}{gallery_section(slug, root)}{extras}<section class="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Questions</h2>
-{faq}    </section>
+      <div>
+{faq}      </div>
+    </section>
     {install_section(slug, root)}  </main>
   <nav class="others" aria-label="The other apps">
     <h2>The other apps</h2>
