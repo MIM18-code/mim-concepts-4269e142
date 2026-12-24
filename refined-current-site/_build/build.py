@@ -259,7 +259,7 @@ MSDE = 'Client: Maryland State Department of Education'
 JHAAP = 'Client: Johns Hopkins Advanced Academic Programs'
 ALA = 'Client: American Lung Association'
 W = {
-    'reel': dict(cats='', label='Reel', title='Demo Reel', cr='MindInMotion', img=A + 'reel-tile.webp', play='vimeo:851026180', alt='The MindInMotion wordmark over blurred city lights.'),
+    'reel': dict(cats='', label='Reel', title='Demo Reel', cr='MindInMotion', img=L + 'thumbs/reel-stage-lights.webp', play='vimeo:851026180', alt='A woman in a long dark gown seen from behind, facing stage lights through haze.'),
     'playground': dict(cats='commercial nonprofit', label='Commercial', title='Maryland Excels - Moms at the Playground', cr=DIR + ', DP: John Grove', img=A + 'Screen-Shot-2022-06-24-at-5.18.24-PM.webp', play='vimeo:723874620', alt='A girl in a yellow dress runs past two mothers sitting on a playground bench.'),
     'goodmom': dict(cats='commercial nonprofit', label='Commercial', title='Good Mom MD Excels TV PSA', cr=DIR + ', DP: Alex Guckert', img=A + 'Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp', play='vimeo:794207449', alt='A woman stands in a dark bathroom at night, lit by cold blue light.'),
     'ghost': dict(cats='music', label='Music video', title='Juliet Lloyd - Ghost Light', cr=DIR + ', DP: Ryan Celli', img=A + 'ghost-light-thumbnail.webp', play='youtube:lxHxaH-awBM', alt='A singer at a grand piano in gold stage light and haze.'),
@@ -276,14 +276,14 @@ W = {
     'packard': dict(cats='nonprofit corporate', label='Nonprofit', title='The Packard Center for ALS Research', cr='Client: The Packard Center', img=A + 'Screen-Shot-2019-12-09-at-2.15.52-PM-2-1.webp', play='vimeo:378347545?h=65f9bfe1c5', alt='Researchers at laptops in a meeting room, shot with shallow focus.'),
     'sydney': dict(cats='nonprofit corporate', label='Nonprofit', title='Sydney B. - Biomarker Testing Story', cr=ALA, yt='MkNrUkNgVfA', play='youtube:MkNrUkNgVfA', alt='A smiling couple lying on a beach towel, looking up at the camera.'),
     'ashley': dict(cats='nonprofit corporate', label='Nonprofit', title='Ashley & Dr. Reed - Patient-Provider Story', cr=ALA, img=A + 'ala-ashley-dr-reed.webp', pos='50% 22%', play='youtube:dxUx8L3rQos', alt='Dr. Reed and Ashley talk across a small round table in his office.'),
-    'lungforce': dict(cats='nonprofit', label='Nonprofit', title='LUNG FORCE Advocacy Day 2025', cr=ALA, yt='kaDZAOgjiR8', play='youtube:kaDZAOgjiR8', alt='The video\'s title card: the American Lung Association line "When you can\'t breathe, nothing else matters" over a hazy view of Washington, DC.'),
+    'lungforce': dict(cats='nonprofit', label='Nonprofit', title='LUNG FORCE Advocacy Day 2025', cr=ALA, img=L + 'thumbs/lung-force-interview.webp', play='youtube:kaDZAOgjiR8', alt='A man in a teal sweater vest speaks to the camera in front of a wall lit blue.'),
     'ape': dict(cats='film', label='Feature film', title='Ape Canyon (feature film, 2021)', cr='Directors: Joshua Land & Victor Fink', img=A + 'ape-canyon.webp', link='https://www.amazon.com/gp/video/detail/B091SXZYT8', alt='Two young people lie in tall grass, alarmed.'),
     'quality': dict(cats='commercial nonprofit corporate', label='Commercial', title='Because Quality Matters', cr=MSDE, img=A + 'checklist.webp', pos='50% 38%', play='vimeo:1021087594?h=2c0add4aa6', alt='Preschoolers laugh and shape clay at a classroom table.'),
     'aacpd': dict(cats='commercial', label='Commercial', title='AACPD Recruitment', cr=DIR + ', DP: Alex Guckert', img=A + 'Screen-Shot-2022-06-24-at-5.40.56-PM.webp', play='vimeo:723880294', alt='A young woman at night, rim-lit, with red and blue police lights blurred behind her.'),
     'farmhouse': dict(cats='film', label='Short film', title='The Farmhouse (short film, 2023)', cr=DIR, img=A + 'farmhouse-thumbnail.webp', play='youtube:8oQABz68coc', alt='A young woman with a smear of blood on her cheek looks past an older man in a hat.'),
     'chelsea': dict(cats='nonprofit corporate', label='Nonprofit', title='Infinite Legacy - Chelsea', cr='Client: Infinite Legacy', img=A + 'chelsea-ilf.webp', pos='50% 24%', play='vimeo:836990393', alt='A mother holds her baby close, cheek to cheek, in warm light.'),
     'wouldnt': dict(cats='commercial nonprofit', label='Commercial', title="Maryland State Department of Education - You Wouldn't", cr=MSDE, img=A + 'Screen-Shot-2023-01-30-at-2.23.33-PM.webp', play='vimeo:794227360', alt="Seen from inside a patient's mouth: a man in a surgical mask and magnifying loupes raises a drill."),
-    'finding': dict(cats='commercial nonprofit corporate', label='Commercial', title='Maryland Excels - Finding Childcare', cr=DIR + ', DP: Alex Guckert', img=A + 'Screenshot-2024-01-18-at-2.36.22-PM.webp', play='vimeo:723892095?h=bef550ce0c', alt='A woman presents an on-screen graphic for the Maryland Excels program directory.'),
+    'finding': dict(cats='commercial nonprofit corporate', label='Commercial', title='Maryland Excels - Finding Childcare', cr=DIR + ', DP: Alex Guckert', img=L + 'thumbs/finding-childcare.webp', play='vimeo:723892095?h=bef550ce0c', alt='A woman in a black blazer speaks to the camera against a white background.'),
     'wellpoint': dict(cats='commercial', label='Commercial', title='WellPoint', cr='Client: Interpublic', img=A + 'Screen-Shot-2022-10-19-at-3.10.25-PM.webp', play='vimeo:762000615', alt='A mother and daughter read together on a bedroom floor.'),
     'ilikeme': dict(cats='film', label='Feature film', title='I Like Me (feature film, 2018)', cr='Director: Joshua Land', img=A + 'i-like-me.webp', play='youtube:RB5mmpYvsdo', alt='Two women laugh on the grass on a summer day.'),
     'hiking': dict(cats='film', label='Short film', title="Don't Go Hiking (short film, 2019)", cr=DIR, img=A + 'Screen-Shot-2022-06-24-at-6.17.35-PM-2.webp', play='vimeo:567645681', alt='A frightened young man in a backpack peers through autumn brush.'),
@@ -844,7 +844,9 @@ PX = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==
 # The slideshows crop to a wide frame, a little above the middle. These photos need another part of the picture kept,
 # so that no head is cut off and the person stays in the shot.
 BTS_POS = {'river-valley': '50% 100%', 'building-entrance': '50% 100%', 'teal-set': '50% 42%',
-           'doctor-scene': '50% 0%', 'forest-camera': '50% 5%', 'woods-camera': '50% 5%'}
+           'doctor-scene': '50% 0%', 'forest-camera': '50% 5%', 'woods-camera': '50% 5%',
+           'incubation-interrogation': '50% 6%', 'incubation-bat-scene': '50% 12%',
+           'incubation-between-takes': '50% 0%', 'incubation-camera-build': '50% 5%'}
 
 
 def slideshow(hid, title, folder_or_list, intro=None, interval=3500):
@@ -917,23 +919,32 @@ BTS_CORPORATE = bts('corporate', [
     ('04-narrow-room-interview.webp', 'Woman seated for an interview with camera and lights in a narrow room'),
     ('05-studio-interview.webp', 'Woman standing for interview shoot in front of green screen'),
     ('06-ballroom-interview.webp', 'Multi-camera interview setup with a woman seated in a hotel ballroom'),
+    ('07-gallery-interview.webp', 'Camera filming a man in a suit in front of a wall of blue paintings'),
+    ('08-window-interview.webp', 'Man in a red shirt being interviewed by tall windows, with a camera monitor in front'),
 ])
+# Incubation, the newest feature, is spread through the list so its dark interiors don't run together.
 BTS_FILM = bts('film', [
+    ('19-incubation-fireplace.webp', 'Boom operator and camera operator filming a cabin scene by a stone fireplace on Incubation'),
     ('01-gravel-road-scene.webp', 'Crew filming an actor with stage blood on a gravel road'),
     ('02-forest-scene.webp', 'Camera operator filming two actors sitting in a palmetto forest'),
+    ('18-incubation-interrogation.webp', 'Camera operator filming an actor in a mask and an actor tied to a chair on Incubation'),
     ('03-palmetto-forest.webp', 'Crew holding reflector and camera rig in palmetto forest location'),
     ('04-forest-floor.webp', 'Actors in a scene on a forest floor with crew behind them'),
     ('05-monitor-closeup.webp', 'On-camera monitor showing an actor on the forest floor'),
     ('06-tunnel-scene.webp', 'Crew filming a scene in a graffiti-covered tunnel'),
+    ('21-incubation-between-takes.webp', 'Actor and camera operator talking on a couch between takes on Incubation'),
     ('07-guitar-field.webp', 'Crew filming a woman playing guitar in a grassy field'),
     ('08-car-scene.webp', 'Camera monitor framing actors gathered behind an open car hatch'),
+    ('20-incubation-bat-scene.webp', 'Actors rehearsing a scene with a baseball bat in a log cabin on Incubation'),
     ('09-teal-set.webp', 'Crew filming with camera rig in a teal-lit bathroom set'),
     ('10-festival-stage.webp', 'Joshua Land and Victor Fink on stage at a festival screening'),
     ('11-hillside-camera.webp', 'Camera operator filming from a foggy hillside'),
     ('12-lakeside-camera.webp', 'Two filmmakers checking a shot beside a lake'),
+    ('22-incubation-camera-build.webp', 'Crew member fitting a lens to a cinema camera in a log cabin on Incubation'),
     ('13-river-valley.webp', 'Camera operator setting up on a riverbank in a pine valley'),
     ('14-cabin-scene.webp', 'Crew filming outside a weathered wooden cabin'),
     ('15-forest-camera.webp', 'Two crew members checking a camera rig at the edge of a forest'),
+    ('23-incubation-monitor.webp', 'Crew member watching a camera monitor in a dark cabin on Incubation'),
     ('16-woods-camera.webp', 'Camera operator and crew member in the woods between takes'),
     ('17-night-shoot.webp', 'Two camera operators on a night shoot under a large light'),
 ])
@@ -1117,8 +1128,8 @@ HOME_BODY = f'''
         <p style="margin-top:24px"><a class="text-link" href="about.html">Read Our Full Story</a></p>
       </div>
       <figure>
-        {img(A + 'Joshua-and-Victor-on-stage-1.webp', 'Josh, holding a microphone, and Victor on stage at a screening Q&A, both wearing festival lanyards.', sizes='tall')}
-        <figcaption class="meta cap">Josh (with the microphone) and Victor at a screening Q&amp;A</figcaption>
+        {img(A + 'DSCF2928.webp', 'Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top.', sizes='tall')}
+        <figcaption class="meta cap">Josh (left) and Victor on set</figcaption>
       </figure>
       </div>
     </div>
@@ -1418,8 +1429,8 @@ ABOUT_BODY = ''.join([
         </div>
       </div>
       <figure>
-        {img(A + 'DSCF2928.webp', 'Josh, left, and Victor on a wooded set. Victor holds a cinema camera with a monitor on top.', sizes='tall')}
-        <figcaption class="meta cap">Josh (left) and Victor on set</figcaption>
+        {img(A + 'Joshua-and-Victor-on-stage-1.webp', 'Josh, holding a microphone, and Victor on stage at a screening Q&A, both wearing festival lanyards.', sizes='tall')}
+        <figcaption class="meta cap">Josh (with the microphone) and Victor at a screening Q&amp;A</figcaption>
       </figure>
       </div>
     </div>
@@ -1444,7 +1455,7 @@ ABOUT_BODY = ''.join([
       <div class="sec-head solo"><h2 id="h-team" class="h2">Meet Josh &amp; Victor</h2></div>
       <div class="team">
         <article class="bio">
-          <div class="bio-photo">{img(L + 'team-joshua-land.webp', 'Joshua Land speaking into a microphone at a screening.')}</div>
+          <div class="bio-photo">{img(L + 'josh-on-set.webp', 'Joshua Land smiling on set, holding a cinema camera on a camera saddle.', sizes='half')}</div>
           <h3>Joshua Land</h3>
           <p class="label">Co-Founder / Director / Cinematographer / Editor</p>
           <p>Josh grew up in Baltimore and studied Film &amp; Media Studies at Johns Hopkins. He directs, shoots, edits, and color grades MindInMotion's films and client work.</p>

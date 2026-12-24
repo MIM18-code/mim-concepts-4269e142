@@ -18,7 +18,9 @@ The wording on the pages is the live site's, with a short list of exceptions. Th
 - **About's meta description** loses "film school friends" (they met in a class at Johns Hopkins): "Meet Josh & Victor, college film classmates turned production partners since 2012. Feature films and clients including Johns Hopkins."
 - **Image alt text.** The project stills' alt text now starts with the project's name, as the live site's names it, followed by the description of the picture ("Good Mom MD Excels TV PSA. A woman stands in a dark bathroom at night, lit by cold blue light.").
 - **Privacy policy.** The list of form details now includes "how you heard about us", which the form has always asked. Its "Last updated" date is December 24, 2026.
-- **Two photos traded places.** About now has the on-set photo of the founders, as on live. The homepage has the screening photo.
+- **New stills for three videos.** The Demo Reel, LUNG FORCE Advocacy Day 2025 and Finding Childcare thumbnails on the portfolio pages are now frames from the videos. Their alt text describes the new pictures. The video data and links are unchanged.
+- **Founder photos.** Josh has a new on-set portrait on About.
+- **Slideshows.** Six photos from the set of "Incubation" join Film's Behind the Scenes and two interview setups join Corporate's, with alt text.
 
 ## December 11 changes
 
