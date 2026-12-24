@@ -288,7 +288,7 @@ main > :last-child { padding-bottom: var(--sec); }
 .split h2 { margin-bottom: 24px; }
 .split figure img { width: 100%; }
 .split.pair { align-items: stretch; }
-@media (min-width: 901px) {
+@media (min-width: 1200px) {   /* narrower than this, stretching to the text cropped faces out of the founders' photo */
   .split.pair > figure { display: flex; flex-direction: column; }
   .split.pair > figure img { flex: 1 1 auto; min-height: 0; height: 100%; max-height: 34em; object-fit: cover; }
 }
@@ -368,6 +368,7 @@ main > :last-child { padding-bottom: var(--sec); }
 .contact-list dt { color: var(--bone-3); }
 .contact-list dd a { text-decoration: none; }
 .contact-list dd a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .contact-list dd a, .foot address a { display: inline-block; padding-block: 6px; } }   /* easier to tap */
 
 /* ---------- contact page: heading and details left, form right, as on Squarespace ---------- */
 .contact-top .wrap { padding-top: clamp(32px, 4vw, 56px); }
@@ -436,6 +437,7 @@ main > :last-child { padding-bottom: var(--sec); }
 .foot .brand { margin-bottom: 14px; }
 .foot-tag { color: var(--bone-3); }
 .foot-base { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--bone-3); }
+.foot-base a + a { margin-left: 20px; }
 
 /* ---------- video player ---------- */
 /* Allow 44px for Close, 12px below the title and 12px above and below the dialog.

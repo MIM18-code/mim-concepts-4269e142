@@ -66,7 +66,7 @@ Verify the two checkouts still match the tested commits. Check the live reposito
   test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
   grep -q '^Made by refined-current-site/_build/build.py --launch' ../launch-build/.launch-build
   git switch -c redesign-launch
-  git rm -- orlando-commercial-video-production.html app.js dist/output.css \
+  git rm -- app.js dist/output.css \
     src/app.jsx src/input.css scripts/stamp-assets.js fonts/fonts.css fonts/public-sans-latin.woff2 \
     package.json package-lock.json babel.config.json tailwind.config.js deploy.sh DEPLOY.md
   rsync -ac --exclude='.*' ../launch-build/ ./
@@ -115,7 +115,7 @@ for p in /orlando /orlando-commercial-video-production /blog /our-team /commerci
 done
 ```
 
-Expect one 301 from either Orlando URL or `/commercial` to `/commercial-video-production`, from `/blog` to `/post-production` and from `/our-team`, `/about.html` or `/about/` to `/about`. Expect a 404 for `/nope`. Verify the trailing slash on Netlify itself.
+Expect a 200 for `/orlando-commercial-video-production`. Expect one 301 from `/orlando` to that page, from `/commercial` to `/commercial-video-production`, from `/blog` to `/post-production` and from `/our-team`, `/about.html` or `/about/` to `/about`. Expect a 404 for `/nope`. Verify the trailing slash on Netlify itself.
 
 ## Publish and verify
 
@@ -124,7 +124,8 @@ After Joshua approves the final preview for production, merge that exact pull re
 1. Rerun the redirect loop with `BASE=https://mindinmotion.tv`. Check HTTP and www redirects to the HTTPS apex domain. Confirm the main pages are indexable and the thank-you and 404 pages still carry `noindex`.
 2. With normal tracking enabled, check the CallRail swap on the visible phone number and its tap-to-call link using `?crdbg`. Verify a visit in GA4 Realtime. Coordinate any live Ads conversion test so the team can identify and account for it.
 3. With permission to send, check a labeled inquiry from each form on the live domain through to inbox delivery. Keep conversion requests blocked unless measuring a planned conversion test.
-4. Submit the updated sitemap in Search Console and inspect the homepage and a service page. Verify the old Orlando URL redirects and no longer appears in the sitemap.
-5. Update the local workspace instructions to record the live redesign, static build workflow and Orlando redirect. Keep future design edits in the generator and rebuild before transferring approved changes.
+4. Submit the updated sitemap in Search Console and inspect the homepage, a service page and the Orlando page. The sitemap keeps the same nine addresses.
+   In the Google Business Profile, check that the hours, address, phone and website match the Contact page.
+5. Update the local workspace instructions to record the live redesign, static build workflow and the plain Orlando page. Keep future design edits in the generator and rebuild before transferring approved changes.
 
 If production fails, use the saved previous production deploy in Netlify to roll back. Verify the public site and check the auto-publishing state before another push. Reconcile the production branch with the rollback before re-enabling publication. See [Netlify's deployment controls](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/).

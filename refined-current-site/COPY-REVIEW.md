@@ -1,10 +1,10 @@
 # Copy review: refined current site
 
-The starting point is mindinmotion.tv at `184e528`. The December 11 changes below supersede earlier entries for the same lines. Joshua, 2026-10-15: "except for mistakes i want the current copy mostly unless it had to change."
+The starting point is mindinmotion.tv at `184e528`. The December changes below supersede earlier entries for the same lines. Joshua, 2026-10-15: "except for mistakes i want the current copy mostly unless it had to change."
 
 A line differs from the live site only for one of these reasons:
 
-- **Orlando**: Joshua dropped everything Orlando on 2026-10-07 ("abandon everything orlando").
+- **Orlando**: Joshua dropped everything Orlando on 2026-10-07 ("abandon everything orlando"). On 2026-12-24 he chose to keep one plain Orlando page, linked only from the footer.
 - **Fact**: the live line is wrong, or Joshua settled the fact (the "Fix live site errors" thread).
 - **Brag**: feature-film counts and the stats row. Joshua named these as brags to cut.
 - **Slogan**: Joshua's standing rule (2026-10-14) of no slogans, taglines, pull-quote lines, rhetorical-question headings or stock agency phrases, "even when the line is on the live site". The cuts listed as "Oct 14" are the ones he reviewed and had merged on the Concept D review site (its COPY-REVIEW.md has old and new side by side).
@@ -15,6 +15,56 @@ A line differs from the live site only for one of these reasons:
 Testimonials, client names, video titles and credit lines are the live site's own. "Award-winning" stays wherever the live site has it (Joshua, 2026-10-15: the films have won many festival awards).
 
 The list of changes that search engines see, written for the SEO consultant, is in [SEO-CHANGES.md](SEO-CHANGES.md).
+
+## December 24, 2026
+
+Joshua asked for another unslop pass, using the Neon model (gemini-4-neon-high, through `agy` on his Mac). Neon read every page's visible text except the new Orlando page and proposed about 30 edits. These are the ones taken, some reworded to keep a fact, a search phrase or the page's voice.
+
+| Location | Before | After | Reason |
+|---|---|---|---|
+| Home, Commercial card | We've created campaigns for clients like the Maryland State Department of Education that reach millions of viewers across broadcast and digital. | We've made broadcast and digital campaigns for clients like the Maryland State Department of Education. | A brag with no source |
+| Home, Corporate card | Trusted by Johns Hopkins, Anne Arundel County Police, and InterPublic. | Our clients include Johns Hopkins, Anne Arundel County Police, and InterPublic. | "Trusted by" is already on the logo wall |
+| Home, Film card | Feature films, documentaries, music videos, and narrative projects. | Feature films, shorts, documentaries, and music videos. | "Narrative projects" repeated the first item |
+| Home, About paragraph | ...are available to view on all major VOD platforms. ... is now screening at festivals. | ...are on the major VOD platforms. ... is screening at festivals now. | Plainer |
+| Commercial, second paragraph | We light for the story, plan camera movement around the action, and direct performances so they feel real. Whether it's a 15-second social cut or a 60-second broadcast spot, we approach it with the same discipline we bring to feature films. | We plan the lighting and camera movement around the story, and direct actors the way we do in our features. A 15-second social cut gets the same attention as a 60-second broadcast spot. | Slogan and a "whether it's" line |
+| Commercial, third paragraph | Production, editing and color grading are all done in-house, from planning through final delivery. Keeping it under one roof cuts down on handoffs and keeps the look consistent across every cut. | We do the production, editing and color grading in-house, from planning through final delivery, so there are fewer handoffs and the look stays the same in every cut. | "Under one roof" |
+| Corporate, first paragraph | We bring the same crew and attention to these projects as we do to commercials and films. ... internal communications for organizations that want their employees to watch. | We use the same crew on these projects as on our commercials and films. ... internal communications videos for employees. | Filler |
+| Corporate, second paragraph | We talk with your staff, patients, or donors on camera in conversational interviews and build the edit around what they say. Alongside the interviews, we film your team at work on location, so viewers see the real setting and the real people. That gives them a clear picture of how your organization works. | We interview your staff, patients, or donors on camera and build the edit around what they say. We also film your team at work on location, so viewers see the people and the place for themselves. | Explained the same thing twice |
+| Corporate, line beside Selected Work | Recruitment, training, and brand films for organizations across the Mid-Atlantic. | Recruitment, training and nonprofit videos, mostly for organizations in the Mid-Atlantic. | "Brand films" is agency talk, and one of the videos is for a client in Florida |
+| Post-Production, first paragraph | Whether you need a full post-production workflow or help with one part, like color grading or VFX, we can finish the project to spec. | We can take on all of the post-production or one part of it, like color grading or VFX. | "Whether you need", "to spec" |
+| Post-Production, Working With Your Editor | Whether you're in Baltimore or across the country, you can watch cuts, leave timestamped notes, and approve versions through secure remote review. | Clients in Baltimore and across the country watch cuts, leave timestamped notes, and approve versions online. | "Whether you're" |
+| Post-Production, closing | Tell us about your project. Send us your timeline and what you need finished, whether that's... | Send us your timeline and tell us what you need finished, whether that's... | Shorter |
+| About, Our Story | Joshua Land and Victor Fink started making films together at Johns Hopkins University and have collaborated ever since... they've produced... Their features... Alongside their own films, they make... | We're Joshua Land and Victor Fink. Josh grew up in Baltimore and Victor in Boston. We started making films together at Johns Hopkins University, then founded MindInMotion... we've made... Our features... We also make... | "We", like the rest of the page and the homepage. Same facts. |
+| About, Josh's bio | He's directed features that have screened at festivals worldwide and stream on major VOD platforms. He shoots, edits, and color grades... | He directs, shoots, edits, and color grades MindInMotion's films and client work. | Our Story already says the first part |
+| About, Our Feature Films | Most are available on all major VOD platforms. | Most are on the major VOD platforms. | Plainer |
+| About, closing | Get in touch and let's see if we're a good fit. | We'll reply within 24 hours to discuss your quote. | Stock line. Now the same as the other pages. |
+| Contact, What happens next | We'll discuss your goals, schedule and budget to define the scope. | We'll go over your goals, schedule and budget. | Plainer |
+| Contact, first question | Timeline varies by scope. ... might be delivered in 1-2 weeks, while a full commercial campaign typically takes 4-8 weeks from kickoff to final delivery. | It depends on the scope. ... might take 1-2 weeks, while a full commercial campaign usually takes 4-8 weeks from start to finish. | Plainer |
+| Contact, third question | Your quote lists the work and deliverables included in the price. For a shoot, that can include... we'll spell out which ... services are included. | Your quote lists everything the price covers. For a shoot, that can mean... it says which ... work you're getting. | "Included" three times |
+| Thank-you | In the meantime, feel free to check out more of our work or give us a call if your project is urgent. | If your project is urgent, give us a call. You can also watch more of our work while you wait. | Filler |
+
+Fixes from the final review the same day:
+
+| Location | Before | After | Reason |
+|---|---|---|---|
+| Home Corporate card, Portfolio WellPoint credit | InterPublic | Interpublic | The company's own spelling |
+| Portfolio, Rising Tide title | St. Petersburg FL | St. Petersburg, FL | Missing comma |
+| About, search description | Meet Josh & Victor—film school friends turned production partners since 2012. | Meet Josh & Victor, college film classmates turned production partners since 2012. | They met in a class at Johns Hopkins, not film school. Em dash. |
+| Privacy policy, information we collect | ...budget range, timeline, and message you choose to submit | ...budget range, timeline, how you heard about us, and the message you choose to submit | The form asks for it |
+
+New text: the Orlando page (its live headings, with the office, prices, view count and sales lines removed), the "Free Software for Filmmakers" section on About, and "Hours: Monday to Friday, 10 AM to 7 PM" on Contact, from the Google Business Profile.
+
+Neon suggestions not taken:
+
+| Suggestion | Why not |
+|---|---|
+| "Trusted by industry leaders" becomes "Our Clients" | The live homepage's own label, and Victor asked for it on 2026-10-15 |
+| "Full-Service Production" becomes "Our Services" | A live heading that the consultant has been told stays |
+| "...film production company in Baltimore, Maryland" | Would break "film production company in Maryland" |
+| Cut "have screened at festivals worldwide" from the Film card | True, and the only mention on that card |
+| Cut the last line of the Commercial and Corporate intros | Each carries the page's link to Contact |
+| "Get Your Free Quote" becomes "Get a Quote" | Button and form labels stay as on live |
+| Name Frame.io as the review tool | Not confirmed as the one clients use |
 
 ## December 11, 2026
 

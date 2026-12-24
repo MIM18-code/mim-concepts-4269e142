@@ -19,6 +19,8 @@ MINIMUMS = {
                         'Maryland': 1, 'feature films': 3, 'East Coast': 1, 'Baltimore': 5},
     'post-production': {'post-production': 8, 'editing': 3, 'color grading': 5, 'VFX': 5,
                         'motion graphics': 3, 'DaVinci Resolve': 3, 'Baltimore': 5},
+    'orlando-commercial-video-production': {'Orlando': 8, 'Orlando video production': 2, 'Central Florida': 2, 'commercial': 5,
+                                            'corporate video': 2, 'Baltimore': 4},
     'about': {'video production company': 1, 'Johns Hopkins': 5, 'Baltimore': 7},
     'portfolio': {'video production': 2, 'commercial': 7, 'Johns Hopkins': 6, 'Maryland': 12, 'Baltimore': 4},
     'contact': {'video production': 2, 'quote': 9, 'Mid-Atlantic': 2, 'Baltimore': 6},
@@ -78,7 +80,7 @@ def check(folder):
         require(not re.search(r'quote (?:in|within) 24 hours', page.source, re.I),
                 f'{name}: promises a quote in 24 hours')
         if name in ('index', 'contact', 'thank-you', 'film-production', 'commercial-video-production',
-                    'corporate-video-production', 'portfolio'):
+                    'corporate-video-production', 'orlando-commercial-video-production', 'portfolio'):
             require('reply within 24 hours' in page.body, f'{name}: missing reply time')
 
     home, work = pages['index'], pages['portfolio']
