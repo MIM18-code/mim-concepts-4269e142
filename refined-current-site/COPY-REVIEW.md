@@ -26,9 +26,9 @@ Victor's notes on the demo ("VF Website Notes 122626"), passed on by Joshua to f
 | Home, Full-Service Production | No intro; plainer card text | The live intro without "across six feature films", and the live card text |
 | Home, about section | "About MindInMotion" and rewritten paragraphs | The live heading and paragraphs. The live "Since 2012 / Making movies and videos for clients who care about quality" box stays out, as he asked. |
 | Home, closing line | We'll reply within 24 hours to discuss your quote. | We're a Baltimore video production company making commercials, corporate videos and films. We'll reply within 24 hours to discuss your quote. (New. The live card text drops those search phrases, so they moved here.) |
-| Featured Projects, Home and Portfolio | Six | Good Mom, AACPD Recruitment, Infinite Legacy - Chelsea, Moms at the Playground |
+| Featured Projects, Home | Six | Good Mom, AACPD Recruitment, Infinite Legacy - Chelsea, Moms at the Playground |
 | Portfolio intro | Our video production work: commercials... Tap any frame to watch. | From commercials to feature films, explore our diverse portfolio of video production work for clients across industries. (live) |
-| Portfolio, Good Mom and Playground captions | One caption, on Playground | Good Mom has the campaign description; Playground says it is from the same campaign |
+| Portfolio, Featured Projects | Six tiles with short captions | The live page's four write-ups, in its order and layout: Maryland Excels Campaign, Organ Donation Testimonials, Cuba Field Course Documentary, Lung Cancer Patient Stories (Joshua, 2026-12-26: keep the blurbs as live has them). Home has titles only, as live does. |
 | Testimonials | No quotation marks | Quotation marks |
 | About | Rewritten in December | The live headings, story, "How We Think About Work", bios and closing |
 | Commercial, Corporate, Film, Post-Production | Rewritten intros and service list | The live text, corrected as below. The lines under the Commercial and Corporate headings, which live doesn't have, are gone. |
@@ -47,9 +47,12 @@ Where the restored text differs from live:
 | Commercial | "Our Baltimore team"; "production, editing and color under one roof" (live: production and post); "We work fast when you need it" (live adds "and thorough when you don't") | Search phrase; the final mix is done with partners; the full line reads as not thorough when fast |
 | Corporate | "Our Baltimore team"; "in Baltimore and across the Mid-Atlantic and Florida"; no "We let real people tell real stories" | Search phrase; close to a line Joshua has rejected twice |
 | Film | No "in locations like Orlando"; two long sentences split | The page is about Baltimore; readability |
+| Portfolio write-ups | Cuba: brackets instead of dashes around the list of moments. Lung cancer: no "No scripts, no acting, just real people sharing experiences that might help others facing similar situations." | House style; Joshua has rejected that line twice |
 | Post-Production | Keeps the H1 "Post-Production", "Edited and Colored In-House", "Working With Your Editor" and the Sound Mixing row; "color grading" where live says "color" | Search phrases; the mix is done with partners |
 
-Victor also said the service copy needs revision. That is still to do, from this text.
+Joshua confirmed the restored lines the same day ("old lines are fine").
+
+Victor also said the service copy needs revision, without saying what. That is still to do, from this text.
 
 Layout: client logos and their heading are centred, sections are about half again as far apart, and slideshow photos change every 3 seconds.
 

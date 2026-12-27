@@ -341,10 +341,11 @@ main > :last-child { padding-bottom: var(--sec); }
 .cap { margin-top: 12px; }
 
 /* ---------- featured projects (portfolio case studies) ---------- */
-.feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--cgap); align-items: start; }
+.feat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px var(--cgap); align-items: center; }
+@media (min-width: 901px) { .feat:nth-of-type(even) > :first-child { order: 2; } }   /* picture and text swap sides, as on the live Portfolio */
 .feat + .feat { margin-top: clamp(56px, 7vw, 104px); }
 .feat-body h3 { font-size: var(--t-l); line-height: 1.1; letter-spacing: -.03em; }
-.feat-body .meta { margin-top: 8px; }
+.feat-body .meta { margin: 0 0 8px; }
 .feat-body p.d { margin-top: 18px; color: var(--bone-2); }
 .feat-body .prose { margin-top: 18px; color: var(--bone-2); }
 .feat-body dl { margin-top: 22px; font-size: var(--t-s); }

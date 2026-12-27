@@ -764,8 +764,11 @@ def app_icons():
         '<li><img src="%sapps/%s.webp" width="192" height="192" alt="" loading="lazy" decoding="async"><span>%s</span></li>' % (L, k, n) for k, n in APPS)
 
 
-def feature(w_key, client, title, sub=None, kind=None, desc=None, alt_override=None, body=None, deliv=None, eager=False):
+def feature(w_key, client, title, sub=None, kind=None, desc=None, alt_override=None, body=None, deliv=None, eager=False, still_override=None):
     w = dict(W[w_key])
+    if still_override:
+        w['img'] = still_override
+        w.pop('pos', None)
     if alt_override:
         w['alt'] = alt_override
     t = e(title) + (' &ndash; %s' % e(sub) if sub else '')
@@ -777,17 +780,18 @@ def feature(w_key, client, title, sub=None, kind=None, desc=None, alt_override=N
       <article class="feat">
         <div>{frame(w, eager=eager)}</div>
         <div class="feat-body">
-          <h3>{t}</h3>
-          {k}{dsc}{bd}{dl}
+          {k}<h3>{t}</h3>
+          {dsc}{bd}{dl}
         </div>
       </article>'''
 
 
-def feature_sec(h2, hid, items, alt=False, lede=None):
+def feature_sec(h2, hid, items, alt=False, lede=None, legacy_id=None):
+    bookmark = f' id="{legacy_id}"' if legacy_id else ''
     ld_ = '<p class="lede">%s</p>' % lede if lede else ''
     return f'''
   <section class="sec{' alt' if alt else ''}" aria-labelledby="{hid}">
-    <div class="wrap">
+    <div class="wrap"{bookmark}>
       <div class="sec-head{' solo' if not lede else ''}"><h2 id="{hid}" class="h2">{h2}</h2>{ld_}</div>
       {''.join(items)}
     </div>
@@ -1083,23 +1087,14 @@ ALL_WORK = ['quality', 'joe', 'cuba', 'ashley', 'aacpd', 'wellpoint', 'eng', 'pa
             'sydney', 'lungforce', 'pearlstone', 'finding',
             'lotus', 'ilikeme', 'badwitch', 'ape', 'incubation', 'farmhouse', 'hiking',
             'ghost', 'cyw', 'lovers']
-# Match the four featured projects on both pages. Open All Work with different samples.
+# Home's four featured projects. Portfolio's Featured section is the live site's four write-ups (CASES).
+# All Work opens with none of the write-ups' videos.
 HOME_ALL = ['goodmom', 'aacpd', 'chelsea', 'playground']      # Victor, 2026-12-26
-PORTFOLIO_OPEN = ['reel', 'cuba', 'ghost', 'ilikeme']
-_rest = [k for k in ALL_WORK if k not in PORTFOLIO_OPEN + HOME_ALL]
-PORTFOLIO_ORDER = PORTFOLIO_OPEN + _rest[:_rest.index('lotus')] + HOME_ALL + _rest[_rest.index('lotus'):]
+PORTFOLIO_OPEN = ['reel', 'goodmom', 'ghost', 'ilikeme']
+_home = [k for k in HOME_ALL if k not in PORTFOLIO_OPEN]
+_rest = [k for k in ALL_WORK if k not in PORTFOLIO_OPEN + _home]
+PORTFOLIO_ORDER = PORTFOLIO_OPEN + _home + _rest
 HOME_TITLES = {'cuba': 'Cuba Field Course Experience'}
-# Portfolio only: what each Featured project is, in a sentence or two. The live Portfolio had four long write-ups
-# here; tiles replaced them (Victor, 2026-11-02) and took about half the page's text with them, so these
-# put the plain facts back for visitors and for search (Joshua, 2026-12-03). Facts only, from the live write-ups
-# and the credits.
-FEATURED_NOTES = {
-    'goodmom': "We produced this TV PSA for the Maryland State Department of Education's Maryland Excels campaign, which aired statewide to encourage parents to choose licensed, quality childcare.",
-    'aacpd': 'The Anne Arundel County Police Department used this recruitment commercial on its careers page and at recruiting events.',
-    'chelsea': "We produced this testimonial film for Infinite Legacy, the organ donation nonprofit. It's part of a series of donor-family and recipient stories used at fundraising galas, with hospital partners, and in awareness campaigns.",
-    'playground': 'Another TV commercial from the Maryland Excels campaign, made for the Maryland State Department of Education.',
-}
-
 # ---------------------------------------------------------------- home
 # The hero picture covers a box as tall as the screen, so on a phone it is drawn far wider than the screen
 # (16:9 at full height). Saying so lets the phone pick the 1920 poster instead of a soft 960 one.
@@ -1509,26 +1504,24 @@ PAGES.append(dict(
     body=ABOUT_BODY))
 
 # ---------------------------------------------------------------- portfolio
+# The live Portfolio's four write-ups, in its words and order (Joshua, 2026-12-26). COPY-REVIEW.md lists what differs.
 CASES = [
-    dict(key='quality', client='Maryland State Department of Education', title='Maryland Excels Campaign',
-         alt='From Because Quality Matters: preschoolers laugh and shape clay at a classroom table.',
-         text=['The Maryland State Department of Education needed videos that would reach parents across the state and convince them to choose licensed, quality childcare, without sounding like government ads.',
-               'We took a documentary approach and filmed families at childcare centers around Maryland instead of casting actors. We followed parents through their daily routines. The result was a multi-video campaign that aired statewide and drove traffic to the Maryland Excels program.'],
+    dict(key='checklist', client='Maryland State Department of Education', title='Maryland Excels Campaign',
+         still=A + 'Screenshot-2024-01-18-at-2.56.49-PM.webp', alt='Two young girls play in a purple and yellow toy car outdoors.',
+         text=['The Maryland State Department of Education needed videos that would reach parents across the state and convince them to choose licensed, quality childcare. The challenge: government messaging that doesn\'t feel like government messaging.',
+               'We took a documentary approach. Instead of actors, we filmed real families at real childcare centers throughout Maryland. We followed parents through their actual routines, captured kids being kids, and let the authenticity speak for itself. The result was a multi-video campaign that aired statewide and drove traffic to the Maryland Excels program.'],
          deliv='TV spots, digital campaign, social cuts'),
     dict(key='chelsea', client='Infinite Legacy', title='Organ Donation Testimonials',
-         alt='From Infinite Legacy: a mother holds her baby close, cheek to cheek, in warm light.',
-         text=['Infinite Legacy asked us to film donor families and organ recipients talking about loss, grief and hope, without exploiting their stories.',
-               "We filmed each interview with a small crew and no time limit. These videos have been used at fundraising galas, in hospital partner communications, and across the organization's awareness campaigns."],
+         text=['How do you tell stories about loss, grief, and hope without exploiting any of it? That was the question when Infinite Legacy asked us to create testimonial videos featuring donor families and organ recipients.',
+               "We approached each interview like a conversation, not a production. Small crew, intimate setups, no rush. We let people share their stories in their own words, on their own timeline. The editing focused on honoring those stories rather than manipulating emotion. These videos have been used at fundraising galas, in hospital partner communications, and across the organization's awareness campaigns."],
          deliv='Testimonial series, gala content, awareness campaign'),
     dict(key='cuba', client='Johns Hopkins Advanced Academic Programs', title='Cuba Field Course Documentary',
-         alt='From the Cuba field course film: a boy in a yellow shirt on a horse beside a thatched hut, under a storm sky.',
          text=['Johns Hopkins Advanced Academic Programs needed to capture their Cuba field course for program recruitment. The logistics were complicated: international travel, limited crew, working around academic schedules, and navigating Cuban filming restrictions.',
-               'We traveled with the students for the whole course. With a small crew we could film classroom discussions and street interviews without disrupting the program. Hopkins has used the documentary for years to recruit students into its international programs.'],
+               'We embedded with the students for the duration of the course. A small, nimble crew meant we could move fast and capture genuine moments (classroom discussions, street interviews, cultural experiences) without disrupting the academic program. The final documentary has been used by Hopkins for years to recruit students into their international programs.'],
          deliv='Documentary, recruitment content, program materials'),
     dict(key='ashley', client='American Lung Association', title='Lung Cancer Patient Stories',
-         alt='From the Ashley and Dr. Reed film: Dr. Reed and Ashley talk across a small round table in his office.',
-         text=['The American Lung Association asked us to tell the stories of lung cancer patients and their healthcare providers, and to explain biomarker testing along the way.',
-               "Sydney's story shows how biomarker testing changed her prognosis. Ashley and Dr. Reed talk about the patient-provider relationship during diagnosis. The American Lung Association has used the series nationally for patient education and advocacy."],
+         text=['The American Lung Association came to us with a critical mission: tell the stories of lung cancer patients and their healthcare providers in a way that could save lives. These videos needed to educate viewers about biomarker testing while remaining deeply human.',
+               "We worked closely with patients and doctors to capture their journeys authentically. Sydney's story shows how biomarker testing changed her prognosis. Ashley and Dr. Reed's video explores the patient-provider relationship during diagnosis. The campaign has been used nationally by the American Lung Association for patient education and advocacy."],
          deliv='Patient testimonial series, provider education content, advocacy campaign'),
 ]
 PAGES.append(dict(
@@ -1544,9 +1537,9 @@ PAGES.append(dict(
         phero(None, None,
               'Our Work', 'From commercials to feature films, explore our diverse portfolio of video production work for clients across industries.',
               [], bare=True),
-        # Same four as the homepage (Victor, 2026-11-02: different featured projects on the two pages was a problem).
-        grid_sec('Featured Projects', 'h-cases', None,
-                 work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES), legacy_id='featured-projects'),
+        feature_sec('Featured Projects', 'h-cases',
+                    [feature(c['key'], c['client'], c['title'], still_override=c.get('still'), alt_override=c.get('alt'), body=c['text'], deliv=c['deliv']) for c in CASES],
+                    legacy_id='featured-projects'),
         grid_sec('All Work', 'h-all', None,
                  work_grid(PORTFOLIO_ORDER, 'all-grid', all_keys=PORTFOLIO_ORDER, filters=FILTERS, cols='two', sizes='pair'), legacy_id='portfolio-grid'),
         closing(btn='Start Your Project'),

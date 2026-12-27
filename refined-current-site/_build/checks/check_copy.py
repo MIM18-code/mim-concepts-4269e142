@@ -24,7 +24,7 @@ MINIMUMS = {
     'orlando-commercial-video-production': {'Orlando': 8, 'Orlando video production': 1, 'Central Florida': 2, 'commercial': 5,
                                             'corporate video': 2, 'Baltimore': 3},
     'about': {'video production company': 1, 'Johns Hopkins': 5, 'Baltimore': 6},
-    'portfolio': {'video production': 1, 'commercial': 7, 'Johns Hopkins': 3, 'Maryland': 12, 'Baltimore': 1},
+    'portfolio': {'video production': 1, 'commercial': 5, 'Johns Hopkins': 5, 'Maryland': 12, 'Baltimore': 1},
     'contact': {'video production': 1, 'quote': 9, 'Mid-Atlantic': 2, 'Baltimore': 4},
 }
 
@@ -36,6 +36,7 @@ class Page(HTMLParser):
         self.text = []
         self.links = []
         self.grids = {}
+        self.features = []
         self.current_grid = None
         self.categories = set()
         self.feed(self.source.split('<body>', 1)[1].split('</body>', 1)[0])
@@ -55,6 +56,8 @@ class Page(HTMLParser):
         if tag == 'a':
             href = a['href']
             self.links.append(href)
+            if not self.current_grid and 'tile-frame' in a.get('class', '').split():
+                self.features.append(href)
             if self.current_grid and 'tile-frame' in a.get('class', '').split():
                 self.grids[self.current_grid][href] = self.categories
 
@@ -86,8 +89,9 @@ def check(folder):
             require('reply within 24 hours' in page.body, f'{name}: missing reply time')
 
     home, work = pages['index'], pages['portfolio']
-    featured = list(work.grids['feat-grid'])
-    require(len(featured) == 4 and featured == list(home.grids['home-grid']), 'Featured grids differ')
+    require(len(home.grids['home-grid']) == 4, 'Home should feature four projects')
+    require(len(work.features) == 4, 'Portfolio should have the four live write-ups')
+    featured = [*home.grids['home-grid'], *work.features]
     all_work = work.grids['all-grid']
     require(set(featured) <= all_work.keys(), 'All Work is missing a featured project')
     require(any(h in ('portfolio.html#h-all', '/portfolio#h-all') for h in home.links),
