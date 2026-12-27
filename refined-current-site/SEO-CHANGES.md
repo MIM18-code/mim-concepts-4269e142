@@ -9,6 +9,18 @@ There are two builds of the same pages:
 
 The wording on the pages is the live site's, with a short list of exceptions. The line-by-line list is in [COPY-REVIEW.md](COPY-REVIEW.md).
 
+## December 26 changes
+
+Victor reviewed the demo. Old and new wording is in [COPY-REVIEW.md](COPY-REVIEW.md#december-26-2026). Page addresses, titles, meta descriptions, form fields and tracking are unchanged. These entries replace earlier ones for the same items.
+
+- **The live wording is back** on the homepage (services and about), About, the four service pages and the Portfolio intro, with a few corrections. Page text is longer than on December 24 on every page except Corporate, Portfolio and Contact.
+- **About's H1 is the live one again:** "Film School Friends. Business Partners." Its H2s "How We Think About Work" and "Let's Make Something Together", and the three H3s under the first, are the live ones too. The homepage about H2 is the live "Film School Friends. Production Partners." Post-Production and Contact keep their new H1s.
+- **Footer.** The line is the live homepage's "Creative Production & Post". The address column is headed "Contact". The Orlando page is linked from there ("We also work in Orlando, Florida") instead of the Services list. "Tools for Filmmakers" in the Services list links to mindinmotionsoftware.com. The LinkedIn, Facebook and Google links are gone from the footer; the street address still opens the Google listing, and all the profiles stay in the structured data.
+- **Fewer repeats of "Baltimore" and "video production".** The footer changes take two mentions of "Baltimore" and one of "video production" off every page. Outside the footer, both hold or rise on every page except Portfolio.
+- **Portfolio is the page to look at.** Featured Projects is now four (Good Mom, AACPD Recruitment, Infinite Legacy - Chelsea, Moms at the Playground), here and on Home. The Cuba and Packard Center captions went with their tiles, so "Johns Hopkins" falls from 6 to 3, and "Baltimore" is only in the title and the footer address. Both videos are still in All Work.
+- **Corporate:** "training" goes from 3 to 2, the live count.
+- **Contact.** "What Happens Next" is its own section under the form. The form's fields are in two labelled groups, with the same names, order and values. The consent line under both forms is gone; the privacy policy is linked in the footer of every page.
+
 ## December 24 changes
 
 - **The Orlando page stays** (see "The Orlando page stays" below). Earlier versions of this document said it would redirect to the Commercial page.
@@ -36,9 +48,9 @@ The wording on the pages is the live site's, with a short list of exceptions. Th
 Please review these eight points and the December changes before launch.
 
 1. **Five page titles gain "Baltimore"** (Joshua, 2026-12-03). On live, Commercial, Corporate, Post-Production, Portfolio and Contact don't name the city in the title. The new ones are in the table under "Titles and descriptions". If he chose the live titles on purpose, they go back.
-2. **Service-page intros were edited** (Joshua, 2026-12-03: remove the filler "without hurting keywords"). Slogan lines came out ("not just look good in a conference room", "work we take seriously", "To say we love making films is an understatement", "across the finish line" and the like) and plain statements went in. No tracked phrase fell in frequency between the December 3 and December 11 demos. The table under "Body text" has the counts. Old and new wording, line by line, is in COPY-REVIEW.md.
-3. **Three H1s were renamed** (About, Post-Production, Contact; table below). If any of them was his call, it goes back.
-4. **The footer line** on every page is now "Baltimore video production and post-production since 2012." On live it is "Creative Production & Post" on the homepage and two Orlando lines on the inner pages.
+2. **Service-page intros** are close to the live wording again since December 26, so what follows is history. They were edited earlier (Joshua, 2026-12-03: remove the filler "without hurting keywords"). Slogan lines came out ("not just look good in a conference room", "work we take seriously", "To say we love making films is an understatement", "across the finish line" and the like) and plain statements went in. No tracked phrase fell in frequency between the December 3 and December 11 demos. The table under "Body text" has the counts. Old and new wording, line by line, is in COPY-REVIEW.md.
+3. **Two H1s were renamed** (Post-Production, Contact; table below). About's went back to the live one on December 26. If any of them was his call, it goes back.
+4. **The footer line** on every page is now "Creative Production & Post" (Victor, 2026-12-26; it was "Baltimore video production and post-production since 2012." in earlier demos). On live it is "Creative Production & Post" on the homepage and two Orlando lines on the inner pages.
 5. **Breadcrumbs and FAQ.** Seven pages carry breadcrumb structured data although no breadcrumb is drawn on the page, and Contact's five questions are FAQ structured data but no longer headings. Google rarely shows FAQ results for sites like this one. His choice: draw a breadcrumb line or drop that data, and make the questions H3s again or leave them.
 6. **Privacy policy and the sitemap.** As on live, the privacy policy is indexable but not in the sitemap. Add it, or mark it noindex?
 7. **CallRail and the Google profile.** Read on 2026-12-24, the site's CallRail script swaps (443) 527-5181, the number the new pages use, so dropping the 407 number doesn't break it. It only swaps for visitors it recognizes as coming from the Google Business Profile, by "google_my" or "google_business" in the referral. Does the website link on the profile carry the tag CallRail looks for, and should other sources, such as Ads, be tracked too?
@@ -66,7 +78,7 @@ Joshua dropped Orlando on 2026-10-07, then chose on 2026-12-24 to keep a plain O
 - `/orlando-commercial-video-production` stays at its address, in the new design. Same title, meta description, keywords tag, social tags and H1 ("Orlando Video Production"). The H2 "What We Do in Orlando" and its five H3s stay.
 - It now says the company is based in Baltimore and travels to Florida. The office, the Kissimmee address, the 407 number, the price table, the view count and the sales lines are gone.
 - The structured data was a LocalBusiness at the Kissimmee address. It is now a Service offered by the Baltimore business, with Orlando, Tampa, Central Florida, Florida and the Southeast as the area served, plus breadcrumbs and FAQPage data for the page's three questions.
-- The only links to it are in the footer of every page ("Orlando Video Production"). On live it is in the header, the menu and the footer.
+- The only links to it are in the footer of every page ("Orlando, Florida"). On live it is in the header, the menu and the footer.
 - All four old Orlando redirects and the `.html` one still point to it, as on live. `sitemap.xml` has the same 9 addresses in the same order.
 - `llms.txt` lists the page and says Orlando, Central Florida and the Southeast are served from Baltimore. The live file's "Baltimore & Orlando" lines, the Kissimmee address and the 407 number are gone, and "selected work and case studies" reads "selected work".
 - `manifest.json`'s description reads "serving Baltimore and the Mid-Atlantic".
@@ -101,11 +113,10 @@ Other head tags:
 
 ## Headings
 
-**H1s.** Three change. Joshua renamed these on 2026-10-14 because they were slogans. If any of them were the SEO consultant's call, tell Joshua and they go back.
+**H1s.** Two change. Joshua renamed these on 2026-10-14 because they were slogans. If any of them were the SEO consultant's call, tell Joshua and they go back.
 
 | Page | Live H1 | New H1 |
 |---|---|---|
-| About | Film School Friends. Business Partners. | About MindInMotion |
 | Post-Production | Where the Magic Actually Happens | Post-Production |
 | Contact | Let's Create Something Amazing | Contact Us |
 
@@ -137,21 +148,21 @@ Run `python3 refined-current-site/_build/checks/check_copy.py` from the repo roo
 
 | Page | Words | Phrases |
 |---|---|---|
-| Home | 419, 526 | "video production" 5, 2 (live's five are in its hidden first-load copy); "Baltimore" 6, 5; "commercials" 1, 1; "corporate videos" 1, 1 |
-| Commercial | 292, 333 | "commercial video production" 1, 1; "commercial" 7, 8; "broadcast" 2, 2; "YouTube pre-roll" 1, 1; "ad agencies" 1, 1; "campaign" 3, 3; "Baltimore" 4, 4 |
-| Corporate | 282, 396 | "corporate video production" 1, 1; "corporate video" 2, 2; "training" 2, 3; "recruitment videos" 1, 1; "internal communications" 1, 1; "nonprofits" 2, 2; "Johns Hopkins" 1, 4; "Mid-Atlantic" 2, 2; "Baltimore" 4, 5 |
-| Film | 383, 311 | "film production company" 1, 1; "film production companies in Baltimore" 1, 1; "Maryland" 1, 1; "feature films" 2, 3; "East Coast" 1, 1; "Baltimore" 7, 5 |
-| Post-Production | 455, 374 | "post-production" 7, 8; "editing" 3, 3; "color grading" 1, 5; "VFX" 3, 5; "motion graphics" 2, 3; "DaVinci Resolve" 3, 3; "Baltimore" 6, 5 |
-| About | 652, 649 | "video production company" 1, 1; "Johns Hopkins" 4, 5; "Baltimore" 9, 7 |
-| Portfolio | 917, 637 | "video production" 1, 2; "commercial" 5, 7; "Johns Hopkins" 10, 6; "Maryland" 13, 12; "Baltimore" 4, 4 |
-| Contact | 494, 453 | "video production" 1, 2; "quote" 9, 10; "Mid-Atlantic" 2, 2; "Baltimore" 7, 6 |
+| Home | 419, 585 | "video production" 5, 2 (live's five are in its hidden first-load copy); "Baltimore" 6, 4; "commercials" 1, 1; "corporate videos" 1, 1 |
+| Commercial | 292, 358 | "commercial video production" 1, 1; "commercial" 7, 8; "broadcast" 2, 2; "YouTube pre-roll" 1, 1; "ad agencies" 1, 1; "campaign" 3, 3; "Baltimore" 4, 2 |
+| Corporate | 282, 374 | "corporate video production" 1, 1; "corporate video" 2, 2; "training" 2, 2; "recruitment videos" 1, 1; "internal communications" 1, 1; "nonprofits" 2, 2; "Johns Hopkins" 1, 4; "Mid-Atlantic" 2, 2; "Baltimore" 4, 3 |
+| Film | 383, 426 | "film production company" 1, 1; "film production companies in Baltimore" 1, 1; "Maryland" 1, 1; "feature films" 2, 4; "East Coast" 1, 1; "Baltimore" 7, 3 |
+| Post-Production | 455, 484 | "post-production" 7, 9; "editing" 3, 4; "color grading" 1, 5; "VFX" 3, 5; "motion graphics" 2, 3; "DaVinci Resolve" 3, 3; "Baltimore" 6, 3 |
+| About | 652, 933 | "video production company" 1, 1; "Johns Hopkins" 4, 5; "Baltimore" 9, 6 |
+| Portfolio | 917, 568 | "video production" 1, 1; "commercial" 5, 7; "Johns Hopkins" 10, 3; "Maryland" 13, 13; "Baltimore" 4, 1 |
+| Contact | 494, 434 | "video production" 1, 1; "quote" 9, 10; "Mid-Atlantic" 2, 2; "Baltimore" 7, 4 |
 
   Where "Baltimore" is lower, the missing ones are the "Baltimore and Orlando" footer and header lines.
-- **Homepage Featured Projects.** Six projects with no filter tabs, as on the Squarespace site: Maryland Excels - Moms at the Playground, AACPD Recruitment, Infinite Legacy - Chelsea, I Like Me, the Cuba Field Course and the Packard Center (Joshua, 2026-10-20). The live homepage shows eight plus the reel behind its filters. Every project is still on Portfolio and the service pages.
-- **Portfolio.** The four long Featured write-ups on live were replaced by the same six tiles as the homepage (Victor, 2026-11-02). Each of the six now has one or two sentences under it saying what the project is, who it was for and what it was used for, so the page keeps its client names and project types. It has 637 words against the live baseline of 917.
+- **Homepage Featured Projects.** (Four since December 26, listed at the top.) Six projects with no filter tabs, as on the Squarespace site: Maryland Excels - Moms at the Playground, AACPD Recruitment, Infinite Legacy - Chelsea, I Like Me, the Cuba Field Course and the Packard Center (Joshua, 2026-10-20). The live homepage shows eight plus the reel behind its filters. Every project is still on Portfolio and the service pages.
+- **Portfolio.** (Four tiles since December 26.) The four long Featured write-ups on live were replaced by the same six tiles as the homepage (Victor, 2026-11-02). Each of the six now has one or two sentences under it saying what the project is, who it was for and what it was used for, so the page keeps its client names and project types. It has 637 words against the live baseline of 917.
 - **Five videos removed from the site (Victor, confirmed by Joshua, 2026-11-02).** Johns Hopkins AAP 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships and FIVES Heart & Thunder are off Portfolio and the service pages. None of them was in the structured-data video list, so that list is unchanged.
 - **Homepage services.** The sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." is cut (Victor, 2026-10-15). The H2 "Full-Service Production" stays. Three of the four service descriptions change by a few words so they carry the page's phrases ("TV commercials, PSAs, and social media ads", "Corporate videos for recruitment, training, testimonials, and internal communications", "Video editing, color grading, and VFX"). The About paragraph now says "a video production company".
-- **Footer line.** "Baltimore video production and post-production since 2012." on every page (question 4 at the top).
+- **Footer line.** "Creative Production & Post" on every page (question 4 at the top).
 - **Removed site-wide.** Orlando outside its own page and the footer link, the stats row (100+ clients, 1.8M+ video views, 6 feature films) and the feature-film counts.
 - **Added.** The client logo wall, a client testimonial on Commercial, Corporate, Film and About (verbatim from the homepage), and the phone number in every closing section, where CallRail can swap it.
 - **Video links.** Each video still is a normal link to the video on Vimeo or YouTube (`vimeo.com/ID`, `youtu.be/ID`), as on the live service pages, so crawlers can follow them. A click plays the video in the page.
