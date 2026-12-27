@@ -6,24 +6,26 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-# Counts in the December 3 demo at 5e4e973, using the phrases in SEO-CHANGES.md.
+# Counts in the December 3 demo at 5e4e973, using the phrases in SEO-CHANGES.md, lowered on December 26 where
+# Victor's notes took words out: the footer's tagline and "Baltimore" label (every page), the live wording that came
+# back on Corporate, and the four featured projects and live intro on Portfolio.
 # Count substrings, so e.g. "commercial" includes "commercials" as in the consultant's table.
 MINIMUMS = {
-    'index': {'video production': 2, 'Baltimore': 5, 'commercials': 1, 'corporate videos': 1},
+    'index': {'video production': 2, 'Baltimore': 4, 'commercials': 1, 'corporate videos': 1},
     'commercial-video-production': {'commercial video production': 1, 'commercial': 8, 'broadcast': 2,
-                                    'YouTube pre-roll': 1, 'ad agencies': 1, 'campaign': 3, 'Baltimore': 4},
-    'corporate-video-production': {'corporate video production': 1, 'corporate video': 2, 'training': 3,
+                                    'YouTube pre-roll': 1, 'ad agencies': 1, 'campaign': 3, 'Baltimore': 2},
+    'corporate-video-production': {'corporate video production': 1, 'corporate video': 2, 'training': 2,
                                    'recruitment videos': 1, 'internal communications': 1, 'nonprofits': 2,
-                                   'Johns Hopkins': 4, 'Mid-Atlantic': 2, 'Baltimore': 5},
+                                   'Johns Hopkins': 4, 'Mid-Atlantic': 2, 'Baltimore': 3},
     'film-production': {'film production company': 1, 'film production companies in Baltimore': 1,
-                        'Maryland': 1, 'feature films': 3, 'East Coast': 1, 'Baltimore': 5},
+                        'Maryland': 1, 'feature films': 3, 'East Coast': 1, 'Baltimore': 3},
     'post-production': {'post-production': 8, 'editing': 3, 'color grading': 5, 'VFX': 5,
-                        'motion graphics': 3, 'DaVinci Resolve': 3, 'Baltimore': 5},
-    'orlando-commercial-video-production': {'Orlando': 8, 'Orlando video production': 2, 'Central Florida': 2, 'commercial': 5,
-                                            'corporate video': 2, 'Baltimore': 4},
-    'about': {'video production company': 1, 'Johns Hopkins': 5, 'Baltimore': 7},
-    'portfolio': {'video production': 2, 'commercial': 7, 'Johns Hopkins': 6, 'Maryland': 12, 'Baltimore': 4},
-    'contact': {'video production': 2, 'quote': 9, 'Mid-Atlantic': 2, 'Baltimore': 6},
+                        'motion graphics': 3, 'DaVinci Resolve': 3, 'Baltimore': 3},
+    'orlando-commercial-video-production': {'Orlando': 8, 'Orlando video production': 1, 'Central Florida': 2, 'commercial': 5,
+                                            'corporate video': 2, 'Baltimore': 3},
+    'about': {'video production company': 1, 'Johns Hopkins': 5, 'Baltimore': 6},
+    'portfolio': {'video production': 1, 'commercial': 7, 'Johns Hopkins': 3, 'Maryland': 12, 'Baltimore': 1},
+    'contact': {'video production': 1, 'quote': 9, 'Mid-Atlantic': 2, 'Baltimore': 4},
 }
 
 
@@ -85,7 +87,7 @@ def check(folder):
 
     home, work = pages['index'], pages['portfolio']
     featured = list(work.grids['feat-grid'])
-    require(len(featured) == 6 and featured == list(home.grids['home-grid']), 'Featured grids differ')
+    require(len(featured) == 4 and featured == list(home.grids['home-grid']), 'Featured grids differ')
     all_work = work.grids['all-grid']
     require(set(featured) <= all_work.keys(), 'All Work is missing a featured project')
     require(any(h in ('portfolio.html#h-all', '/portfolio#h-all') for h in home.links),

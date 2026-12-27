@@ -69,7 +69,7 @@ SERVICES = [
 ]
 SERVICE_SLUGS = [s for s, _ in SERVICES]
 # A plain page kept at its live address for the searches it already ranks for. Linked only from the footer
-# (Joshua, 2026-12-24). There is no Florida office: no Kissimmee address and no 407 number anywhere.
+# (Joshua, 2026-12-24), under the address rather than in Services (Victor, 2026-12-26). There is no Florida office: no Kissimmee address and no 407 number anywhere.
 ORLANDO = 'orlando-commercial-video-production'
 
 
@@ -522,17 +522,19 @@ FOOTER = f'''<footer class="foot">
     <div class="foot-grid">
       <div>
         <a class="brand" href="index.html"><img src="{A}mindinmotion-logo.png" width="30" height="30" alt="">MindInMotion</a>
-        <p class="foot-tag">Baltimore video production and post-production since 2012.</p>
+        <p class="foot-tag">Creative Production &amp; Post</p>
       </div>
       <div>
         <p class="foot-h">Services</p>
-        <ul>{''.join('<li><a href="%s.html">%s</a></li>' % (s, t) for s, t in SERVICES + [(ORLANDO, 'Orlando Video Production')])}</ul>
+        <ul>{''.join('<li><a href="%s.html">%s</a></li>' % (s, t) for s, t in SERVICES)}
+          <li><a href="{SOFTWARE}" target="_blank" rel="noopener">Tools for Filmmakers</a></li></ul>
       </div>
       <div>
-        <p class="foot-h">Baltimore</p>
+        <p class="foot-h">Contact</p>
         <address><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a><br>
         <a href="tel:4435275181">(443) 527-5181</a><br>
         <a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></address>
+        <p class="foot-area">We also work in <a href="{ORLANDO}.html">Orlando, Florida</a>.</p>
       </div>
       <div>
         <p class="foot-h">Follow</p>
@@ -540,16 +542,13 @@ FOOTER = f'''<footer class="foot">
           <li><a href="https://vimeo.com/mindinmotionpro" target="_blank" rel="noopener">Vimeo</a></li>
           <li><a href="https://www.youtube.com/@mindinmotionpro" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.instagram.com/mindinmotionpro" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/mindinmotionpro" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.linkedin.com/company/mindinmotion" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://www.imdb.com/name/nm4644677/" target="_blank" rel="noopener">IMDb</a></li>
-          <li><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">Google</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-base">
       <p>&copy; {TODAY.year} MindInMotion. All rights reserved.</p>
-      <p><a href="{SOFTWARE}" target="_blank" rel="noopener">MindInMotion Software</a> <a href="privacy-policy.html">Privacy</a></p>
+      <p><a href="privacy-policy.html">Privacy</a></p>
     </div>
   </div>
 </footer>'''
@@ -716,7 +715,7 @@ def phero(img_src, alt, h1, sub, ctas, crumbs=None, short=False, pos=None, bare=
     {media}
     <div class="wrap">
       <h1>{h1}</h1>
-      <p class="lede">{sub}</p>
+      {'<p class="lede">%s</p>' % sub if sub else ''}
       <div class="btns">{b}</div>
     </div>
   </section>'''
@@ -800,7 +799,7 @@ def quote_block(q, who, role, alt=False):
   <section class="sec{' alt' if alt else ''}" aria-label="What a client said">
     <div class="wrap">
       <figure class="quote solo">
-        <blockquote><p>{q}</p></blockquote>
+        <blockquote><p>&ldquo;{q}&rdquo;</p></blockquote>
         <figcaption><b>{who}</b><span>{role}</span></figcaption>
       </figure>
     </div>
@@ -828,14 +827,14 @@ NEW_REVIEWS = [
 def quotes_sec(alt=False, hid='h-words', home=False):
     qs = ''.join('''
         <figure class="quote">
-          <blockquote><p>%s</p></blockquote>
+          <blockquote><p>&ldquo;%s&rdquo;</p></blockquote>
           <figcaption><b>%s</b>%s</figcaption>
         </figure>''' % (e(q), w, '<span>%s</span>' % r if r else '') for q, w, r in NEW_REVIEWS)
     # Keep the three newest reviews and the Johns Hopkins client on Home.
     selected = [t for t in TESTIMONIALS if t[1] == 'Patrick Moody'] if home else TESTIMONIALS
     qs += ''.join('''
         <figure class="quote">
-          <blockquote><p>%s</p></blockquote>
+          <blockquote><p>&ldquo;%s&rdquo;</p></blockquote>
           <figcaption><b>%s</b><span>%s</span></figcaption>
         </figure>''' % t for t in selected)
     return f'''
@@ -859,7 +858,7 @@ BTS_POS = {'river-valley': '50% 100%', 'building-entrance': '50% 100%', 'teal-se
            'incubation-between-takes': '50% 0%', 'incubation-camera-build': '50% 5%'}
 
 
-def slideshow(hid, title, folder_or_list, intro=None, interval=3500):
+def slideshow(hid, title, folder_or_list, intro=None, interval=3000):
     """Behind-the-scenes photos that advance on their own, edge to edge like the banners (Joshua, 2026-10-20). Pauses on hover, keyboard focus, when off screen,
     and for visitors who ask for reduced motion. The first two load when the slideshow is near, the rest one step ahead."""
     figs = []
@@ -980,10 +979,10 @@ BTS_HOME = bts('home', [
 ])
 
 SVC_COPY = {
-    'commercial-video-production': ('Commercial', 'TV commercials, PSAs, and social media ads. We&#39;ve made broadcast and digital campaigns for clients like the Maryland State Department of Education.', A + 'Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp', 'A woman in a dark bathroom at night, from the Maryland Excels "Good Mom" spot.'),
-    'corporate-video-production': ('Corporate', 'Corporate videos for recruitment, training, testimonials, and internal communications. Our clients include Johns Hopkins, Anne Arundel County Police, and Interpublic.', A + 'eng-lab.webp', 'A man in blue gloves shows a 3D-printed part to a student beside an orange 3D-printer cover.'),
-    'film-production': ('Film', 'Feature films, shorts, documentaries, and music videos. Our films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals worldwide and stream on major VOD platforms.', A + 'bad-witch.webp', 'A young man at dusk in hard orange light, from Bad Witch.'),
-    'post-production': ('Post-Production', 'Video editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.', A + '011A1257-2.webp', 'A color grading panel and keyboard on a wooden desk, seen from above.'),
+    'commercial-video-production': ('Commercial', 'TV spots, social media ads, and branded content. We&#39;ve created campaigns for clients like the Maryland State Department of Education that reach millions of viewers across broadcast and digital.', A + 'Screen-Shot-2022-06-24-at-6.14.31-PM-2.webp', 'A woman in a dark bathroom at night, from the Maryland Excels "Good Mom" spot.'),
+    'corporate-video-production': ('Corporate', 'Recruitment videos, training content, testimonials, and internal communications. Trusted by Johns Hopkins, Anne Arundel County Police, and Interpublic for professional corporate storytelling.', A + 'eng-lab.webp', 'A man in blue gloves shows a 3D-printed part to a student beside an orange 3D-printer cover.'),
+    'film-production': ('Film', 'Feature films, documentaries, music videos, and narrative projects. Our films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals worldwide and stream on major VOD platforms.', A + 'bad-witch.webp', 'A young man at dusk in hard orange light, from Bad Witch.'),
+    'post-production': ('Post-Production', 'Expert editing, color grading, and VFX using Final Cut Pro, Premiere, Avid, and DaVinci Resolve.', A + '011A1257-2.webp', 'A color grading panel and keyboard on a wooden desk, seen from above.'),
 }
 
 
@@ -1047,7 +1046,7 @@ def closing_form():
     <div class="wrap close-form">
       <div class="close-sec">
         <h2 id="h-close">Tell us about your project</h2>
-        <p class="lede">We'll reply within 24 hours to discuss your quote.</p>
+        <p class="lede">We're a Baltimore video production company making commercials, corporate videos and films. We'll reply within 24 hours to discuss your quote.</p>
         <div class="btns"><a class="btn" href="tel:4435275181">(443) 527-5181</a></div>
       </div>
       <form class="form form-short" name="contact-home" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
@@ -1057,7 +1056,6 @@ def closing_form():
         <div class="field"><label for="q-email">Email Address<span aria-hidden="true"> *</span></label><input id="q-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="q-phone">Phone Number</label><input id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
         <div class="field full"><label for="q-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="q-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-        <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
         <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
         <p class="form-status full" role="status" tabindex="-1" hidden></p>
       </form>
@@ -1085,23 +1083,21 @@ ALL_WORK = ['quality', 'joe', 'cuba', 'ashley', 'aacpd', 'wellpoint', 'eng', 'pa
             'sydney', 'lungforce', 'pearlstone', 'finding',
             'lotus', 'ilikeme', 'badwitch', 'ape', 'incubation', 'farmhouse', 'hiking',
             'ghost', 'cyw', 'lovers']
-# Match the six featured projects on both pages. Open All Work with different samples.
-HOME_ALL = ['playground', 'aacpd', 'chelsea', 'ilikeme', 'cuba', 'packard']
-PORTFOLIO_OPEN = ['reel', 'goodmom', 'ghost', 'farmhouse']
+# Match the four featured projects on both pages. Open All Work with different samples.
+HOME_ALL = ['goodmom', 'aacpd', 'chelsea', 'playground']      # Victor, 2026-12-26
+PORTFOLIO_OPEN = ['reel', 'cuba', 'ghost', 'ilikeme']
 _rest = [k for k in ALL_WORK if k not in PORTFOLIO_OPEN + HOME_ALL]
 PORTFOLIO_ORDER = PORTFOLIO_OPEN + _rest[:_rest.index('lotus')] + HOME_ALL + _rest[_rest.index('lotus'):]
 HOME_TITLES = {'cuba': 'Cuba Field Course Experience'}
 # Portfolio only: what each Featured project is, in a sentence or two. The live Portfolio had four long write-ups
-# here; the six tiles replaced them (Victor, 2026-11-02) and took about half the page's text with them, so these
+# here; tiles replaced them (Victor, 2026-11-02) and took about half the page's text with them, so these
 # put the plain facts back for visitors and for search (Joshua, 2026-12-03). Facts only, from the live write-ups
 # and the credits.
 FEATURED_NOTES = {
-    'playground': "We produced this TV commercial for the Maryland State Department of Education's Maryland Excels campaign, which aired statewide to encourage parents to choose licensed, quality childcare.",
+    'goodmom': "We produced this TV PSA for the Maryland State Department of Education's Maryland Excels campaign, which aired statewide to encourage parents to choose licensed, quality childcare.",
     'aacpd': 'The Anne Arundel County Police Department used this recruitment commercial on its careers page and at recruiting events.',
     'chelsea': "We produced this testimonial film for Infinite Legacy, the organ donation nonprofit. It's part of a series of donor-family and recipient stories used at fundraising galas, with hospital partners, and in awareness campaigns.",
-    'ilikeme': '"I&nbsp;Like&nbsp;Me" is our 2018 feature film, directed by Joshua Land. It screened at festivals and is available on VOD platforms.',
-    'cuba': 'We shot this documentary for Johns Hopkins Advanced Academic Programs, traveling with the students for the full course in Cuba. Johns Hopkins has used it to recruit students into its international programs.',
-    'packard': 'We made this corporate video for the Packard Center at Johns Hopkins to raise awareness of ALS research.',
+    'playground': 'Another TV commercial from the Maryland Excels campaign, made for the Maryland State Department of Education.',
 }
 
 # ---------------------------------------------------------------- home
@@ -1115,7 +1111,7 @@ HOME_BODY = f'''
     </div>
     <div class="wrap hero-body">
       <h1 id="h-hero">We are MindInMotion</h1>
-      <p class="lede">We Create, Produce, Direct, Film, and Edit. Let&#39;s Create Something Amazing Together.</p>
+      <p class="lede">We Create, Produce, Direct, Film, and Edit.<br>Let&#39;s Create Something Amazing Together.</p>
       <div class="btns">{reel_btn(solid=True)}<a class="btn" href="contact.html">Get a Quote</a></div>
     </div>
   </section>
@@ -1123,17 +1119,17 @@ HOME_BODY = f'''
 {grid_sec('Featured Projects', 'h-work', None,
           work_grid(HOME_ALL, 'home-grid', meta=False, titles=HOME_TITLES,
                     foot='<a class="text-link" href="portfolio.html#h-all">View All Projects</a>'), legacy_id='work')}
-{services_sec()}
+{services_sec(lede='From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012.')}
 {slideshow('h-bts', 'Behind the Scenes', BTS_HOME)}
   <section class="sec" aria-labelledby="h-about">
     <div class="wrap" id="about">
-      <div class="sec-head solo"><h2 id="h-about" class="h2">About MindInMotion</h2></div>
+      <div class="sec-head solo"><h2 id="h-about" class="h2">Film School Friends.<br>Production Partners.</h2></div>
       <div class="split pair">
       <div>
         <div class="prose">
-          <p>We're Joshua Land, a Baltimore native, and Victor Fink, a Boston transplant. We met in a 16mm filmmaking class in college and founded MindInMotion in 2012.</p>
-          <p>Since then, we've made our own feature films and built a video production company serving universities, nonprofits and public agencies. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
-          <p>Our feature films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals across the world and are on the major VOD platforms. Our new feature film, "Incubation", is screening at festivals now.</p>
+          <p>MindInMotion was founded by Baltimore native Joshua Land and Boston transplant Victor Fink in 2012. We met in a 16mm filmmaking class in college and quickly bonded over being obsessed with movies and wanting to spend as much time outside of school working on film projects as possible.</p>
+          <p>Since then we've made six feature films together, and grown a company making film and video for a wide range of clients. Our work spans the realms of documentary and fiction, and has taken us everywhere from Baltimore, Washington DC, and Orlando, Florida to the mountains of Washington state and the rainforests of Cuba.</p>
+          <p>Our feature films "I&nbsp;Like&nbsp;Me" and "Bad&nbsp;Witch" have screened at festivals across the world and are available to view on all major VOD platforms. When we're not working for clients, we're working on our own projects. Our new feature film, "Incubation", is now screening at festivals.</p>
         </div>
         <p style="margin-top:24px"><a class="text-link" href="about.html">Read Our Full Story</a></p>
       </div>
@@ -1175,15 +1171,14 @@ PAGES.append(dict(
     body=''.join([
         # Header stills are frames that aren't in the page's own grid, as Squarespace's header footage wasn't.
         phero(A + 'Screenshot-2024-01-18-at-2.56.49-PM.webp', 'Two young girls play in a purple and yellow toy car outdoors.',
-              'Commercial Video Production', 'TV spots, PSAs, recruitment ads and social cuts.',
+              'Commercial Video Production', None,
               [('contact.html', 'Tell Us About Your Project', True)],
               crumbs=[('Home', ''), ('Services', None), ('Commercial', 'commercial-video-production')], pos='50% 18%'),
         copy_split(None,
-                   # The live intro (Joshua, 2026-10-20: "Longer wording please"), without its slogans and with the plainer
-                   # sentences of the 2026-12-24 copy pass (COPY-REVIEW.md). The final mix is done with partners.
-                   "Based in Baltimore, we produce commercials for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. We work directly with brands and alongside ad agencies on single spots and full campaigns, including statewide PSAs and recruitment ads.",
-                   ["We come out of narrative filmmaking, and it shapes how we shoot commercials. We plan the lighting and camera movement around the story, and direct actors the way we do in our features. A 15-second social cut gets the same attention as a 60-second broadcast spot.",
-                    "We handle tight turnarounds as well as larger multi-spot productions. We do the production, editing and color grading in-house, from planning through final delivery, so there are fewer handoffs and the look stays the same in every cut. If you've got a campaign coming up, <a href=\"contact.html\">let's talk</a>."],
+                   # The live site's copy (Victor, 2026-12-26). COPY-REVIEW.md lists the few words that differ.
+                   "Commercials live or die in the first three seconds. We get that. Our Baltimore team has spent years crafting spots that grab attention and hold it, for broadcast TV, streaming platforms, YouTube pre-roll, and social feeds. We've partnered with ad agencies and brands directly to produce campaigns that actually perform, not just look good in a conference room.",
+                   ["What sets us apart is our background in narrative filmmaking. Every commercial we produce has intention behind every frame: motivated lighting, purposeful camera movement, performances that feel real. Whether it's a 15-second social cut or a 60-second broadcast spot, we approach it with the same discipline we bring to feature films. That's how you make something memorable when you're competing with a skip button.",
+                    'We work fast when you need it. From concept through final delivery, we handle production, editing and color under one roof, which means fewer handoffs, tighter timelines, and creative that stays consistent from first frame to last. If you\'ve got a campaign coming up, <a href="contact.html">let\'s talk</a>.'],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
         grid_sec('Selected Work', 'h-work', 'A few of the commercials we\'ve produced.',
                  work_grid(['goodmom', 'aacpd', 'wouldnt', 'checklist', 'wellpoint', 'playground', 'illegal', 'bennetts'], 'work-grid', meta=False,
@@ -1205,17 +1200,16 @@ PAGES.append(dict(
     preload=A + 'Screen-Shot-2019-12-11-at-3.34.02-PM-copy.webp',
     body=''.join([
         phero(A + 'Screen-Shot-2019-12-11-at-3.34.02-PM-copy.webp', 'From the Cuba field course film: two hikers with backpacks below green mountains.',
-              'Corporate Video Production', "Videos to train a team, tell a patient's story, or show donors where their money goes.",
+              'Corporate Video Production', None,
               [('contact.html', 'Tell Us About Your Project', True)],
               crumbs=[('Home', ''), ('Services', None), ('Corporate', 'corporate-video-production')], pos='62% 30%'),
         copy_split(None,
-                   # The live intro (Joshua, 2026-10-20: "Longer wording please"), with the plainer sentences of the
-                   # 2026-12-24 copy pass (COPY-REVIEW.md).
-                   "Most of our Baltimore corporate video work is made to inform, recruit, or raise support rather than to run as an ad. We use the same crew on these projects as on our commercials and films. We've produced training modules for hospital systems, testimonial campaigns for nonprofits, recruitment videos for universities, and internal communications videos for employees.",
-                   ["Our approach comes from documentary filmmaking. We interview your staff, patients, or donors on camera and build the edit around what they say. We also film your team at work on location, so viewers see the people and the place for themselves.",
-                    "We've worked with Johns Hopkins, the Maryland State Department of Education, healthcare systems, nonprofits, and foundations in Baltimore and across the Mid-Atlantic. If you have a training, recruitment, or donor video coming up, <a href=\"contact.html\">get in touch</a> and tell us what you need it to do."],
+                   # The live site's copy (Victor, 2026-12-26). COPY-REVIEW.md lists the few words that differ.
+                   "Not every video needs to sell something. Sometimes you need to train a team, share a patient's story, or help donors understand where their money goes. That's corporate video, and it's work we take seriously. Our Baltimore team has produced training modules for hospital systems, testimonial campaigns for nonprofits, recruitment videos for universities, and internal communications for organizations that actually want their employees to watch.",
+                   ['Our approach comes from documentary filmmaking. We set up interviews that feel like conversations, not depositions. We capture b-roll that shows your organization as it actually is, not a stock-photo version of it. The result is content people connect with because it feels honest.',
+                    'We\'ve worked with Johns Hopkins, the Maryland State Department of Education, healthcare systems, and dozens of nonprofits and foundations in Baltimore and across the Mid-Atlantic and Florida. If you need video that informs, inspires, or moves people to action without feeling like a commercial, <a href="contact.html">we should talk</a>.'],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
-        grid_sec('Selected Work', 'h-work', 'Recruitment, training and nonprofit videos, mostly for organizations in the Mid-Atlantic.',
+        grid_sec('Selected Work', 'h-work', 'Recruitment, training, and brand films for organizations across the Mid-Atlantic.',
                  work_grid(['eng', 'chelsea', 'quality', 'finding', 'tidewater', 'cuba', 'joe', 'pearlstone', 'risingtide', 'packard', 'ashley', 'sydney'], 'work-grid', meta=False,
                            titles=SVC_TITLES, foot=GRIDFOOT % 'Have a project in mind?')),
         quote_block('They go the extra mile to create the best content and offer helpful input on ways to create the most appealing video for our audience.', 'Patrick Moody', 'Director of Marketing, Johns Hopkins AAP'),
@@ -1278,9 +1272,10 @@ PAGES.append(dict(
               [('contact.html', 'Tell Us About Your Project', True)],
               crumbs=[('Home', ''), ('Services', None), ('Film', 'film-production')], pos='50% 8%'),
         copy_split(None,
-                   'MindInMotion is a full-service film production company in Maryland based in Baltimore. We handle production and finishing for shorts and feature films, from early planning through final delivery. Our own features have screened at festivals worldwide, and most are available on major VOD platforms.',
-                   ["If you're comparing film production companies in Baltimore or elsewhere on the East Coast, tell us what you're making, when you want to shoot and what you have to spend. We'll walk through the script with you and flag the scenes that will take the most time or money.",
-                    "Already have a crew? <a href=\"contact.html\">Tell us which roles you still need to fill</a>. We can also take on the edit and color grade if you've finished shooting."],
+                   # The live site's copy (Victor, 2026-12-26). COPY-REVIEW.md lists the few words that differ.
+                   'MindInMotion is a full-service film production company in Maryland based in Baltimore. We have extensive experience with the entire process of producing and finishing shorts and feature films, and to date our company has produced six feature films that have screened at festivals across the globe, most with worldwide distribution.',
+                   ["If you're looking to get your next film project started and you don't know where to begin, you're not alone. We've been there. Making a film is rarely a simple, easy, or straightforward process. Every project is different, but our years of experience on film projects in various capacities have helped us learn how to make the process simpler and more manageable.",
+                    'To say we love making films is an understatement. It\'s a difficult process, but it\'s always rewarding. We continuously strive to be one of the best film production companies in Baltimore, as well as up and down the East Coast, and we try to improve with each project. We promise to always be upfront and honest about every step of the process of completing the film, and to help you determine what is possible and how the most can be achieved for any budget. If you\'re looking for help getting your next film off the ground, or you\'re looking to fill specific production roles, <a href="contact.html">fill out the contact form</a> and we\'ll let you know how we can help.'],
                    '<div class="btns">%s</div>' % reel_btn(), 'h-intro'),
         films_sec(),
         quote_block('Not only are Josh and Victor an amazing creative team with a TON of knowledge on every facet of filmmaking, they&#39;re just great people.', 'Chris Perillo', 'Director'),
@@ -1290,12 +1285,12 @@ PAGES.append(dict(
 
 # ---------------------------------------------------------------- post
 POST_ROWS = [
-    ('Editing', "Our editors have cut feature films, commercials, documentaries and corporate videos. We work in DaVinci Resolve, Final Cut Pro, Premiere, and Avid."),
-    ('Color Grading', 'Color correction and grading in DaVinci Resolve. We work from LOG camera footage through to the graded master.'),
+    ('Editing', "Story-driven editing from editors who've cut features, commercials, and everything in between. We work in DaVinci Resolve, Final Cut Pro, Premiere, and Avid, whatever your workflow requires."),
+    ('Color Grading', 'Professional color work in DaVinci Resolve. From technical corrections to establishing a cinematic look, we handle everything from LOG footage to final delivery.'),
     ('Sound Mixing', 'We work with sound-mixing partners for the final mix.'),
-    ('VFX &amp; Motion Graphics', 'Compositing, cleanup, and motion graphics. We do standard effects in-house and bring in VFX specialists for complex shots.'),
-    ('Delivery &amp; Mastering', "Final files to broadcast specs, for streaming platforms and social media, or as theatrical DCPs."),
-    ('Project Rescue', 'We take over projects that have stalled or lost their editor, and finish them.'),
+    ('VFX &amp; Motion Graphics', 'Compositing, cleanup, and motion graphics. We partner with trusted specialists for complex VFX work while handling standard effects in-house.'),
+    ('Delivery &amp; Mastering', "Final files in any format: broadcast specs, streaming platforms, social media, or theatrical DCPs. We handle the technical so you don't have to."),
+    ('Project Rescue', 'Stalled project? Previous editor unavailable? We regularly take over in-progress work and get it to the finish line.'),
 ]
 PAGES.append(dict(
     slug='post-production',
@@ -1315,7 +1310,7 @@ PAGES.append(dict(
     <div class="wrap split">
       <div>
         <h2 id="h-post" class="h2">Our Services</h2>
-        <p class="lede" style="margin-bottom:32px">Based in Baltimore, we've handled post-production, video editing, and color grading for feature films, commercials, and corporate video since 2012. We can take on all of the post-production or one part of it, like color grading or VFX.</p>
+        <p class="lede" style="margin-bottom:32px">Post-production is where everything comes together. Based in Baltimore, we've built our editing and color grading capabilities over a decade of feature films and commercial work. Whether you need a full post-production workflow or help with a specific piece, like color grading or VFX, we can take your project across the finish line.</p>
       </div>
       <figure>{img(A + '011A1266.webp', 'A color grading panel and monitors in a dark edit suite.', sizes='half')}</figure>
     </div>
@@ -1323,7 +1318,7 @@ PAGES.append(dict(
       <ul class="rows">{''.join('<li><h3>%s</h3><p>%s</p></li>' % r for r in POST_ROWS)}</ul>
     </div>
   </section>''',
-        grid_sec('Edited and Colored In-House', 'h-work', 'We edited and colored every project on this site. Here are four.',
+        grid_sec('Edited and Colored In-House', 'h-work', 'Every project on this site was edited and colored by us. A few pieces that show the range.',
                  '<ul class="grid" id="post-grid">%s</ul>' % ''.join([
                      tile('goodmom', title='Maryland Excels "Good Mom"', cr='Commercial spot'),
                      tile('ghost', title='Ghost Light', cr='Music video'),
@@ -1333,14 +1328,17 @@ PAGES.append(dict(
   <section class="sec" aria-labelledby="h-editor">
     <div class="wrap">
       <h2 id="h-editor" class="h2" style="margin-bottom:24px">Working With Your Editor</h2>
-      <p class="lede" style="margin-bottom:1em">You'll talk to your editor directly, and we share rough cuts early in the edit.</p>
-      <div class="prose"><p>Clients in Baltimore and across the country watch cuts, leave timestamped notes, and approve versions online.</p></div>
+      <div class="prose">
+        <p>We've built our post-production process around collaboration. You'll have direct access to your editor throughout the project. We share cuts early and often, incorporate feedback quickly, and keep you in the loop at every stage.</p>
+        <p>Our workflow is built for revision. We know that the best work comes from iteration, so we've structured our process to make changes easy rather than painful.</p>
+        <p>Whether you're in Baltimore or across the country, we use secure remote review tools that make collaboration simple. Watch cuts together in real-time, leave timestamped notes, and approve final versions, all without shipping hard drives.</p>
+      </div>
       <dl class="contact-list" style="margin-top:32px">
         <div><dt>Tools We Work With</dt><dd>DaVinci Resolve, Final Cut Pro, Premiere Pro, Avid Media Composer, After Effects, Fusion, Frame.io</dd></div>
       </dl>
     </div>
   </section>''',
-        closing(h2='Need <span class="nw">Post-Production</span> Help?', lede="Send us your timeline and tell us what you need finished, whether that's the full edit, color grading, or VFX.", btn='Get in Touch', second=''),
+        closing(h2='Need <span class="nw">Post-Production</span> Help?', lede="Tell us about your project. Whether you need a full post-production workflow, color grading, VFX, or just help getting across the finish line, we'd love to hear from you.", btn='Get in Touch', second=''),
     ])))
 
 # ---------------------------------------------------------------- orlando
@@ -1422,7 +1420,7 @@ POSTERS = [('still-lotus-eyes.webp', 'Lotus Eyes feature film — two leads agai
 
 ABOUT_BODY = ''.join([
     phero(A + '11698893_10205059638871667_6520616449341988197_o-1.webp', 'A small crew films two actors in a graffiti-covered tunnel, a boom pole overhead.',
-          'About MindInMotion', "We met in a 16mm filmmaking class at Johns Hopkins. We founded MindInMotion in 2012 and still make our own films and client videos.",
+          'Film School Friends.<br>Business Partners.', "We met in a 16mm filmmaking class at Johns Hopkins. Fourteen years and six feature films later, we're still making movies and videos.",
           [],
           crumbs=[('Home', ''), ('About', 'about')], pos='50% 18%'),
     f'''
@@ -1432,10 +1430,10 @@ ABOUT_BODY = ''.join([
       <div class="split pair">
       <div>
         <div class="prose">
-          <p>We're Joshua Land and Victor Fink. Josh grew up in Baltimore and Victor in Boston. We started making films together at Johns Hopkins University, then founded MindInMotion, a video production company based in Baltimore.</p>
-          <p>Since 2012, we've made features, shorts, music videos, and commercials together. Our features include "Lotus&nbsp;Eyes," "I&nbsp;Like&nbsp;Me," "Bad&nbsp;Witch," "Ape&nbsp;Canyon" and our latest, "Incubation."</p>
-          <p>We also make video for nonprofits, universities, public agencies and brands. We've shot documentary and fiction in Baltimore, Washington DC, the mountains of Washington state and the rainforests of Cuba.</p>
-          <p>Our feature films have screened at festivals across the world, and most are on the major VOD platforms. "Incubation" is screening at festivals now.</p>
+          <p>Joshua Land and Victor Fink met in a 16mm filmmaking class at Johns Hopkins University and have been collaborating ever since. Josh grew up in Baltimore; Victor in Boston. Together they co-founded MindInMotion, a video production company based in Baltimore.</p>
+          <p>Over the past decade-plus, they've produced features, shorts, music videos, and commercials together. Their narrative work includes "Lotus&nbsp;Eyes" and "I&nbsp;Like&nbsp;Me," with Victor shooting and Josh directing, before they stepped into co-directing with "Ape&nbsp;Canyon" and "Bad&nbsp;Witch." "Incubation" is their latest feature as a directing team.</p>
+          <p>The company has grown beyond their personal film projects to serve a wide range of clients. Their work spans documentary and fiction, and has taken them everywhere from Baltimore, Washington DC, and Orlando to the mountains of Washington state and the rainforests of Cuba.</p>
+          <p>Their feature films have screened at festivals across the world, and most are available on all major VOD platforms. When they're not working for clients, they're working on their own projects. "Incubation" is currently screening at festivals.</p>
         </div>
       </div>
       <figure>
@@ -1447,13 +1445,13 @@ ABOUT_BODY = ''.join([
   </section>
   <section class="sec" aria-labelledby="h-how">
     <div class="wrap">
-      <div class="sec-head solo"><h2 id="h-how" class="h2">How We Work</h2></div>
+      <div class="sec-head solo"><h2 id="h-how" class="h2">How We Think About Work</h2></div>
       <div class="split pair">
       <div>
         <ul class="rows">
-          <li style="grid-template-columns:minmax(0,1fr)"><h3>Documentary Interviews</h3><p>Much of our client work is documentary. We interview the people involved and build the edit around what they say.</p></li>
-          <li style="grid-template-columns:minmax(0,1fr)"><h3>Working With Josh and Victor</h3><p>You talk to us directly. We ask questions, offer ideas, and say so when we think something could be better.</p></li>
-          <li style="grid-template-columns:minmax(0,1fr)"><h3>Post-Production</h3><p>We edit and color grade what we shoot, and work with sound-mixing partners for the final mix.</p></li>
+          <li style="grid-template-columns:minmax(0,1fr)"><h3>Story First</h3><p>Every video, whether it's a 30-second spot or a feature film, tells a story. We're passionate about finding the narrative heart of every project, even when the subject is a police recruitment drive or a graduate program.</p></li>
+          <li style="grid-template-columns:minmax(0,1fr)"><h3>Collaboration</h3><p>The best work happens when everyone's invested. We don't just take orders. We ask questions, offer ideas, and push back when something could be better. Your project benefits from our experience, and we learn something new every time.</p></li>
+          <li style="grid-template-columns:minmax(0,1fr)"><h3>Craft Matters</h3><p>We sweat the details because they add up. The right lens choice, the perfect color grade, a music cue that lands just right: these are the things that separate forgettable videos from work that actually moves people.</p></li>
         </ul>
       </div>
       <figure>{img(A + 'crew-hike-bw.webp', 'Black-and-white photo of a small crew hiking up a foggy hillside with a camera and a boom pole.', sizes='tall')}</figure>
@@ -1468,14 +1466,16 @@ ABOUT_BODY = ''.join([
           <div class="bio-photo">{img(L + 'josh-on-set.webp', 'Joshua Land smiling on set, holding a cinema camera on a camera saddle.', sizes='half')}</div>
           <h3>Joshua Land</h3>
           <p class="label">Co-Founder / Director / Cinematographer / Editor</p>
-          <p>Josh grew up in Baltimore and studied Film &amp; Media Studies at Johns Hopkins. He directs, shoots, edits, and color grades MindInMotion's films and client work.</p>
+          <p>Josh grew up in Baltimore and studied Film &amp; Media Studies at Johns Hopkins. He's directed features including "Lotus&nbsp;Eyes" and "I&nbsp;Like&nbsp;Me," which have screened at festivals worldwide and stream on major VOD platforms.</p>
+          <p>With "Ape&nbsp;Canyon" and "Bad&nbsp;Witch," he and Victor stepped into co-directing. "Incubation," now screening at festivals, is their latest feature as a directing team. As lead editor and colorist, Josh brings a meticulous post-production eye to every project.</p>
           <a class="text-link" href="https://www.imdb.com/name/nm4644677/" target="_blank" rel="noopener">IMDb<span class="vh"> (Joshua Land)</span></a>
         </article>
         <article class="bio">
           <div class="bio-photo">{img(L + 'team-victor-fink.webp', 'Victor Fink on set, looking down at a camera monitor.')}</div>
           <h3>Victor Fink</h3>
           <p class="label">Co-Founder / Cinematographer / Producer</p>
-          <p>Victor grew up in Boston and met Josh at Johns Hopkins. He shoots MindInMotion's features alongside Josh and works as cinematographer and producer on commercial and corporate projects.</p>
+          <p>Victor grew up in Boston and met Josh in that 16mm filmmaking class at Johns Hopkins. They've been collaborating ever since. As cinematographers, he and Josh have defined the look of MindInMotion's features and dozens of commercial and corporate projects.</p>
+          <p>He shot "Lotus&nbsp;Eyes" and "I&nbsp;Like&nbsp;Me" while Josh directed, then they moved into co-directing together on "Ape&nbsp;Canyon" and "Bad&nbsp;Witch." He and Josh share production logistics and client relationships, keeping shoots running smoothly whether they're in Baltimore, Orlando, or Cuba.</p>
           <a class="text-link" href="https://www.imdb.com/name/nm5227903/" target="_blank" rel="noopener">IMDb<span class="vh"> (Victor Fink)</span></a>
         </article>
       </div>
@@ -1483,7 +1483,7 @@ ABOUT_BODY = ''.join([
   </section>
   <section class="sec" aria-labelledby="h-features">
     <div class="wrap">
-      <div class="sec-head"><h2 id="h-features" class="h2">Our Feature Films</h2><p class="lede">Most are on the major VOD platforms.</p></div>
+      <div class="sec-head"><h2 id="h-features" class="h2">Our Feature Films</h2><p class="lede">Six features and counting, most available on all major VOD platforms.</p></div>
       <ul class="grid{fill_grid(len(ABOUT_FILMS))[0]}">{''.join('<li class="tile">%s<div class="tile-cap"><h3 class="tile-t">%s</h3><p class="meta">%s</p></div></li>' % (frame(W[k], sizes=size), t, y) for (k, t, y), size in zip(ABOUT_FILMS, fill_grid(len(ABOUT_FILMS))[1]))}
       </ul>
       <p class="grid-foot"><a class="text-link" href="film-production.html#short-films">Short films and music videos</a>
@@ -1496,7 +1496,7 @@ ABOUT_BODY = ''.join([
         '<a class="text-link" href="%s" target="_blank" rel="noopener">MindInMotion Software</a>' % SOFTWARE, 'h-software', under=app_icons()),
     quotes_sec(),
     logo_row().replace('h-clients', 'h-clients-about'),
-    closing(btn='Get in Touch', second='<a class="btn" href="portfolio.html">View Our Work</a>'),
+    closing(h2="Let's Make Something Together", lede="We'd love to hear about your project. Get in touch and let's see if we're a good fit.", btn='Start a Conversation', second='<a class="btn" href="portfolio.html">View Our Work</a>'),
 ])
 PAGES.append(dict(
     slug='about',
@@ -1542,9 +1542,9 @@ PAGES.append(dict(
     videos=PORTFOLIO_VIDEOS,
     body=''.join([
         phero(None, None,
-              'Our Work', 'Our video production work: commercials, corporate videos and documentaries for clients in Baltimore, Maryland and elsewhere, plus our own feature films. Tap any frame to watch.',
+              'Our Work', 'From commercials to feature films, explore our diverse portfolio of video production work for clients across industries.',
               [], bare=True),
-        # Same six as the homepage (Victor, 2026-11-02: different featured projects on the two pages was a problem).
+        # Same four as the homepage (Victor, 2026-11-02: different featured projects on the two pages was a problem).
         grid_sec('Featured Projects', 'h-cases', None,
                  work_grid(HOME_ALL, 'feat-grid', meta=False, titles=HOME_TITLES, descs=FEATURED_NOTES), legacy_id='featured-projects'),
         grid_sec('All Work', 'h-all', None,
@@ -1584,36 +1584,42 @@ CONTACT_BODY = ''.join([
         <form class="form" name="contact" method="POST" action="thank-you.html" data-netlify="true" netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="contact">
           <p class="hp" aria-hidden="true"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <fieldset><legend>About you</legend>
           <div class="field"><label for="f-name">Your Name<span aria-hidden="true"> *</span></label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-org">Company / Organization</label><input id="f-org" name="company" autocomplete="organization"></div>
           <div class="field"><label for="f-email">Email Address<span aria-hidden="true"> *</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+          </fieldset>
+          <fieldset><legend>About your project</legend>
           <div class="field"><label for="f-type">Project Type<span aria-hidden="true"> *</span></label><select id="f-type" name="project-type" required>{opt([('commercial', 'Commercial / Advertising'), ('corporate', 'Corporate Video'), ('recruitment', 'Recruitment / HR Video'), ('testimonial', 'Testimonial'), ('documentary', 'Documentary'), ('film', 'Film / Narrative'), ('music-video', 'Music Video'), ('post-production', 'Post-Production Only'), ('other', 'Other')], 'Select a project type')}</select></div>
           <div class="field"><label for="f-budget">Budget Range<span aria-hidden="true"> *</span></label><select id="f-budget" name="budget" required>{opt([('under-2.5k', 'Under $2,500'), ('2.5-5k', '$2,500 - $5,000'), ('5-10k', '$5,000 - $10,000'), ('10-20k', '$10,000 - $20,000'), ('20k+', '$20,000+'), ('not-sure', 'Not sure yet')], 'Select your budget')}</select></div>
           <div class="field"><label for="f-when">Timeline</label><select id="f-when" name="timeline">{opt([('asap', 'As soon as possible'), ('1-month', 'Within 1 month'), ('1-3-months', '1-3 months'), ('3-6-months', '3-6 months'), ('flexible', 'Flexible / Not urgent')], 'When do you need this?', required=False)}</select></div>
           <div class="field"><label for="f-how">How did you hear about us?</label><select id="f-how" name="how-found">{opt([('google', 'Google Search'), ('referral', 'Referral'), ('social', 'Social Media'), ('vimeo', 'Vimeo'), ('previous-client', 'Previous Client'), ('other', 'Other')], 'Select an option', required=False)}</select></div>
           <div class="field full"><label for="f-msg">Tell Us About Your Project<span aria-hidden="true"> *</span></label><textarea id="f-msg" name="message" required placeholder="What are you making, who is it for, and when do you need it?"></textarea></div>
-          <p class="note full">By submitting this form, you agree that MindInMotion may use the information you provide to respond to your inquiry. Read our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+          </fieldset>
           <button class="btn btn-solid full" type="submit">Get My Free Quote</button>
-          <p class="note full">We respond within 24 hours.</p>
           <p class="form-status full" role="status" tabindex="-1" hidden></p>
         </form>
       </div>
       <aside class="side" aria-labelledby="h-touch">
-        <h2 id="h-touch">Get in Touch</h2>
+        <h2 id="h-touch" class="vh">Get in Touch</h2>
+        <p class="side-main"><a href="tel:4435275181">(443) 527-5181</a><br><a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></p>
         <dl class="contact-list">
-          <div><dt>Baltimore</dt><dd><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a><br><span style="color:var(--bone-3)">Serving Maryland, DC &amp; the <span class="nw">Mid-Atlantic</span></span></dd></div>
-          <div><dt>Phone</dt><dd><a href="tel:4435275181">(443) 527-5181</a></dd></div>
-          <div><dt>Email</dt><dd><a href="mailto:mindinmotionpro@gmail.com">mindinmotionpro@gmail.com</a></dd></div>
-          <div><dt>Hours</dt><dd>Monday to Friday, 10 AM to 7 PM</dd></div>
+          <div><dt>Address</dt><dd><a href="{GOOGLE_PROFILE}" target="_blank" rel="noopener">3617 Chestnut Ave<br>Baltimore, MD 21211</a></dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday<br>10 AM to 7 PM</dd></div>
+          <div><dt>Service area</dt><dd>Baltimore, Maryland, DC &amp; the <span class="nw">Mid-Atlantic</span></dd></div>
         </dl>
-        <h2 style="margin-top:44px">What happens next?</h2>
-        <ol class="steps">
-          <li>We'll review your project and set up a call.</li>
-          <li>We'll go over your goals, schedule and budget.</li>
-          <li>We'll send you a quote listing the deliverables and prices.</li>
-        </ol>
       </aside>
+    </div>
+  </section>
+  <section class="sec" aria-labelledby="h-next">
+    <div class="wrap">
+      <div class="sec-head solo"><h2 id="h-next" class="h2">What Happens Next</h2></div>
+      <ol class="steps">
+        <li>We'll review your project and set up a call.</li>
+        <li>We'll go over your goals, schedule and budget.</li>
+        <li>We'll send you a quote listing the deliverables and prices.</li>
+      </ol>
     </div>
   </section>''',
     faq_sec(FAQ),

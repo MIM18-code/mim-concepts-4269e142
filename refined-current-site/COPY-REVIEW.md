@@ -16,6 +16,43 @@ Testimonials, client names, video titles and credit lines are the live site's ow
 
 The list of changes that search engines see, written for the SEO consultant, is in [SEO-CHANGES.md](SEO-CHANGES.md).
 
+## December 26, 2026
+
+Victor's notes on the demo ("VF Website Notes 122626"), passed on by Joshua to fix before launch. Where he asked for the old copy, the live site's words are back. That includes lines cut earlier as slogans, feature-film counts or who-did-what trivia: the "Film School Friends" headings, "six feature films", and who shot and directed which film.
+
+| Location | Before | After |
+|---|---|---|
+| Home hero | One running line | Line break before "Let's Create Something Amazing Together." |
+| Home, Full-Service Production | No intro; plainer card text | The live intro without "across six feature films", and the live card text |
+| Home, about section | "About MindInMotion" and rewritten paragraphs | The live heading and paragraphs. The live "Since 2012 / Making movies and videos for clients who care about quality" box stays out, as he asked. |
+| Home, closing line | We'll reply within 24 hours to discuss your quote. | We're a Baltimore video production company making commercials, corporate videos and films. We'll reply within 24 hours to discuss your quote. (New. The live card text drops those search phrases, so they moved here.) |
+| Featured Projects, Home and Portfolio | Six | Good Mom, AACPD Recruitment, Infinite Legacy - Chelsea, Moms at the Playground |
+| Portfolio intro | Our video production work: commercials... Tap any frame to watch. | From commercials to feature films, explore our diverse portfolio of video production work for clients across industries. (live) |
+| Portfolio, Good Mom and Playground captions | One caption, on Playground | Good Mom has the campaign description; Playground says it is from the same campaign |
+| Testimonials | No quotation marks | Quotation marks |
+| About | Rewritten in December | The live headings, story, "How We Think About Work", bios and closing |
+| Commercial, Corporate, Film, Post-Production | Rewritten intros and service list | The live text, corrected as below. The lines under the Commercial and Corporate headings, which live doesn't have, are gone. |
+| Both forms | "By submitting this form, you agree..." | Removed. Contact also loses "We respond within 24 hours", which repeated the intro. |
+| Footer | Baltimore video production and post-production since 2012. | Creative Production & Post (live) |
+| Footer | "Baltimore" over the address; Orlando under Services; MindInMotion Software beside Privacy; seven Follow links | "Contact" over the address, with "We also work in Orlando, Florida" under it; "Tools for Filmmakers" under Services; Vimeo, YouTube, Instagram and IMDb |
+| Contact | Address, phone, email, hours and next steps in one column | Phone and email first, then address, hours and service area. Next steps have their own section. Form fields are grouped as "About you" and "About your project". |
+
+Where the restored text differs from live:
+
+| Page | Difference | Reason |
+|---|---|---|
+| All | No em dashes; small grammar fixes; "Interpublic" | House style, spelling |
+| About hero | Ends at "still making movies and videos." | Victor called the rest ("for clients who care about quality") out on the homepage |
+| About story | "most are available on all major VOD platforms" (live: all) | Incubation isn't out yet |
+| Commercial | "Our Baltimore team"; "production, editing and color under one roof" (live: production and post); "We work fast when you need it" (live adds "and thorough when you don't") | Search phrase; the final mix is done with partners; the full line reads as not thorough when fast |
+| Corporate | "Our Baltimore team"; "in Baltimore and across the Mid-Atlantic and Florida"; no "We let real people tell real stories" | Search phrase; close to a line Joshua has rejected twice |
+| Film | No "in locations like Orlando"; two long sentences split | The page is about Baltimore; readability |
+| Post-Production | Keeps the H1 "Post-Production", "Edited and Colored In-House", "Working With Your Editor" and the Sound Mixing row; "color grading" where live says "color" | Search phrases; the mix is done with partners |
+
+Victor also said the service copy needs revision. That is still to do, from this text.
+
+Layout: client logos and their heading are centred, sections are about half again as far apart, and slideshow photos change every 3 seconds.
+
 ## December 24, 2026
 
 Joshua asked for another unslop pass, using the Neon model (gemini-4-neon-high, through `agy` on his Mac). Neon read every page's visible text except the new Orlando page and proposed about 30 edits. These are the ones taken, some reworded to keep a fact, a search phrase or the page's voice.
