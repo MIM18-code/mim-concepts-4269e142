@@ -13,7 +13,7 @@ The wording on the pages is the live site's, with a short list of exceptions. Th
 
 Victor reviewed the demo. Old and new wording is in [COPY-REVIEW.md](COPY-REVIEW.md#december-26-2026). Page addresses, titles, meta descriptions, form fields and tracking are unchanged. These entries replace earlier ones for the same items.
 
-- **The live wording is back** on the homepage (services and about), About, the four service pages and the Portfolio intro, with a few corrections. Page text is longer than on December 24 on every page except Corporate and Contact.
+- **The live wording is back** on the homepage (services and about), About, the four service pages and the Portfolio intro, with a few corrections. Page text is longer than on December 24 on every page except Corporate, Contact and Orlando.
 - **About's H1 is the live one again:** "Film School Friends. Business Partners." Its H2s "How We Think About Work" and "Let's Make Something Together", and the three H3s under the first, are the live ones too. The homepage about H2 is the live "Film School Friends. Production Partners." Post-Production and Contact keep their new H1s.
 - **Footer.** The line is the live homepage's "Creative Production & Post". The address column is headed "Contact". The Orlando page is linked from there ("We also work in Orlando, Florida") instead of the Services list. "Tools for Filmmakers" in the Services list links to mindinmotionsoftware.com. The LinkedIn, Facebook and Google links are gone from the footer; the street address still opens the Google listing, and all the profiles stay in the structured data.
 - **Fewer repeats of "Baltimore" and "video production".** The footer changes take two mentions of "Baltimore" and one of "video production" off every page. Outside the footer, both hold or rise on every page except Portfolio.
@@ -51,7 +51,7 @@ Please review these eight points and the December changes before launch.
 2. **Service-page intros** are close to the live wording again since December 26, so what follows is history. They were edited earlier (Joshua, 2026-12-03: remove the filler "without hurting keywords"). Slogan lines came out ("not just look good in a conference room", "work we take seriously", "To say we love making films is an understatement", "across the finish line" and the like) and plain statements went in. No tracked phrase fell in frequency between the December 3 and December 11 demos. The table under "Body text" has the counts. Old and new wording, line by line, is in COPY-REVIEW.md.
 3. **Two H1s were renamed** (Post-Production, Contact; table below). About's went back to the live one on December 26. If any of them was his call, it goes back.
 4. **The footer line** on every page is now "Creative Production & Post" (Victor, 2026-12-26; it was "Baltimore video production and post-production since 2012." in earlier demos). On live it is "Creative Production & Post" on the homepage and two Orlando lines on the inner pages.
-5. **Breadcrumbs and FAQ.** Seven pages carry breadcrumb structured data although no breadcrumb is drawn on the page, and Contact's five questions are FAQ structured data but no longer headings. Google rarely shows FAQ results for sites like this one. His choice: draw a breadcrumb line or drop that data, and make the questions H3s again or leave them.
+5. **Breadcrumbs and FAQ.** Eight pages carry breadcrumb structured data although no breadcrumb is drawn on the page, and Contact's five questions are FAQ structured data but no longer headings. Google rarely shows FAQ results for sites like this one. His choice: draw a breadcrumb line or drop that data, and make the questions H3s again or leave them.
 6. **Privacy policy and the sitemap.** As on live, the privacy policy is indexable but not in the sitemap. Add it, or mark it noindex?
 7. **CallRail and the Google profile.** Read on 2026-12-24, the site's CallRail script swaps (443) 527-5181, the number the new pages use, so dropping the 407 number doesn't break it. It only swaps for visitors it recognizes as coming from the Google Business Profile, by "google_my" or "google_business" in the referral. Does the website link on the profile carry the tag CallRail looks for, and should other sources, such as Ads, be tracked too?
 8. **The Orlando page.** Is the plain version enough to hold its rankings, and is anything else still pointing at a Florida office: the Orlando Google profiles, directory listings, or Ads targeting?
@@ -107,9 +107,9 @@ Other head tags:
 
 - **Keywords and author.** The live homepage and Portfolio have a keywords tag and the homepage an author tag. Both carry over, minus "Orlando video production". (Google ignores keywords.)
 - **Twitter description.** Now the same text as the social (og) description on every page. On live, Home, Commercial, Corporate and Film had a slightly different Twitter line.
-- **Added:** `og:site_name` on the eight main pages; the manifest link and `theme-color` on the pages that lacked them (live has them on the homepage only). **Unchanged:** `og:url`, `twitter:card`, the favicon and icon links, the `llms.txt` link on the homepage.
+- **Added:** `og:site_name` on the nine main pages; the manifest link and `theme-color` on the pages that lacked them (live has them on the homepage only). **Unchanged:** `og:url`, `twitter:card`, the favicon and icon links, the `llms.txt` link on the homepage.
 - **Loading hints** (no effect on search): the old font preload and the Vimeo and YouTube `dns-prefetch` lines are gone; each page with a banner preloads its banner picture; the new font file is preloaded from the site. The viewport tag reads `initial-scale=1` for `initial-scale=1.0`.
-- **Robots.** `index, follow` on the eight pages and the privacy policy; `noindex, nofollow` on thank-you and 404. Same effect as live (live's Portfolio and privacy policy have no robots tag, which means the same thing).
+- **Robots.** `index, follow` on the nine main pages and the privacy policy; `noindex, nofollow` on thank-you and 404. Same effect as live (live's Portfolio and privacy policy have no robots tag, which means the same thing).
 
 ## Headings
 
@@ -124,17 +124,17 @@ The H1s on Home ("We are MindInMotion"), Commercial, Corporate, Film and Portfol
 
 **H2s and H3s.**
 
-- Home: "Film School Friends. Production Partners." becomes "About MindInMotion". The closing "Ready to Bring Your Vision to Life?" becomes "Tell us about your project".
-- About: "How We Think About Work" becomes "How We Work", and its three H3s ("Story First", "Collaboration", "Craft Matters") become "Documentary Interviews", "Working With Josh and Victor" and "Post-Production" (it was "In-House Post-Production" until 2026-10-15; they also use sound-mixing partners). New H2s are "Our Story" and "What Our Clients Say" (the homepage testimonials, shown here too). The closing "Let's Make Something Together" becomes "Tell us about your project".
+- Home: "Film School Friends. Production Partners." stays, as on live. The closing "Ready to Bring Your Vision to Life?" becomes "Tell us about your project".
+- About: "How We Think About Work" stays, with its three H3s ("Story First", "Collaboration", "Craft Matters"), and so does the closing "Let's Make Something Together". New H2s are "Our Story", "Free Software for Filmmakers" and "What Our Clients Say" (the homepage testimonials, shown here too).
 - Post-Production: the H2 over the four example videos is "Edited and Colored In-House" (the live wording was "Finished In-House"; changed 2026-10-16 because the sound mix is done with partners). "Collaboration Is the Point" becomes "Working With Your Editor". The "Tools We Work With" label stays, with the same tool names, but is no longer a heading.
 - Portfolio: the closing "Ready to Create Something Amazing?" becomes "Tell us about your project", and "All Work" is added over the full grid.
 - Film: the films are grouped under the new H2 "Feature films, shorts and music videos", with H3s "Feature films", "Short films" and "Music videos". The film titles become H4s.
 - Commercial, Corporate and Film gain a closing section with the H2 "Tell us about your project", the quote button and the phone number. Live, these pages end after Behind the Scenes.
-- Contact: "Get Your Free Quote" and "What happens next?" move up from H3 to H2. The five FAQ questions are still on the page but are no longer headings. They are now marked up as FAQ structured data instead.
+- Contact: "Get Your Free Quote" and "What Happens Next" (live: "What happens next?") move up from H3 to H2. The five FAQ questions are still on the page but are no longer headings. They are now marked up as FAQ structured data instead.
 - Video titles in each work grid are H3s.
 - The homepage and About gain a client logo wall under the visible H2 "Trusted by industry leaders" (the live homepage's own label for its logo row; it was a hidden "Clients include" until 2026-10-15). Each logo's alt text is the client's name.
 - About: the "Our Feature Films" titles are H3s, as before; their labels are now release years. The films are the playable stills used on the Film page instead of the posters.
-- Footer labels ("Services", "Baltimore", "Follow") are plain text, not headings, as on the live site.
+- Footer labels ("Services", "Contact", "Follow") are plain text, not headings, as on the live site.
 - Post-Production: the services list gains an H3, "Sound Mixing", with one line saying MindInMotion works with sound-mixing partners.
 - Home: the closing "Tell us about your project" section gains the short form above. Its field labels are not headings.
 
@@ -144,7 +144,7 @@ Every page has exactly one H1 and no skipped heading levels. (The live Film page
 
 The table compares live to the current redesign. The live figures are the original audit baseline. Redesign words count whitespace-separated tokens in the generated body. Phrase counts are case-insensitive substring matches including navigation, forms and FAQs. These counts measure how often the phrases appear.
 
-Run `python3 refined-current-site/_build/checks/check_copy.py` from the repo root to check against the December 3 demo. Of 45 page and phrase combinations, 44 stayed the same and Contact’s “quote” increased from 9 to 10. The script accepts a launch directory as an optional argument.
+Run `python3 refined-current-site/_build/checks/check_copy.py` from the repo root to check against the December 3 demo. Its minimums were lowered on December 26 where Victor's notes took words out, and six Orlando phrases were added, so it now checks 51 combinations. Of the 45 from December 3, 27 are the same today, 5 are higher and 13 are lower. The lower ones are "Baltimore" on all eight pages (mostly the footer), "video production" on Portfolio and Contact, "commercial" and "Johns Hopkins" on Portfolio, and "training" on Corporate. The table has the counts against live. The script accepts a launch directory as an optional argument.
 
 | Page | Words | Phrases |
 |---|---|---|
@@ -157,13 +157,13 @@ Run `python3 refined-current-site/_build/checks/check_copy.py` from the repo roo
 | Portfolio | 917, 867 | "video production" 1, 1; "commercial" 5, 5; "Johns Hopkins" 10, 5; "Maryland" 13, 13; "Baltimore" 4, 1 |
 | Contact | 494, 434 | "video production" 1, 1; "quote" 9, 10; "Mid-Atlantic" 2, 2; "Baltimore" 7, 4 |
 
-  Where "Baltimore" is lower, the missing ones are the "Baltimore and Orlando" footer and header lines.
+  Where "Baltimore" is lower, most of the missing ones are the "Baltimore and Orlando" footer and header lines. On Portfolio the page text no longer names the city; the one left is the footer address.
 - **Homepage Featured Projects.** (Four since December 26, listed at the top.) Six projects with no filter tabs, as on the Squarespace site: Maryland Excels - Moms at the Playground, AACPD Recruitment, Infinite Legacy - Chelsea, I Like Me, the Cuba Field Course and the Packard Center (Joshua, 2026-10-20). The live homepage shows eight plus the reel behind its filters. Every project is still on Portfolio and the service pages.
-- **Portfolio.** (The write-ups are back since December 26, listed at the top.) The four long Featured write-ups on live were replaced by the same six tiles as the homepage (Victor, 2026-11-02). Each of the six now has one or two sentences under it saying what the project is, who it was for and what it was used for, so the page keeps its client names and project types. It has 637 words against the live baseline of 917.
+- **Portfolio.** The four Featured write-ups on live are here again since December 26 (listed at the top), less one sentence. The page has 867 words against the live baseline of 917.
 - **Five videos removed from the site (Victor, confirmed by Joshua, 2026-11-02).** Johns Hopkins AAP 2018 Residency, Precious Layne, Mike Odom, CDSPG Building Friendships and FIVES Heart & Thunder are off Portfolio and the service pages. None of them was in the structured-data video list, so that list is unchanged.
-- **Homepage services.** The sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." is cut (Victor, 2026-10-15). The H2 "Full-Service Production" stays. Three of the four service descriptions change by a few words so they carry the page's phrases ("TV commercials, PSAs, and social media ads", "Corporate videos for recruitment, training, testimonials, and internal communications", "Video editing, color grading, and VFX"). The About paragraph now says "a video production company".
+- **Homepage services.** The live wording is back since December 26, including the sentence "From initial concept to final delivery, we handle every aspect of your video production with expertise built since 2012." The H2 "Full-Service Production" stays.
 - **Footer line.** "Creative Production & Post" on every page (question 4 at the top).
-- **Removed site-wide.** Orlando outside its own page and the footer link, the stats row (100+ clients, 1.8M+ video views, 6 feature films) and the feature-film counts.
+- **Removed site-wide.** Orlando as an office or a service area outside its own page and the footer link (Home and About still name it among places the work has gone, and Corporate names Florida), and the stats row (100+ clients, 1.8M+ video views, 6 feature films). The text on Home, About and Film still says six feature films.
 - **Added.** The client logo wall, a client testimonial on Commercial, Corporate, Film and About (verbatim from the homepage), and the phone number in every closing section, where CallRail can swap it.
 - **Video links.** Each video still is a normal link to the video on Vimeo or YouTube (`vimeo.com/ID`, `youtu.be/ID`), as on the live service pages, so crawlers can follow them. A click plays the video in the page.
 - **Privacy policy.** The live text, with two changes: "contact form" reads "contact forms" (there are two now), and the sentence about embedded video says the homepage and the Commercial, Corporate and Film pages load a muted background video when the page opens (the live policy says video companies receive data only when a visitor plays a video, which was already not true of the homepage). The "Last updated" date changes.
